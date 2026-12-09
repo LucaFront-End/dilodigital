@@ -26,6 +26,7 @@ import './styles/checkout.css';
 import './styles/legal.css';
 import './styles/project-detail.css';
 import './styles/discount-popup.css';
+import './styles/service-spekgen.css';
 
 import { renderNavbar, initNavbarEvents } from './components/Navbar.js';
 import { renderFooter, initFooterEvents } from './components/Footer.js';
@@ -48,6 +49,7 @@ import { renderCheckoutView, initCheckoutEvents, cleanupCheckout } from './pages
 import { renderCheckoutSuccessView, initCheckoutSuccessEvents, cleanupCheckoutSuccess } from './pages/CheckoutSuccessView.js';
 import { initPixel, trackPageView } from './checkout/pixel.js';
 import { renderLegalView, initLegalEvents, getLegalDocKey } from './pages/LegalView.js';
+import { cleanupServicePage } from './components/service/ServiceShared.js';
 
 /** Evita que buscadores indexen el checkout (URLs con datos de la orden). */
 function setNoIndex(enabled) {
@@ -92,6 +94,7 @@ class App {
     window.scrollTo({ top: 0, behavior: 'instant' });
     cleanupCheckoutSuccess();
     cleanupCheckout();
+    cleanupServicePage();
     trackPageView();
 
     // Checkout: shell mínimo sin navbar, footer ni widgets (máxima conversión)
@@ -131,7 +134,12 @@ class App {
       activeRoute = 'home';
       mainContentHtml = renderHomeView();
       initCallback = initHomeEvents;
-    } else if (path === '#/categoria/branding-diseno' || path === '#/branding' || path === '#/categorias') {
+    } else if (
+      path === '#/categoria/branding-diseno' ||
+      path === '#/categoria/branding-identidad' ||
+      path === '#/branding' ||
+      path === '#/categorias'
+    ) {
       activeRoute = 'categoria-branding-diseno';
       mainContentHtml = renderBrandingPurchaseView();
       initCallback = initBrandingEvents;
@@ -139,12 +147,12 @@ class App {
       const slug = path.replace('#/categoria/', '');
       activeRoute = `categoria-${slug}`;
       mainContentHtml = renderCategoryView(slug);
-      initCallback = initCategoryEvents;
+      initCallback = () => initCategoryEvents(slug);
     } else if (path.startsWith('#/servicio/')) {
       const slug = path.replace('#/servicio/', '');
       activeRoute = `servicio-${slug}`;
       mainContentHtml = renderServiceView(slug);
-      initCallback = initServiceEvents;
+      initCallback = () => initServiceEvents(slug);
     } else if (path === '#/registro-marca') {
       activeRoute = 'registro-marca';
       const initialQuery = params.get('q') || '';

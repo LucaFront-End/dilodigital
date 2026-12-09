@@ -1,98 +1,62 @@
 // ================================================================
-// BRANDING & IDENTIDAD — DIRECT PURCHASE & TRACKING FUNNEL
-// Live Brand Moodboard, 3-Tier Packages, Brand Guardianship Tracker, Direct Checkout
+// BRANDING & IDENTIDAD — LIGHT SPEKGEN-STRUCTURED PURCHASE FUNNEL
+// Cinematic Hero, Sticky Manifesto & Specialties, Archetype Studio,
+// 3-Tier Direct Checkout + IMPI + 3-Card Case Pyramid & FAQ/Directory
 // ================================================================
 
 import { sounds } from '../utils/SoundEngine.js';
 import { renderFinalCta, initFinalCtaEvents } from '../components/FinalCta.js';
 import { CATEGORIES } from '../data/categories.js';
+import { SERVICE_BLUEPRINTS } from '../data/serviceBlueprints.js';
 import { startCheckout } from '../checkout/session.js';
-import { renderCategoryHeroSection, initCategoryHeroEvents, renderCategoryNavStrip } from '../components/CategoryAnimations.js';
+import {
+  renderServiceHero,
+  renderWorkWall,
+  renderStickyManifesto,
+  renderStickySpecialties,
+  renderStackingCases,
+  renderFaqDirectoryAndContact,
+  initServiceSharedInteractions,
+  cleanupServicePage
+} from '../components/service/ServiceShared.js';
+import {
+  renderHeroStage,
+  initHeroStage,
+  renderBrandingShowcase,
+  initBrandingShowcase
+} from '../components/service/ServiceShowcases.js';
 
 export function renderBrandingPurchaseView() {
   const brandingCat = CATEGORIES.find(c => c.id === 'branding') || CATEGORIES[0];
+  const blueprint = SERVICE_BLUEPRINTS.branding;
 
   return `
-    <main class="bp-page">
+    <main class="sp-page ${blueprint.themeClass}" data-service-id="branding">
 
-      <!-- 0. STICKY CATEGORY SWITCHER RIBBON -->
-      ${renderCategoryNavStrip('branding')}
+      <!-- 1. FULL-SCREEN VIDEO HERO (includes service switcher) -->
+      ${renderServiceHero(blueprint, renderHeroStage('branding'))}
 
-      <!-- 1. MONUMENTAL HERO (HOME-STYLE SPLIT WITH 3D ROBOT & DYNAMIC ROTATOR) -->
-      ${renderCategoryHeroSection(brandingCat, {
-        isBrandingDirect: true,
-        viewportId: 'bp-rotator-viewport',
-        activeId: 'bp-rotator-active',
-        underlineId: 'bp-rotator-underline',
-        canvasId: 'bp-spline-canvas',
-        loaderId: 'bp-spline-loader',
-        heroWrapId: 'bp-hero-spline-wrap',
-        spotlightId: 'bp-hero-spotlight'
-      })}
+      <!-- 2. DUAL-ROW BRANDING WORK WALL -->
+      ${renderWorkWall(blueprint)}
 
+      <!-- 3. STICKY MANIFESTO + 2x2 PROOF BENTO -->
+      ${renderStickyManifesto(blueprint)}
 
-      <!-- 2. SCROLL-BASED BRAND ANATOMY EXPERIENCE -->
-      <section class="bp-anatomy-section">
-        <div class="container">
-          <div style="text-align: center; max-width: 680px; margin: 0 auto;">
-            <div class="cat-tag-wrap" style="display: inline-flex;">
-              <span class="cat-diamond-dot"></span>
-              <span class="cat-tag-text">ANATOMÍA DEL BRANDING</span>
-            </div>
-            <h2 class="bp-hero-title" style="font-size: clamp(2.2rem, 4vw, 3.8rem); margin-bottom: 0.6rem;">
-              LOS 5 PILARES DE UNA <span class="cat-hero-title-accent">MARCA MEMORABLE</span>
-            </h2>
-            <p style="font-family: var(--sm-font-body); color: var(--text-secondary); font-size: 1.05rem;">
-              Cada paquete que adquieres en Dilo Digital se construye con una metodología técnica diseñada para maximizar el recuerdo y la autoridad de marca.
-            </p>
-          </div>
+      <!-- 4. STICKY SPECIALTIES + LIVE KINETIC SVG ARTWORK -->
+      ${renderStickySpecialties(blueprint, brandingCat)}
 
-          <div class="bp-anatomy-grid">
-            <div class="bp-anatomy-card">
-              <div class="bp-anatomy-num">01</div>
-              <h3 class="bp-anatomy-title">ADN & Naming Estratégico</h3>
-              <p class="bp-anatomy-desc">Investigación de audiencias, concepto diferencial, naming fonético y tono de voz corporativo.</p>
-            </div>
+      <!-- 5. UNIQUE BRANDING CENTERPIECE: ARCHETYPE SPECIMEN PLAYGROUND -->
+      ${renderBrandingShowcase()}
 
-            <div class="bp-anatomy-card">
-              <div class="bp-anatomy-num">02</div>
-              <h3 class="bp-anatomy-title">Sistema de Logotipo</h3>
-              <p class="bp-anatomy-desc">Isotipo, imagotipo, logotipo responsive y versiones de alto contraste para soportes físicos y digitales.</p>
-            </div>
-
-            <div class="bp-anatomy-card">
-              <div class="bp-anatomy-num">03</div>
-              <h3 class="bp-anatomy-title">Jerarquía Tipográfica</h3>
-              <p class="bp-anatomy-desc">Curaduría de fuentes web y print con licencias comerciales para títulos monumentales y cuerpo de texto.</p>
-            </div>
-
-            <div class="bp-anatomy-card">
-              <div class="bp-anatomy-num">04</div>
-              <h3 class="bp-anatomy-title">Paleta Cromática & Contraste</h3>
-              <p class="bp-anatomy-desc">Fórmulas cromáticas exactas en HEX, RGB, CMYK y Pantone probadas bajo normas de accesibilidad visual.</p>
-            </div>
-
-            <div class="bp-anatomy-card">
-              <div class="bp-anatomy-num">05</div>
-              <h3 class="bp-anatomy-title">Manual de Identidad 40+ Págs</h3>
-              <p class="bp-anatomy-desc">Biblia corporativa con retículas, zonas de protección, aplicaciones en papelería y reglas de uso estricto.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. DIRECT PURCHASE PACKAGES & BRAND GUARDIANSHIP -->
+      <!-- 6. DIRECT PURCHASE PACKAGES & BRAND GUARDIANSHIP -->
       <section class="bp-pricing-section" id="seccion-paquetes-branding">
         <div class="container">
-          <div style="text-align: center; max-width: 720px; margin: 0 auto;">
-            <div class="cat-tag-wrap" style="display: inline-flex;">
-              <span class="cat-diamond-dot"></span>
-              <span class="cat-tag-text">PAQUETES CON COMPRA DIRECTA</span>
-            </div>
-            <h2 class="bp-hero-title" style="font-size: clamp(2.2rem, 4.2vw, 3.8rem); margin-bottom: 0.6rem;">
-              ELIGE TU PAQUETE DE <span class="cat-hero-title-accent">BRANDING PROFESIONAL</span>
+          <div style="text-align: center; max-width: 780px; margin: 0 auto 2.5rem;">
+            <span class="sp-eyebrow is-centered">Paquetes con compra directa</span>
+            <h2 class="sp-sec-title" style="max-width: 22ch; margin: 0 auto 0.8rem;">
+              Elige tu paquete de <em>branding profesional</em>
             </h2>
-            <p style="font-family: var(--sm-font-body); color: var(--text-secondary); font-size: 1.05rem;">
+            <p class="sp-sec-lead" style="margin: 0 auto;">
               Precios cerrados, tiempos de entrega garantizados por contrato y factura fiscal con CFDI deducible.
             </p>
           </div>
@@ -119,7 +83,7 @@ export function renderBrandingPurchaseView() {
                 </li>
                 <li class="bp-tier-feature-item">
                   <svg class="bp-tier-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>Curaduría de fuentes web & corporativas</span>
+                  <span>Curaduría de fuentes web &amp; corporativas</span>
                 </li>
                 <li class="bp-tier-feature-item">
                   <svg class="bp-tier-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -134,7 +98,7 @@ export function renderBrandingPurchaseView() {
                   <span>Archivos vectoriales (AI, SVG, PNG, PDF)</span>
                 </li>
               </ul>
-              <button class="bp-tier-select-btn" data-cursor="hover">Seleccionar Starter</button>
+              <button class="bp-tier-select-btn" type="button" data-cursor="hover">Seleccionar Starter</button>
             </div>
 
             <!-- TIER 2 (FEATURED) -->
@@ -173,12 +137,12 @@ export function renderBrandingPurchaseView() {
                   <span>Sesión 1 a 1 de entrega estratégica por Meet</span>
                 </li>
               </ul>
-              <button class="bp-tier-select-btn" data-cursor="hover">Contratar Ecosistema 360°</button>
+              <button class="bp-tier-select-btn" type="button" data-cursor="hover">Contratar Ecosistema 360°</button>
             </div>
 
             <!-- TIER 3 -->
             <div class="bp-tier-card" data-tier="flagship" data-price="28900">
-              <div class="bp-tier-name">Flagship Brand & Digital</div>
+              <div class="bp-tier-name">Flagship Brand &amp; Digital</div>
               <div class="bp-tier-delivery">⏱ Entrega en 21 días hábiles</div>
               <div class="bp-tier-concept">La solución definitiva: identidad corporativa 360°, diseño UI digital y blindaje legal IMPI integrado.</div>
               <div class="bp-price-wrap">
@@ -192,7 +156,7 @@ export function renderBrandingPurchaseView() {
                 </li>
                 <li class="bp-tier-feature-item">
                   <svg class="bp-tier-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span><strong>Diseño UI de Landing Page en Figma (Desktop & Mobile)</strong></span>
+                  <span><strong>Diseño UI de Landing Page en Figma (Desktop &amp; Mobile)</strong></span>
                 </li>
                 <li class="bp-tier-feature-item">
                   <svg class="bp-tier-check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
@@ -207,7 +171,7 @@ export function renderBrandingPurchaseView() {
                   <span>Soporte prioritario y asesoría de marca por 60 días</span>
                 </li>
               </ul>
-              <button class="bp-tier-select-btn" data-cursor="hover">Seleccionar Flagship</button>
+              <button class="bp-tier-select-btn" type="button" data-cursor="hover">Seleccionar Flagship</button>
             </div>
 
           </div>
@@ -218,14 +182,14 @@ export function renderBrandingPurchaseView() {
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                 <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
               </svg>
-              <span>Personaliza tu Pedido con Servicios de Seguimiento & Blindaje Adicional</span>
+              <span>Personaliza tu Pedido con Servicios de Seguimiento &amp; Blindaje Adicional</span>
             </div>
 
             <div class="bp-addons-grid">
               <label class="bp-addon-card" id="addon-bp-guardianship-card">
                 <input type="checkbox" class="bp-addon-checkbox" id="addon-bp-guardianship" data-price="4500">
                 <div class="bp-addon-meta">
-                  <div class="bp-addon-name">Brand Guardianship & Seguimiento Mensual</div>
+                  <div class="bp-addon-name">Brand Guardianship &amp; Seguimiento Mensual</div>
                   <div class="bp-addon-desc">Supervisión continua y control de calidad de todas las piezas gráficas que tu equipo produzca mes a mes.</div>
                   <div class="bp-addon-price">+$4,500 MXN / mes</div>
                 </div>
@@ -254,7 +218,7 @@ export function renderBrandingPurchaseView() {
         </div>
       </section>
 
-      <!-- 4. LIVE PROJECT TRACKING SIMULATOR -->
+      <!-- 7. LIVE PROJECT TRACKING SIMULATOR -->
       <section class="bp-tracking-section" id="seccion-tracking-branding">
         <div class="container">
           <div class="bp-tracking-box">
@@ -262,12 +226,12 @@ export function renderBrandingPurchaseView() {
               <div>
                 <div class="cat-tag-wrap" style="display: inline-flex; margin-bottom: 0.6rem;">
                   <span class="cat-diamond-dot"></span>
-                  <span class="cat-tag-text">TRANSPARENCIA & CONTROL TOTAL</span>
+                  <span class="cat-tag-text">TRANSPARENCIA &amp; CONTROL TOTAL</span>
                 </div>
                 <h3 style="font-family: var(--sm-font-body); font-size: 1.5rem; font-weight: 800; letter-spacing: -0.3px; color: #141718; margin-bottom: 0.3rem;">
                   Seguimiento Semana a Semana de tu Identidad
                 </h3>
-                <p style="font-family: var(--sm-font-body); font-size: 0.92rem; color: var(--text-secondary);">
+                <p style="font-family: var(--sm-font-body); font-size: 0.92rem; color: #525866;">
                   Una vez contratado el servicio, se te asigna un Brand Director y accedes a tu portal privado para aprobar avances en tiempo real.
                 </p>
               </div>
@@ -280,7 +244,7 @@ export function renderBrandingPurchaseView() {
             <div class="bp-tracker-timeline">
               <div class="bp-tracker-step is-done">
                 <div class="bp-step-status-tag">✓ Semana 1 &middot; Completado</div>
-                <h4 class="bp-step-name">1. Inmersión & Moodboard</h4>
+                <h4 class="bp-step-name">1. Inmersión &amp; Moodboard</h4>
                 <p class="bp-step-detail">Briefing estratégico, benchmarking de competidores y validación de la dirección de arte conceptual.</p>
               </div>
 
@@ -292,13 +256,13 @@ export function renderBrandingPurchaseView() {
 
               <div class="bp-tracker-step">
                 <div class="bp-step-status-tag" style="color: var(--text-tertiary);">Semana 3</div>
-                <h4 class="bp-step-name">3. Papelería & Manual</h4>
+                <h4 class="bp-step-name">3. Papelería &amp; Manual</h4>
                 <p class="bp-step-detail">Despliegue del manual de identidad de 40+ páginas, plantillas para redes y aplicaciones corporativas.</p>
               </div>
 
               <div class="bp-tracker-step">
                 <div class="bp-step-status-tag" style="color: var(--text-tertiary);">Semana 4</div>
-                <h4 class="bp-step-name">4. Master Kit & Entrega</h4>
+                <h4 class="bp-step-name">4. Master Kit &amp; Entrega</h4>
                 <p class="bp-step-detail">Exportación de todos los activos vectoriales y sesión estratégica 1 a 1 de implementación de marca.</p>
               </div>
             </div>
@@ -306,17 +270,17 @@ export function renderBrandingPurchaseView() {
         </div>
       </section>
 
-      <!-- 5. DIRECT PURCHASE CHECKOUT FORM & STICKY RECEIPT -->
+      <!-- 8. DIRECT PURCHASE CHECKOUT FORM & STICKY RECEIPT -->
       <section class="bp-checkout-section" id="seccion-checkout-branding">
         <div class="container">
           <div class="bp-funnel-grid">
 
             <!-- Left: Checkout Form -->
             <div style="background: #FFFFFF; border: 1px solid rgba(20, 23, 24, 0.08); border-radius: 24px; padding: clamp(1.8rem, 3vw, 2.5rem); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);">
-              <h3 style="font-family: var(--sm-font-body); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 0.5rem;">
+              <h3 style="font-family: var(--sm-font-body); font-size: 1.35rem; font-weight: 800; letter-spacing: -0.3px; margin-bottom: 0.5rem; color: #141718;">
                 Configura tu Orden de Branding
               </h3>
-              <p style="font-family: var(--sm-font-body); font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+              <p style="font-family: var(--sm-font-body); font-size: 0.88rem; color: #525866; margin-bottom: 1.5rem;">
                 Ingresa los datos esenciales de tu proyecto para agendar el arranque formal con el equipo creativo.
               </p>
 
@@ -360,7 +324,7 @@ export function renderBrandingPurchaseView() {
                 <textarea class="impi-input" id="bp-form-notes" rows="2" placeholder="Ej. Queremos que transmita elegancia, vanguardia y confianza minimalista."></textarea>
               </div>
 
-              <button class="bp-buy-btn" id="btn-complete-bp-order" data-cursor="hover" style="margin-top: 1rem;">
+              <button class="bp-buy-btn" id="btn-complete-bp-order" type="button" data-cursor="hover" style="margin-top: 1rem;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
                 <span id="bp-btn-buy-label">Iniciar Proyecto con $8,250 MXN (50% Anticipo)</span>
               </button>
@@ -388,7 +352,6 @@ export function renderBrandingPurchaseView() {
                 <span class="bp-receipt-line-val" style="color: #10B981;">Incluida</span>
               </div>
 
-              <!-- Add-ons in receipt -->
               <div id="bp-receipt-addons-container"></div>
 
               <div class="bp-receipt-total">
@@ -413,33 +376,28 @@ export function renderBrandingPurchaseView() {
         </div>
       </section>
 
-      <!-- Signature Final CTA -->
-      ${renderFinalCta()}
+      <!-- 9. PROGRESSIVE STICKY CASE STUDY PYRAMID -->
+      ${renderStackingCases(blueprint)}
 
+      <!-- 10. FAQ + NUMBERED DIRECTORY + DIRECT CONTACT -->
+      ${renderFaqDirectoryAndContact('branding', blueprint)}
+
+      ${renderFinalCta()}
     </main>
   `;
 }
 
 export function initBrandingEvents() {
+  initServiceSharedInteractions();
+  initHeroStage('branding');
+  initBrandingShowcase();
   initFinalCtaEvents();
 
-  // 1. Kinetic Headline Rotator & Spline 3D Robot
-  initCategoryHeroEvents({
-    viewportId: 'bp-rotator-viewport',
-    activeId: 'bp-rotator-active',
-    underlineId: 'bp-rotator-underline',
-    canvasId: 'bp-spline-canvas',
-    loaderId: 'bp-spline-loader',
-    wrapId: 'bp-hero-spline-wrap',
-    spotlightId: 'bp-hero-spotlight'
-  });
-
-  // 2. Pricing & Dynamic Calculations
   let basePrice = 16500;
   let tierName = 'Ecosistema Visual 360°';
   let tierTime = '14 Días Hábiles';
   let tierKey = 'ecosistema';
-  let activeAddons = {
+  const activeAddons = {
     guardianship: false,
     impi: false,
     social: false
@@ -478,8 +436,8 @@ export function initBrandingEvents() {
     });
 
     const scheme = document.getElementById('bp-payment-scheme')?.value || '50-50';
-    let finalTotal = total;
-    let initialPayment = scheme === '50-50' ? total * 0.5 : total * 0.95;
+    const finalTotal = total;
+    const initialPayment = scheme === '50-50' ? total * 0.5 : total * 0.95;
 
     const totalEl = document.getElementById('bp-rec-total-price');
     const buyLabelEl = document.getElementById('bp-btn-buy-label');
@@ -497,7 +455,6 @@ export function initBrandingEvents() {
     }
   }
 
-  // Tier Card Selection
   document.querySelectorAll('.bp-tier-card').forEach(card => {
     const btn = card.querySelector('.bp-tier-select-btn');
     const selectTier = () => {
@@ -524,14 +481,13 @@ export function initBrandingEvents() {
     };
 
     btn?.addEventListener('click', selectTier);
-    card.addEventListener('click', (e) => {
+    card.addEventListener('click', e => {
       if (!e.target.closest('.bp-tier-select-btn')) {
         selectTier();
       }
     });
   });
 
-  // Add-on checkboxes
   ['guardianship', 'impi', 'social'].forEach(addonKey => {
     const chk = document.getElementById(`addon-bp-${addonKey}`);
     const card = document.getElementById(`addon-bp-${addonKey}-card`);
@@ -548,13 +504,11 @@ export function initBrandingEvents() {
     });
   });
 
-  // Payment Scheme Switch
   document.getElementById('bp-payment-scheme')?.addEventListener('change', () => {
     sounds.playClick();
     recalculateTotal();
   });
 
-  // Ir al checkout propio (#/checkout) con paquete, complementos y esquema de pago
   document.getElementById('btn-complete-bp-order')?.addEventListener('click', () => {
     const projectName = document.getElementById('bp-form-name')?.value.trim();
     const contactName = document.getElementById('bp-form-contact')?.value.trim();
@@ -568,7 +522,12 @@ export function initBrandingEvents() {
 
     sounds.playClick();
     const scheme = document.getElementById('bp-payment-scheme')?.value || '50-50';
-    const items = [`branding-${tierKey}`, ...Object.keys(activeAddons).filter((k) => activeAddons[k]).map((k) => `branding-addon-${k}`)];
+    const items = [
+      `branding-${tierKey}`,
+      ...Object.keys(activeAddons)
+        .filter(k => activeAddons[k])
+        .map(k => `branding-addon-${k}`)
+    ];
 
     startCheckout({
       items,
@@ -582,4 +541,8 @@ export function initBrandingEvents() {
       returnPath: '#/branding'
     });
   });
+}
+
+export function cleanupBrandingEvents() {
+  cleanupServicePage();
 }
