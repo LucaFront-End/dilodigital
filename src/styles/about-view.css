@@ -25,7 +25,7 @@
   top: -20px;
   right: -20px;
   font-family: var(--sm-font-heading);
-  font-size: clamp(8rem, 22vw, 20rem);
+  font-size: clamp(5rem, 14vw, 13rem);
   font-weight: 900;
   line-height: 0.75;
   color: rgba(20, 23, 24, 0.03);
@@ -48,11 +48,11 @@
 
 .ab-hero-title {
   font-family: var(--sm-font-heading);
-  font-size: clamp(2.8rem, 5.2vw, 5.2rem);
+  font-size: clamp(1.85rem, 3.4vw, 3.4rem);
   font-weight: 900;
   line-height: 1.12;
-  letter-spacing: 0.04em;
-  word-spacing: 0.12em;
+  letter-spacing: -0.03em;
+  word-spacing: normal;
   text-transform: uppercase;
   color: #141718;
   margin: 0 0 1.4rem;
@@ -368,7 +368,7 @@
 
 .ab-clock-time-display {
   font-family: var(--sm-font-heading);
-  font-size: clamp(3.2rem, 5.5vw, 5.2rem);
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
   font-weight: 900;
   color: var(--color-primary);
   line-height: 1;

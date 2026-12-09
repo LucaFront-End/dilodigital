@@ -117,10 +117,10 @@
 
 .pjd-hero-title {
   font-family: var(--sm-font-heading, sans-serif);
-  font-size: clamp(3.2rem, 7vw, 6.4rem);
+  font-size: clamp(2rem, 4.4vw, 4rem);
   font-weight: 900;
-  line-height: 0.94;
-  letter-spacing: 0.01em;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   color: var(--text-primary, #141718);
   margin: 0 0 1.5rem;
@@ -221,7 +221,7 @@
 
 .pjd-metric-val {
   font-family: var(--sm-font-heading, sans-serif);
-  font-size: clamp(2.8rem, 4.2vw, 4rem);
+  font-size: clamp(1.85rem, 2.8vw, 2.6rem);
   font-weight: 900;
   line-height: 1;
   color: var(--color-primary, #FF5A1F);
@@ -321,7 +321,7 @@
 
 .pjd-block-title {
   font-family: var(--sm-font-heading, sans-serif);
-  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
   font-weight: 900;
   line-height: 1.05;
   text-transform: uppercase;

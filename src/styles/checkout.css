@@ -31,7 +31,7 @@ body.dco-mode {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-family: var(--font-body, 'Outfit', system-ui, sans-serif);
   color: var(--dco-ink);
   background:
     radial-gradient(1100px 480px at 85% -10%, rgba(255, 90, 31, 0.09), transparent 60%),
@@ -1337,7 +1337,7 @@ body.dco-mode {
   backdrop-filter: blur(4px);
   opacity: 0;
   transition: opacity 0.2s ease;
-  font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-family: var(--font-body, 'Outfit', system-ui, sans-serif);
 }
 
 .dco-3ds-overlay.is-visible {

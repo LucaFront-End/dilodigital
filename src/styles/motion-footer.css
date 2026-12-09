@@ -41,7 +41,7 @@
   z-index: 1;
   pointer-events: auto;
   box-sizing: border-box;
-  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-body, 'Outfit', sans-serif);
   -webkit-font-smoothing: antialiased;
 
   /* Glass pill tokens */
@@ -104,11 +104,11 @@
   bottom: -3vh;
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--sm-font-heading, 'Manuka', sans-serif);
-  font-size: clamp(12rem, 24vw, 28vw);
-  line-height: 0.72;
+  font-family: var(--sm-font-heading, 'Unbounded', sans-serif);
+  font-size: clamp(6rem, 16vw, 19vw);
+  line-height: 0.9;
   font-weight: 900;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.04em;
   white-space: nowrap;
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.06);
@@ -156,7 +156,7 @@
   align-items: center;
   gap: 2.2rem;
   padding: 0 1.25rem;
-  font-family: var(--sm-font-body, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--sm-font-body, 'Outfit', sans-serif);
   font-size: clamp(0.72rem, 0.85vw, 0.82rem);
   font-weight: 800;
   letter-spacing: 0.25em;
@@ -193,11 +193,11 @@
 }
 
 .footer-text-glow {
-  font-family: var(--sm-font-heading, 'Manuka', sans-serif);
-  font-size: clamp(2.6rem, 5.2vw, 5.2rem);
+  font-family: var(--sm-font-heading, 'Unbounded', sans-serif);
+  font-size: clamp(1.75rem, 3.4vw, 3.4rem);
   font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: 0.035em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
   margin: 0 0 clamp(1rem, 2vh, 1.5rem);
   background: linear-gradient(180deg, #FFFFFF 15%, rgba(255, 255, 255, 0.72) 100%);
@@ -296,7 +296,7 @@
 }
 
 .footer-quick-title {
-  font-family: var(--sm-font-body, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--sm-font-body, 'Outfit', sans-serif);
   font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -315,7 +315,7 @@
 }
 
 .footer-quick-list a {
-  font-family: var(--sm-font-body, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--sm-font-body, 'Outfit', sans-serif);
   font-size: clamp(0.78rem, 0.88vw, 0.84rem);
   font-weight: 500;
   color: rgba(255, 255, 255, 0.68);
@@ -376,7 +376,7 @@
 }
 
 .footer-copyright {
-  font-family: var(--sm-font-body, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--sm-font-body, 'Outfit', sans-serif);
   font-size: clamp(0.72rem, 0.8vw, 0.78rem);
   font-weight: 600;
   letter-spacing: 0.1em;

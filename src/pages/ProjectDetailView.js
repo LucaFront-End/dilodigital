@@ -29,7 +29,7 @@ export function renderProjectDetailView(slugOrId) {
             <span class="cat-diamond-dot"></span>
             <span class="cat-tag-text">CASO NO ENCONTRADO</span>
           </div>
-          <h1 style="font-family: var(--sm-font-heading); font-size: clamp(3rem, 6vw, 5.5rem); margin: 0 0 1.5rem; text-transform: uppercase;">
+          <h1 style="font-family: var(--sm-font-heading); font-size: clamp(1.9rem, 3.8vw, 3.6rem); margin: 0 0 1.5rem; text-transform: uppercase;">
             ESTE PROYECTO NO EXISTE O FUE MOVIDO
           </h1>
           <p style="font-family: var(--sm-font-body); font-size: 1.15rem; color: var(--text-secondary); max-width: 560px; margin: 0 auto 2.5rem;">

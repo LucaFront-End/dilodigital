@@ -13,7 +13,7 @@ body.dlg-mode {
   --dlg-line: #E6E8EE;
   --dlg-primary: var(--color-primary, #FF5A1F);
   min-height: 100vh;
-  font-family: var(--font-body, 'Plus Jakarta Sans', system-ui, sans-serif);
+  font-family: var(--font-body, 'Outfit', system-ui, sans-serif);
   color: var(--dlg-ink);
   background:
     radial-gradient(1000px 420px at 90% -10%, rgba(255, 90, 31, 0.08), transparent 60%),

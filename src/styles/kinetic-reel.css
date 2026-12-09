@@ -1,6 +1,6 @@
 /* ================================================================
    THE KINETIC CINEMA REEL — HORIZONTAL SCROLL SHOWCASE STYLES
-   Design System: Manuka Display + Plus Jakarta Sans + Sadu Obsidian
+   Design System: Unbounded Display + Outfit + Sadu Obsidian
    ================================================================ */
 
 .kr-section {
@@ -67,7 +67,7 @@
 }
 
 .kr-hud-tag {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -278,7 +278,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.15);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -292,7 +292,7 @@
 }
 
 .kr-client-tag {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.8rem;
   font-weight: 600;
   color: rgba(236, 238, 238, 0.65);
@@ -334,7 +334,7 @@
 }
 
 .kr-card-summary {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(0.85rem, 1.05vw, 1rem);
   line-height: 1.45;
   color: rgba(236, 238, 238, 0.75);
@@ -371,7 +371,7 @@
 }
 
 .kr-metric-label {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.72rem;
   font-weight: 500;
   color: rgba(236, 238, 238, 0.55);
@@ -398,7 +398,7 @@
 }
 
 .kr-tag-chip {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.74rem;
   font-weight: 600;
   color: rgba(236, 238, 238, 0.6);
@@ -415,7 +415,7 @@
   background: var(--sm-turquoise);
   color: var(--sm-black);
   text-decoration: none;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.88rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -465,7 +465,7 @@
 }
 
 .kr-intro-desc {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(0.95rem, 1.15vw, 1.1rem);
   line-height: 1.5;
   color: rgba(236, 238, 238, 0.7);
@@ -486,7 +486,7 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   padding: 0.45rem 0.9rem;
   border-radius: 999px;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--sm-turquoise);
@@ -528,7 +528,7 @@
 }
 
 .kr-cta-desc {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(0.92rem, 1.1vw, 1.05rem);
   line-height: 1.5;
   color: rgba(236, 238, 238, 0.7);

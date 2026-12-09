@@ -91,7 +91,7 @@ const BRAND_ARCHETYPES = [
       { hex: '#78716C', name: 'Piedra' }
     ],
     impi: 'Clase NIZA 14 · Joyería & Metales',
-    typeNote: 'Manuka Display + Plus Jakarta Sans'
+    typeNote: 'Unbounded Display + Outfit'
   },
   {
     key: 'tech',
@@ -164,7 +164,7 @@ export function renderBrandingShowcase() {
                       ${a.swatches.map(s => `<i style="width:10px;height:10px;border-radius:50%;background:${s.hex};border:1px solid rgba(0,0,0,0.15);display:inline-block;"></i>`).join('')}
                     </div>
                   </div>
-                  <div style="font-family:var(--font-display);font-size:1.65rem;font-weight:900;text-transform:uppercase;color:#111317;">${a.title}</div>
+                  <div style="font-family:var(--font-display);font-size:1.18rem;font-weight:900;text-transform:uppercase;color:#111317;">${a.title}</div>
                   <div style="font-size:0.84rem;color:#4B5262;margin-top:4px;line-height:1.45;">${a.desc}</div>
                 </button>
               `).join('')}

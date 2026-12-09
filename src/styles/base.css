@@ -1,5 +1,4 @@
 /* Base & Typography Styles */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
 *, *::before, *::after {
   box-sizing: border-box;
@@ -85,23 +84,23 @@ img, svg, video {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-display);
   font-weight: 700;
-  letter-spacing: 0.03em;
-  word-spacing: 0.08em;
+  letter-spacing: -0.025em;
+  word-spacing: normal;
   color: var(--text-primary);
   line-height: 1.15;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 6.5vw, 5.2rem);
+  font-size: clamp(1.9rem, 4.2vw, 3.6rem);
   font-weight: 800;
 }
 
 h2 {
-  font-size: clamp(2rem, 4.2vw, 3.4rem);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 h3 {
-  font-size: clamp(1.4rem, 2.5vw, 2.1rem);
+  font-size: clamp(1.15rem, 1.9vw, 1.65rem);
 }
 
 h4 {
@@ -141,8 +140,8 @@ p {
   font-family: var(--font-display);
   font-weight: 800;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  word-spacing: 0.08em;
+  letter-spacing: -0.025em;
+  word-spacing: normal;
 }
 
 .badge {

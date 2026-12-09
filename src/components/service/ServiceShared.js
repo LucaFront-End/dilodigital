@@ -536,7 +536,7 @@ export function renderFaqDirectoryAndContact(activeId, blueprint) {
         <div class="sp-contact-split" data-sp-rv>
           <div>
             <span class="sp-eyebrow">Contacto directo · CDMX</span>
-            <h2 class="sp-sec-title" style="font-size:clamp(2.2rem,4.5vw,3.8rem);">${blueprint.bandTitleHtml}</h2>
+            <h2 class="sp-sec-title" style="font-size:clamp(1.55rem,2.9vw,2.6rem);">${blueprint.bandTitleHtml}</h2>
             <p class="sp-sec-lead" style="margin-top:14px;">${blueprint.bandLead}</p>
             <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
               ${blueprint.bandScrollTarget ? `

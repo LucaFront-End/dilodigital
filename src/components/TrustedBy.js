@@ -104,7 +104,7 @@ const BRANDS_ROW_2 = [
     svg: `
       <svg height="28" viewBox="0 0 76 28" fill="none">
         <rect width="76" height="28" rx="6" fill="#004481"/>
-        <text x="38" y="20.5" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="16" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">BBVA</text>
+        <text x="38" y="20.5" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="16" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">BBVA</text>
       </svg>
     `,
     tag: 'BANCA TIER 1'
@@ -115,7 +115,7 @@ const BRANDS_ROW_2 = [
     svg: `
       <svg height="28" viewBox="0 0 76 28" fill="none">
         <rect width="76" height="28" rx="6" fill="#111827"/>
-        <text x="35" y="20" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="17" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.5">kavak</text>
+        <text x="35" y="20" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="17" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.5">kavak</text>
         <circle cx="61" cy="9.5" r="2.8" fill="#2563EB"/>
       </svg>
     `,
@@ -127,7 +127,7 @@ const BRANDS_ROW_2 = [
     svg: `
       <svg height="34" viewBox="0 0 34 34" fill="none">
         <rect width="34" height="34" rx="8" fill="#820AD1"/>
-        <text x="17" y="24" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="19" fill="#FFFFFF" text-anchor="middle">nu</text>
+        <text x="17" y="24" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="19" fill="#FFFFFF" text-anchor="middle">nu</text>
       </svg>
     `,
     tag: 'FINTECH UNICORN'
@@ -138,7 +138,7 @@ const BRANDS_ROW_2 = [
     svg: `
       <svg height="28" viewBox="0 0 76 28" fill="none">
         <rect width="76" height="28" rx="6" fill="#E31B23"/>
-        <text x="38" y="20.5" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="17" fill="#FFD100" text-anchor="middle" letter-spacing="2">OXXO</text>
+        <text x="38" y="20.5" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="17" fill="#FFD100" text-anchor="middle" letter-spacing="2">OXXO</text>
       </svg>
     `,
     tag: 'RETAIL OMNICANAL'
@@ -161,7 +161,7 @@ const BRANDS_ROW_2 = [
     svg: `
       <svg height="28" viewBox="0 0 76 28" fill="none">
         <rect width="76" height="28" rx="6" fill="#004481"/>
-        <text x="38" y="20" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-weight="900" font-size="15" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BIMBO</text>
+        <text x="38" y="20" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="15" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BIMBO</text>
       </svg>
     `,
     tag: 'ENTERPRISE B2C'

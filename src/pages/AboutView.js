@@ -71,7 +71,7 @@ export function renderAboutView() {
                 <span class="cat-diamond-dot"></span>
                 <span class="cat-tag-text" style="color: #ECEEEE;">CÓDIGO DE HONOR DILO</span>
               </div>
-              <h2 style="font-family: var(--sm-font-heading); font-size: clamp(2.4rem, 4.2vw, 4rem); font-weight: 900; line-height: 0.9; text-transform: uppercase; color: #FFFFFF; margin-bottom: 1.2rem;">
+              <h2 style="font-family: var(--sm-font-heading); font-size: clamp(1.65rem, 2.8vw, 2.7rem); font-weight: 900; line-height: 1.12; text-transform: uppercase; color: #FFFFFF; margin-bottom: 1.2rem;">
                 NUESTRAS 4 CONVICCIONES <span class="cat-hero-title-accent">NO NEGOCIABLES</span>
               </h2>
               <p style="font-family: var(--sm-font-body); font-size: 1.05rem; line-height: 1.6; color: rgba(236, 238, 238, 0.7); margin-bottom: 2rem;">

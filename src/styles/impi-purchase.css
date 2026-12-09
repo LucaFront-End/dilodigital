@@ -26,7 +26,7 @@
   top: -20px;
   right: -20px;
   font-family: var(--sm-font-heading);
-  font-size: clamp(8rem, 22vw, 20rem);
+  font-size: clamp(5rem, 14vw, 13rem);
   font-weight: 900;
   line-height: 0.75;
   color: rgba(255, 90, 31, 0.05);
@@ -51,11 +51,11 @@
 
 .impi-hero-title {
   font-family: var(--sm-font-heading);
-  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  font-size: clamp(1.75rem, 3.3vw, 3.2rem);
   font-weight: 900;
   line-height: 1.12;
-  letter-spacing: 0.04em;
-  word-spacing: 0.12em;
+  letter-spacing: -0.03em;
+  word-spacing: normal;
   text-transform: uppercase;
   color: #141718;
   margin-bottom: 1.25rem;
@@ -231,7 +231,7 @@
 }
 
 .impi-scan-brand-title {
-  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-body, 'Outfit', sans-serif);
   font-size: 1.05rem;
   font-weight: 800;
   color: #141718;
@@ -333,7 +333,7 @@
 
 .impi-stage-meta h5 {
   margin: 0 0 0.25rem 0;
-  font-family: var(--font-body, 'Plus Jakarta Sans', sans-serif);
+  font-family: var(--font-body, 'Outfit', sans-serif);
   font-size: 0.92rem;
   font-weight: 700;
   color: #1E293B;
@@ -449,7 +449,7 @@
 }
 
 .impi-res-title {
-  font-family: var(--sm-font-body), 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--sm-font-body), 'Outfit', sans-serif;
   font-size: clamp(1.22rem, 2vw, 1.38rem);
   font-weight: 800;
   line-height: 1.35;
@@ -707,7 +707,7 @@
 
 .impi-price-val {
   font-family: var(--sm-font-heading);
-  font-size: 2.8rem;
+  font-size: 2.05rem;
   font-weight: 900;
   color: var(--color-primary);
   line-height: 1;
@@ -1412,7 +1412,7 @@
 
 .impi-total-num {
   font-family: var(--sm-font-heading);
-  font-size: 2.2rem;
+  font-size: 1.7rem;
   font-weight: 900;
   color: var(--color-primary);
   line-height: 1;
@@ -1834,7 +1834,7 @@ body:has(.dilo-modal-backdrop.is-active) .site-header {
 }
 
 .dilo-modal-title {
-  font-family: var(--sm-font-body), 'Plus Jakarta Sans', sans-serif;
+  font-family: var(--sm-font-body), 'Outfit', sans-serif;
   font-size: 1.35rem;
   font-weight: 800;
   color: #0F172A;

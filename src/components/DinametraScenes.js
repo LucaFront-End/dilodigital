@@ -83,7 +83,7 @@ export function drawImpi(t) {
     outSvg += `
       <g transform="translate(${pt(ip)}) scale(${dScale})" opacity="${prog(t, 5.0, 5.6).toFixed(3)}">
         <rect x="-18" y="-18" width="36" height="36" rx="8" fill="${ACCENT}" transform="rotate(45)" />
-        <text x="0" y="6" font-size="18" fill="#FFFFFF" font-weight="900" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif">®</text>
+        <text x="0" y="6" font-size="18" fill="#FFFFFF" font-weight="900" text-anchor="middle" font-family="'Outfit', sans-serif">®</text>
       </g>
     `;
   }
@@ -158,7 +158,7 @@ export function drawMarketing(t) {
     outSvg += `
       <g transform="translate(500, 80) scale(${out(rocketP)})">
         <circle r="18" fill="${ACCENT}" />
-        <text x="0" y="5" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF" font-family="'Plus Jakarta Sans'">ROAS</text>
+        <text x="0" y="5" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF" font-family="'Outfit'">ROAS</text>
       </g>
     `;
   }
@@ -209,7 +209,7 @@ export function drawWeb(t) {
   outSvg += `
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${INK}" stroke-opacity="0.1" stroke-width="8" stroke-dasharray="4 4" />
     <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${MINT}" stroke-width="8" pathLength="1" stroke-dasharray="${gaugeP} 1" stroke-linecap="round" transform="rotate(-90 ${cx} ${cy})" />
-    <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="24" font-weight="900" fill="${MINT}" font-family="'Plus Jakarta Sans'">100</text>
+    <text x="${cx}" y="${cy - 2}" text-anchor="middle" font-size="24" font-weight="900" fill="${MINT}" font-family="'Outfit'">100</text>
     <text x="${cx}" y="${cy + 18}" text-anchor="middle" font-size="10" font-weight="800" fill="${INK}" fill-opacity="0.6" style="${mono}">PAGESPEED</text>
   `;
 

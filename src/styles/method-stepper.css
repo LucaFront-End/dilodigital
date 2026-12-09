@@ -61,7 +61,7 @@
 
 .ss-mobile-eyebrow {
   display: block;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.8rem;
   font-weight: 700;
   color: #FF5A1F;
@@ -72,12 +72,12 @@
 
 .ss-mobile-heading {
   font-family: var(--sm-font-heading);
-  font-size: 1.8rem;
+  font-size: 1.3rem;
   font-weight: 900;
   text-transform: uppercase;
   color: #141718;
   margin: 0;
-  line-height: 0.95;
+  line-height: 1.12;
   letter-spacing: -0.5px;
 }
 
@@ -205,7 +205,7 @@
 }
 
 .ss-card-desc {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(0.88rem, 0.98vw, 1.02rem);
   line-height: 1.5;
   color: #4A5568;
@@ -250,7 +250,7 @@
   border-radius: 8px;
   padding: 0.42rem 0.68rem;
   box-sizing: border-box;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.82rem;
   font-weight: 600;
   color: #16253F;
@@ -373,7 +373,7 @@
 }
 
 .ss-left-eyebrow {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
   color: #FF5A1F;
@@ -417,7 +417,7 @@
 }
 
 .ss-step-pill-name {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
   color: #16253F;
@@ -466,11 +466,11 @@
 
 .ss-left-title h2 {
   font-family: var(--sm-font-heading);
-  font-size: clamp(2.4rem, 3.4vw, 3.6rem);
+  font-size: clamp(1.6rem, 2.4vw, 2.4rem);
   font-weight: 900;
   color: #141718;
-  line-height: 0.92;
-  letter-spacing: -1px;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-transform: uppercase;
   margin: 0;
   text-wrap: balance;
@@ -492,7 +492,7 @@
   padding: 0.75rem 1.6rem;
   border-radius: 9999px;
   border: none;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;

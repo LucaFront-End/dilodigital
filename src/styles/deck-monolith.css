@@ -1,6 +1,6 @@
 /* ================================================================
    THE DECK MONOLITH — NATIVE CSS STICKY 3D STACKING CARDS CSS
-   Design System: Manuka Display + Plus Jakarta Sans + Sadu Palette
+   Design System: Unbounded Display + Outfit + Sadu Palette
    100% Native CSS Sticky Engine: Zero Snap Bouncing, Zero Pin Jitter
    ================================================================ */
 
@@ -58,7 +58,7 @@
 }
 
 .sm-deck-tag-text {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.5px;
@@ -90,7 +90,7 @@
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   color: rgba(22, 24, 24, 0.5);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
@@ -257,7 +257,7 @@
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.3px;
@@ -271,7 +271,7 @@
 }
 
 .sm-deck-highlight-tag {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.76rem;
   font-weight: 600;
   color: rgba(236, 238, 238, 0.55);
@@ -292,7 +292,7 @@
 }
 
 .sm-deck-card-concept {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(0.88rem, 1.1vw, 1.05rem);
   font-weight: 400;
   line-height: 1.4;
@@ -313,7 +313,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: clamp(0.74rem, 0.9vw, 0.84rem);
   font-weight: 500;
   color: rgba(236, 238, 238, 0.85);
@@ -357,7 +357,7 @@
 }
 
 .sm-deck-stat-lbl {
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.72rem;
   font-weight: 500;
   color: rgba(236, 238, 238, 0.5);
@@ -372,7 +372,7 @@
   background: var(--sm-turquoise);
   color: var(--sm-black);
   text-decoration: none;
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.92rem;
   font-weight: 700;
   letter-spacing: 0;
@@ -437,7 +437,7 @@
   padding: 0.35rem 0.75rem;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.15);
-  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-family: 'Outfit', sans-serif;
   font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.3px;
