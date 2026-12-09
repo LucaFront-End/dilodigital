@@ -124,7 +124,7 @@ function shell(inner, returnPath = '#/') {
       ${renderCheckoutHeader(returnPath)}
       <div class="dco-test-banner" id="dco-test-banner" hidden></div>
       <div class="dco-print-head" aria-hidden="true">
-        <img src="/brand/dilo-logo-dark.png" alt="" width="70" height="38">
+        <img src="/brand/dilo-logo-dark.png" alt="" width="132" height="28">
         <div><strong>Comprobante de pago</strong><span>Dilo Digital MX · hola@dilodigitalmx.com · WhatsApp +52 55 9244 1070</span></div>
       </div>
       <div class="dco-container dco-result-container" id="dco-result-root">${inner}</div>

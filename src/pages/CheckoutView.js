@@ -174,7 +174,7 @@ function renderHeader(returnPath) {
       <div class="dco-header-inner">
         <a href="${esc(returnPath)}" class="dco-back" id="dco-back-link">${icons.arrowLeft(16)}<span>Volver</span></a>
         <a href="#/" class="dco-logo" aria-label="Dilo Digital — Inicio">
-          <img src="/brand/dilo-logo-dark.png" alt="Dilo Digital" width="70" height="38">
+          <img src="/brand/dilo-logo-dark.png" alt="Dilo Digital" width="132" height="28">
         </a>
         <span class="dco-secure-pill">${icons.lock(14)}<span>Pago seguro</span></span>
       </div>

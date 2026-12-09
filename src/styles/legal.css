@@ -6,10 +6,6 @@ body.dlg-mode {
   background: #F6F6F9;
 }
 
-body.dlg-mode .aww-cursor {
-  display: none !important;
-}
-
 .dlg-page {
   --dlg-ink: #121316;
   --dlg-ink-2: #525866;
@@ -84,7 +80,7 @@ body.dlg-mode .aww-cursor {
 }
 
 .dlg-logo img {
-  height: 36px;
+  height: 28px;
   width: auto;
   display: block;
 }
@@ -370,7 +366,7 @@ body.dlg-mode .aww-cursor {
   }
 
   .dlg-logo img {
-    height: 30px;
+    height: 22px;
   }
 
   .dlg-hero {

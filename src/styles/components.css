@@ -1,110 +1,5 @@
 /* Component Styles for Dilo Digital MX */
 
-/* 1. Custom Awwwards Cursor */
-.aww-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 10000;
-  display: none;
-  transform: translate3d(-100px, -100px, 0);
-  transition: opacity 0.2s ease;
-}
-
-@media (pointer: fine) {
-  .aww-cursor.is-active {
-    display: block;
-  }
-}
-
-.aww-cursor-dot {
-  position: absolute;
-  top: -4px;
-  left: -4px;
-  width: 8px;
-  height: 8px;
-  background-color: var(--color-primary);
-  border-radius: 50%;
-  pointer-events: none;
-  transition: transform 0.15s ease, opacity 0.2s ease;
-}
-
-.aww-cursor-ring {
-  position: absolute;
-  top: -20px;
-  left: -20px;
-  width: 40px;
-  height: 40px;
-  border: 1.5px solid rgba(226, 28, 33, 0.4);
-  border-radius: 50%;
-  pointer-events: none;
-  transition: width 0.25s var(--ease-out), height 0.25s var(--ease-out),
-              top 0.25s var(--ease-out), left 0.25s var(--ease-out),
-              border-color 0.2s ease, background-color 0.25s var(--ease-out);
-}
-
-.aww-cursor-badge {
-  position: absolute;
-  top: -12px;
-  left: -12px;
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-size: 0.65rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: #FFFFFF;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-  pointer-events: none;
-}
-
-/* Cursor States */
-.aww-cursor.state-hover .aww-cursor-ring {
-  top: -26px;
-  left: -26px;
-  width: 52px;
-  height: 52px;
-  border-color: var(--color-primary);
-  background-color: rgba(226, 28, 33, 0.08);
-}
-
-.aww-cursor.state-view .aww-cursor-ring,
-.aww-cursor.state-explore .aww-cursor-ring,
-.aww-cursor.state-cotizar .aww-cursor-ring {
-  top: -42px;
-  left: -42px;
-  width: 84px;
-  height: 84px;
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-glow);
-}
-
-.aww-cursor.state-view .aww-cursor-dot,
-.aww-cursor.state-explore .aww-cursor-dot,
-.aww-cursor.state-cotizar .aww-cursor-dot {
-  opacity: 0;
-}
-
-.aww-cursor.state-view .aww-cursor-badge,
-.aww-cursor.state-explore .aww-cursor-badge,
-.aww-cursor.state-cotizar .aww-cursor-badge {
-  top: -10px;
-  left: -35px;
-  width: 70px;
-  height: 20px;
-  opacity: 1;
-}
-
-.aww-cursor.is-down .aww-cursor-ring {
-  transform: scale(0.85);
-}
-
 /* 2. Buttons */
 .btn {
   display: inline-flex;
@@ -282,14 +177,24 @@
 }
 
 .brand-logo img {
-  height: 42px;
+  height: 32px;
   width: auto;
   object-fit: contain;
   transition: transform 0.25s var(--ease-elastic);
 }
 
+.brand-logo .brand-logo-light {
+  display: none;
+}
+
 .brand-logo:hover img {
   transform: scale(1.04) rotate(-1deg);
+}
+
+@media (max-width: 768px) {
+  .brand-logo img {
+    height: 26px;
+  }
 }
 
 .nav-menu {

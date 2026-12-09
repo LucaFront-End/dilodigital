@@ -33,7 +33,6 @@ import { renderFooter, initFooterEvents } from './components/Footer.js';
 import { renderEstimatorModal, initEstimatorEvents } from './components/EstimatorModal.js';
 import { renderWixChatWidget, initWixChatEvents } from './components/WixChatWidget.js';
 import { renderDiscountPopupModal, initDiscountPopupEvents } from './components/DiscountPopupModal.js';
-import { CustomCursor } from './utils/Cursor.js';
 
 import { renderHomeView, initHomeEvents } from './pages/HomeView.js';
 import { renderCategoryView, initCategoryEvents } from './pages/CategoryView.js';
@@ -72,7 +71,6 @@ class App {
     }
     this.appEl = document.getElementById('app');
     this.defaultTitle = document.title;
-    this.cursor = new CustomCursor();
     initPixel();
     this.init();
   }

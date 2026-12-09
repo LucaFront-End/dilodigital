@@ -4230,9 +4230,13 @@ html.sp-anim [data-sp-rv].is-in {
   100% { top: 100%; }
 }
 
-/* White logo while the header floats over the dark video */
-body:has(.sp-hero--video) .site-header:not(.is-scrolled) .brand-logo img {
-  filter: brightness(0) invert(1);
+/* White + orange logo while the header floats over the dark video */
+body:has(.sp-hero--video) .site-header:not(.is-scrolled) .brand-logo .brand-logo-dark {
+  display: none;
+}
+
+body:has(.sp-hero--video) .site-header:not(.is-scrolled) .brand-logo .brand-logo-light {
+  display: block;
 }
 
 @media (max-width: 720px) {

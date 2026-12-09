@@ -138,7 +138,7 @@ export function renderLegalView(key) {
       <header class="dlg-header">
         <div class="dlg-header-inner">
           <a href="#/" class="dlg-back" id="dlg-back">${icons.arrowLeft(16)}<span>Volver al sitio</span></a>
-          <a href="#/" class="dlg-logo" aria-label="Dilo Digital — Inicio"><img src="/brand/dilo-logo-dark.png" alt="Dilo Digital" width="70" height="38"></a>
+          <a href="#/" class="dlg-logo" aria-label="Dilo Digital — Inicio"><img src="/brand/dilo-logo-dark.png" alt="Dilo Digital" width="132" height="28"></a>
           <a href="${other.path}" class="dlg-switch" id="dlg-switch">${esc(other.title.split(' ')[0] === 'Aviso' ? 'Aviso de privacidad' : 'Términos')}</a>
         </div>
       </header>

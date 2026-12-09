@@ -30,7 +30,8 @@ export function renderNavbar(activeRoute = 'home') {
       <div class="nav-container">
         <!-- Logo -->
         <a href="#/" class="brand-logo" data-cursor="hover" title="Dilo Digital MX">
-          <img src="/brand/dilo-logo-dark.png" alt="Dilo Digital MX" onerror="this.src='/brand/dilo-logo.png'; this.style.filter='invert(1)';">
+          <img src="/brand/dilo-logo-dark.png" alt="Dilo Digital MX" class="brand-logo-dark" width="151" height="32">
+          <img src="/brand/dilo-logo.png" alt="" aria-hidden="true" class="brand-logo-light" width="151" height="32">
         </a>
 
         <!-- Desktop Navigation -->
@@ -110,7 +111,7 @@ export function renderNavbar(activeRoute = 'home') {
       <div class="mobile-nav-drawer" id="mobile-nav-drawer">
         <div class="mobile-drawer-content">
           <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
-            <img src="/brand/dilo-logo-dark.png" alt="Dilo Digital" style="height: 38px;">
+            <img src="/brand/dilo-logo-dark.png" alt="Dilo Digital" style="height: 28px; width: auto;">
             <button class="modal-close-btn" id="btn-close-mobile-nav" aria-label="Cerrar">✕</button>
           </div>
           <div style="display: flex; flex-direction: column; gap: 1rem; font-size: 1.15rem; font-weight: 700;">
