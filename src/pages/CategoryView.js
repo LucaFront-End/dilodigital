@@ -7,6 +7,7 @@
 import { CATEGORIES } from '../data/categories.js';
 import { SERVICE_BLUEPRINTS } from '../data/serviceBlueprints.js';
 import { renderFinalCta, initFinalCtaEvents } from '../components/FinalCta.js';
+import { renderWebLandingView, initWebLandingEvents } from './WebLandingView.js';
 import {
   renderServiceHero,
   renderWorkWall,
@@ -99,6 +100,9 @@ function initBespokeShowcase(catId) {
 
 export function renderCategoryView(slug = 'marketing-digital') {
   const category = resolveCategoryBySlug(slug);
+  if (category.id === 'web-ecommerce') {
+    return renderWebLandingView();
+  }
   const blueprint = SERVICE_BLUEPRINTS[category.id] || SERVICE_BLUEPRINTS.marketing;
 
   return `
@@ -126,6 +130,10 @@ export function renderCategoryView(slug = 'marketing-digital') {
 
 export function initCategoryEvents(slug = 'marketing-digital') {
   const category = resolveCategoryBySlug(slug);
+  if (category.id === 'web-ecommerce') {
+    initWebLandingEvents();
+    return;
+  }
   initServiceSharedInteractions();
   initHeroStage(category.id);
   initBespokeShowcase(category.id);

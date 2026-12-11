@@ -27,6 +27,7 @@ import './styles/legal.css';
 import './styles/project-detail.css';
 import './styles/discount-popup.css';
 import './styles/service-spekgen.css';
+import './styles/web-awwwards.css';
 
 import { renderNavbar, initNavbarEvents } from './components/Navbar.js';
 import { renderFooter, initFooterEvents } from './components/Footer.js';
