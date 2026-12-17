@@ -4,6 +4,7 @@
 // Brand Tokens: Unbounded + Outfit, #FFFFFF / #F7F7F5, #0B0C0F, #FF5A1F
 // ================================================================
 
+import confetti from 'canvas-confetti';
 import { PROJECTS } from '../data/projects.js';
 import {
   registerServiceCleanup,
@@ -17,112 +18,106 @@ const DEVICE_META = [
   { num: '04 / 04', label: 'Checkout Mobile · 12 MSI' }
 ];
 
-const ISO_LAYERS = [
+const SITE_TYPES = [
   {
-    num: '01',
-    title: 'Interfaz de Conversión',
-    sub: 'Diseño editorial enfocado en guiar al clic de compra.',
-    renderFace: () => `
-      <div class="wx-slab-head">
-        <span>01 // INTERFAZ &amp; UX</span>
-        <span style="color:var(--wx-orange);">3.8% CONV.</span>
-      </div>
-      <div class="wx-slab0-grid">
-        <div>
-          <div style="font-family:var(--font-display);font-size:0.78rem;font-weight:900;line-height:1.05;color:var(--wx-ink);">Arquitectura B2B</div>
-          <div style="margin-top:4px;font-size:0.62rem;color:var(--wx-ink-2);">Propuesta clara + CTA directo</div>
-          <span style="display:inline-block;margin-top:8px;padding:4px 9px;border-radius:999px;background:var(--wx-orange);color:#fff;font-size:0.56rem;font-weight:800;">Cotizar ahora →</span>
-        </div>
-        <img src="/images/heroes/hero-web.jpg" alt="Interfaz editorial" loading="eager">
-      </div>
-      <div class="wx-slab0-metrics">
-        <span>CTA Visible</span>
-        <span>0.7s Hero</span>
-        <span>UX Mobile</span>
-      </div>
-    `
+    id: 'Sitio web',
+    code: '01 · SERVICIOS & CORPORATIVO',
+    desc: 'Presenta tu empresa con autoridad, posiciona tus servicios en Google y convierte visitas en cotizaciones.',
+    ideal: 'Despachos, clínicas, constructoras, agencias y empresas de servicios B2B o B2C.',
+    schematic: 'corp'
   },
   {
-    num: '02',
-    title: 'Capas 3D & Motion',
-    sub: 'Animaciones fluidas a 60fps que elevan tu marca.',
-    renderFace: () => `
-      <div class="wx-slab-head">
-        <span>02 // CURVAS MOTION 60FPS</span>
-        <span style="color:var(--wx-mint);">GPU NATIVE</span>
-      </div>
-      <svg viewBox="0 0 340 100" fill="none" style="width:100%;height:96px;" aria-hidden="true">
-        <line x1="16" y1="86" x2="324" y2="86" stroke="rgba(13,14,17,0.1)" stroke-dasharray="4 4"/>
-        <line x1="20" y1="86" x2="105" y2="86" stroke="rgba(255,90,31,0.45)" stroke-width="1.5"/>
-        <line x1="220" y1="18" x2="316" y2="18" stroke="rgba(255,90,31,0.45)" stroke-width="1.5"/>
-        <path d="M 20 86 C 105 86, 115 18, 316 18" stroke="#0D0E11" stroke-width="2.5"/>
-        <circle cx="20" cy="86" r="4" fill="#0D0E11"/>
-        <circle cx="105" cy="86" r="4.5" fill="#FF5A1F"/>
-        <circle cx="220" cy="18" r="4.5" fill="#FF5A1F"/>
-        <circle cx="316" cy="18" r="4" fill="#10B981"/>
-      </svg>
-      <div class="wx-slab1-bars">
-        <div class="wx-slab1-bar"><span>Scroll Sticky</span><i style="width:92%;"></i></div>
-        <div class="wx-slab1-bar"><span>Parallax 3D</span><i style="width:76%;"></i></div>
-        <div class="wx-slab1-bar"><span>Frame Budget</span><i style="width:100%;background:var(--wx-mint);"></i></div>
-      </div>
-    `
+    id: 'Tienda online',
+    code: '02 · E-COMMERCE D2C',
+    desc: 'Catálogo autogestionable con carrito ágil, pagos con tarjeta a MSI, SPEI u OXXO y envíos automatizados.',
+    ideal: 'Marcas propias, moda, cosmética, hogar y comercios que venden directo al público.',
+    schematic: 'shop'
   },
   {
-    num: '03',
-    title: 'Sistema Modular Figma',
-    sub: 'Componentes escalables, grilla suiza y tokens de marca.',
-    renderFace: () => `
-      <div class="wx-slab-head">
-        <span>03 // FIGMA DESIGN SYSTEM</span>
-        <span style="color:var(--wx-orange);">12 COL GRID</span>
-      </div>
-      <div class="wx-slab2-tokens">
-        <div class="wx-slab2-type">
-          <div style="font-family:var(--font-display);font-size:1.45rem;font-weight:900;line-height:1;">Aa</div>
-          <div style="font-size:0.58rem;font-weight:700;color:var(--wx-ink-2);margin-top:4px;">Unbounded + Outfit</div>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <div class="wx-slab2-swatches">
-            <i style="background:#0B0C0F;"></i>
-            <i style="background:#FF5A1F;"></i>
-            <i style="background:#F7F7F5;"></i>
-          </div>
-          <div style="font-size:0.58rem;font-weight:700;color:var(--wx-ink-2);">Tokens Desktop · Mobile</div>
-        </div>
-      </div>
-      <div class="wx-slab0-metrics">
-        <span>Botón CTA</span>
-        <span>Card PDP</span>
-        <span>Breakpoints</span>
-      </div>
-    `
+    id: 'Tienda mayorista',
+    code: '03 · B2B & DISTRIBUIDORES',
+    desc: 'Portal mayorista con precios escalonados por volumen, cuentas aprobadas, pedidos por lote y recompra rápida.',
+    ideal: 'Fabricantes, importadores y distribuidores con catálogo por volumen o clientes recurrentes.',
+    schematic: 'b2b'
   },
   {
-    num: '04',
-    title: 'Motor Headless & Pagos MX',
-    sub: 'Wix Studio CMS, Vite Edge y cobros automatizados.',
-    renderFace: () => `
-      <div class="wx-slab-head">
-        <span style="color:#FF875C;">04 // WIX HEADLESS + EDGE</span>
-        <span style="color:#34D399;">API LIVE</span>
-      </div>
-      <div class="wx-slab3-nodes">
-        <div class="wx-slab3-pill">Wix Studio CMS</div>
-        <div class="wx-slab3-pill wx-slab3-pill--orange">API Headless</div>
-        <div class="wx-slab3-pill">Vite Edge 0.7s</div>
-      </div>
-      <svg viewBox="0 0 340 42" fill="none" style="width:100%;height:34px;" aria-hidden="true">
-        <path d="M55 4 V20 H285 V4 M170 4 V38 M55 20 V38 M285 20 V38" stroke="rgba(255,90,31,0.55)" stroke-width="1.6"/>
-      </svg>
-      <div class="wx-slab3-nodes">
-        <div class="wx-slab3-pill">Stripe · 12 MSI</div>
-        <div class="wx-slab3-pill">SPEI · OXXO</div>
-        <div class="wx-slab3-pill">Skydropx · CRM</div>
-      </div>
-    `
+    id: 'Plataforma de cursos',
+    code: '04 · ACADEMIA & CURSOS',
+    desc: 'Academia online con acceso privado para alumnos, lecciones en video, venta de cursos o membresías y certificados.',
+    ideal: 'Academias, consultores, creadores y empresas que monetizan formación digital.',
+    schematic: 'lms'
   }
 ];
+
+const ANATOMY_POINTS = [
+  {
+    num: 1,
+    title: 'Titular y CTA visibles',
+    arrow: 'Convierte',
+    desc: 'Mensaje claro desde el primer vistazo y llamado a la acción visible para transformar visitas en prospectos.',
+    x: 34,
+    y: 50
+  },
+  {
+    num: 2,
+    title: 'Diseño a medida',
+    arrow: 'Único, no plantilla',
+    desc: 'Creado desde cero en Figma y Wix Studio con la personalidad real de tu marca para diferenciarte.',
+    x: 75,
+    y: 31
+  },
+  {
+    num: 3,
+    title: 'Velocidad de carga',
+    arrow: 'Google lo premia y el cliente no se va',
+    desc: 'Carga en menos de un segundo y Core Web Vitals optimizados para retener visitas y escalar posiciones.',
+    x: 76,
+    y: 5.5
+  },
+  {
+    num: 4,
+    title: 'Estructura SEO',
+    arrow: 'Prospectos orgánicos',
+    desc: 'Títulos jerárquicos, páginas por servicio o ciudad y blog preparado para atraer búsquedas sin anuncios.',
+    x: 73,
+    y: 69
+  },
+  {
+    num: 5,
+    title: 'WhatsApp y formulario',
+    arrow: 'El prospecto te escribe en un clic',
+    desc: 'Contacto inmediato por WhatsApp o formulario corto justo cuando el cliente decide cotizar.',
+    x: 46,
+    y: 88
+  },
+  {
+    num: 6,
+    title: 'Versión móvil',
+    arrow: 'La mayoría de tus visitas llegan por celular',
+    desc: 'Diseño adaptable pensado primero para teléfono: navegación fluida, lectura clara y clic inmediato.',
+    x: 80,
+    y: 47
+  }
+];
+
+const CASE_WEB_KPIS = {
+  'case-lumina': [
+    { kind: 'Tráfico orgánico', value: '+280%', label: 'Visitas desde Google (Top 3)' },
+    { kind: 'Conversión', value: '+240%', label: 'Cotizaciones calificadas' }
+  ],
+  'case-vesta': [
+    { kind: 'Tráfico orgánico', value: '+310%', label: 'Búsquedas comerciales sin pauta' },
+    { kind: 'Conversión', value: '3.8%', label: 'Tasa de compra en tienda' }
+  ],
+  'case-nomada': [
+    { kind: 'Tráfico orgánico', value: '+225%', label: 'Lectores de blog y catálogo' },
+    { kind: 'Conversión', value: '+190%', label: 'Suscripciones recurrentes' }
+  ],
+  'case-nexus': [
+    { kind: 'Tráfico orgánico', value: '+195%', label: 'Captación B2B en buscadores' },
+    { kind: 'Conversión', value: '44%', label: 'Cierre de onboarding digital' }
+  ]
+};
 
 const MINI_MARK_SVG = `
   <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
@@ -154,13 +149,16 @@ function renderHeroAct() {
           <h1 class="wx-hero-h1">
             Arquitectura digital<br><span class="wx-accent">que convierte.</span>
           </h1>
+          <p class="wx-hero-sub">
+            Sitios web únicos, hechos para convertir y para que te encuentren en Google.
+          </p>
           <div class="wx-hero-actions">
-            <button type="button" class="wx-cta-primary" data-wx-magnetic onclick="window.dispatchEvent(new CustomEvent('open-cotizador-modal'))">
+            <button type="button" class="wx-cta-primary" data-wx-magnetic data-wx-scroll="wx-finale">
               <span>Cotizar proyecto</span>
               <span aria-hidden="true">↗</span>
             </button>
-            <button type="button" class="wx-cta-ghost" data-wx-scroll="wx-manifesto">
-              <span>Ver dispositivos</span>
+            <button type="button" class="wx-cta-ghost" data-wx-scroll="wx-promises">
+              <span>Ver por qué funcionan</span>
               <span aria-hidden="true">↓</span>
             </button>
           </div>
@@ -336,94 +334,341 @@ function renderHeroAct() {
   `;
 }
 
-function renderManifestoAct() {
+function renderPromisesStrip() {
+  const promises = [
+    {
+      title: 'Diseñados para convertir.',
+      desc: 'Cada sección guía al clic de cotización o compra.',
+      icon: `
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="17" cy="17" r="11" stroke="#0B0C0F" stroke-width="2.2"/>
+          <circle cx="17" cy="17" r="5" stroke="#FF5A1F" stroke-width="2.2"/>
+          <path d="M19 19L30 23.5L24.5 25.5L22.5 31L19 19Z" fill="#FF5A1F" stroke="#0B0C0F" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+      `
+    },
+    {
+      title: 'Únicos, no plantillas.',
+      desc: 'Diseño a medida en Figma y Wix Studio, con tu identidad.',
+      icon: `
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="6" y="7" width="24" height="22" rx="4" stroke="#0B0C0F" stroke-width="2.2"/>
+          <path d="M14 25L25 11L21 25L14 25Z" fill="#FF5A1F" opacity="0.22"/>
+          <path d="M12 24L18 11L24 24" stroke="#FF5A1F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="7" r="2.5" fill="#FF5A1F"/>
+          <circle cx="30" cy="7" r="2.5" fill="#FF5A1F"/>
+          <circle cx="6" cy="29" r="2.5" fill="#FF5A1F"/>
+          <circle cx="30" cy="29" r="2.5" fill="#FF5A1F"/>
+        </svg>
+      `
+    },
+    {
+      title: 'Posicionamiento orgánico.',
+      desc: 'SEO fuerte desde el día uno para que lleguen prospectos sin pagar anuncios.',
+      icon: `
+        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="5" y="21" width="5" height="9" rx="2" fill="#0B0C0F"/>
+          <rect x="13" y="15" width="5" height="15" rx="2" fill="#0B0C0F"/>
+          <rect x="21" y="9" width="5" height="21" rx="2" fill="#FF5A1F"/>
+          <path d="M6 14L15 8L21 10L30 4" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="30" cy="4" r="2.5" fill="#10B981"/>
+        </svg>
+      `
+    }
+  ];
+
   return `
-    <section class="wx-manifesto" id="wx-manifesto">
-      <div class="wx-mani-sticky">
-        <div class="wx-mani-row" data-mani-row="0">
-          <span class="wx-ink-word">DISEÑO</span>
-          <span class="wx-inline-pill wx-inline-pill--figma" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="4" y="4" width="16" height="16" rx="2"/>
-              <circle cx="4" cy="4" r="2" fill="#FF5A1F" stroke="none"/>
-              <circle cx="20" cy="4" r="2" fill="#FF5A1F" stroke="none"/>
-              <circle cx="4" cy="20" r="2" fill="#FF5A1F" stroke="none"/>
-              <circle cx="20" cy="20" r="2" fill="#FF5A1F" stroke="none"/>
-            </svg>
-            <span>Figma UI</span>
-          </span>
-          <span class="wx-ink-word">A MEDIDA</span>
-        </div>
-
-        <div class="wx-mani-row" data-mani-row="1">
-          <span class="wx-ink-word wx-ink-word--orange">CARGA EN</span>
-          <span class="wx-inline-pill wx-inline-pill--speed" aria-hidden="true">
-            <span>● 99/100</span>
-          </span>
-          <span class="wx-ink-word wx-ink-word--orange">0.7 SEG</span>
-        </div>
-
-        <div class="wx-mani-row" data-mani-row="2">
-          <span class="wx-ink-word">CONVERSIÓN</span>
-          <span class="wx-inline-pill wx-inline-pill--growth" aria-hidden="true">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
-              <polyline points="16 7 22 7 22 13"/>
-            </svg>
-            <span>+240%</span>
-          </span>
-          <span class="wx-ink-word">24 / 7</span>
+    <section class="wx-promises" id="wx-promises">
+      <div class="wx-frame">
+        <div class="wx-promises-grid">
+          ${promises
+            .map(
+              (item, idx) => `
+            <article class="wx-promise-card">
+              <div class="wx-promise-head">
+                <div class="wx-promise-icon">${item.icon}</div>
+                <span class="wx-promise-num">0${idx + 1}</span>
+              </div>
+              <h2 class="wx-promise-title">${item.title}</h2>
+              <p class="wx-promise-desc">${item.desc}</p>
+            </article>
+          `
+            )
+            .join('')}
         </div>
       </div>
     </section>
   `;
 }
 
-function renderIsometricAct() {
-  const first = ISO_LAYERS[0];
-  return `
-    <section class="wx-iso-section" id="wx-isometric">
-      <div class="wx-iso-track" id="wx-iso-track">
-        <div class="wx-iso-sticky">
-          <div class="wx-frame">
-            <div class="wx-iso-grid">
-              <div class="wx-iso-stage">
-                <svg class="wx-iso-baseplate" viewBox="0 0 500 500" fill="none" aria-hidden="true">
-                  <g class="wx-iso-orbit">
-                    <circle cx="250" cy="250" r="228" stroke="rgba(13,14,17,0.12)" stroke-width="1" stroke-dasharray="6 10"/>
-                    <circle cx="250" cy="250" r="176" stroke="rgba(255,90,31,0.34)" stroke-width="1.2" stroke-dasharray="14 28"/>
-                    <circle cx="250" cy="22" r="5" fill="#FF5A1F"/>
-                  </g>
-                </svg>
+function renderSeoAct() {
+  const pillars = [
+    {
+      num: '01 · SEO TÉCNICO',
+      title: 'SEO técnico',
+      desc: 'Velocidad de carga ultrarrápida, arquitectura limpia de indexación y Core Web Vitals en verde para que Google priorice tu sitio.',
+      tags: ['Velocidad 0.7s', 'Indexación', 'Core Web Vitals']
+    },
+    {
+      num: '02 · CONTENIDO ESTRATÉGICO',
+      title: 'Contenido',
+      desc: 'Estrategia de blog mensual, investigación de palabras clave con intención de compra y análisis directo de tu competencia.',
+      tags: ['Blog mensual', 'Palabras clave', 'Competencia']
+    },
+    {
+      num: '03 · PRESENCIA LOCAL & ZONAS',
+      title: 'Local y por zonas',
+      desc: 'Optimización de Google My Business y páginas específicas por ciudad o zona para capturar clientes cerca de tu negocio.',
+      tags: ['Google My Business', 'Páginas por ciudad', 'Mapa Top 3']
+    }
+  ];
 
-                <div class="wx-iso-rig" id="wx-iso-rig">
-                  ${ISO_LAYERS.map((layer, idx) => `
-                    <div
-                      class="wx-iso-slab wx-iso-slab--${idx} ${idx === 0 ? 'is-focus' : ''}"
-                      data-iso-slab="${idx}"
-                      style="--sz:${(ISO_LAYERS.length - 1 - idx) * 56}px;"
-                    >
-                      <div class="wx-iso-face">
-                        ${layer.renderFace()}
-                      </div>
-                    </div>
-                  `).join('')}
+  return `
+    <section class="wx-seo" id="wx-seo">
+      <div class="wx-frame">
+        <div class="wx-seo-head">
+          <div class="wx-seo-eyebrow">
+            <i aria-hidden="true"></i>
+            <span>SEO DESDE EL DÍA UNO · GOOGLE</span>
+          </div>
+          <h2 class="wx-seo-h2">
+            Que te encuentren en Google.<br><span class="wx-accent">Sin pagar por cada clic.</span>
+          </h2>
+          <p class="wx-seo-lead">
+            Construimos tu web sobre una base orgánica sólida para que tus clientes ideales lleguen todos los meses buscando exactamente lo que vendes.
+          </p>
+        </div>
+
+        <div class="wx-seo-visual">
+          <div class="wx-seo-bar">
+            <div class="wx-seo-bar-left">
+              <span class="wx-seo-dot" aria-hidden="true"></span>
+              <span>Google Search Console · Evolución de Tráfico Orgánico</span>
+            </div>
+            <div class="wx-seo-bar-pills">
+              <span class="wx-seo-pill wx-seo-pill--mint">● +320% Visitas Orgánicas</span>
+              <span class="wx-seo-pill">$0 MXN en CPC</span>
+            </div>
+          </div>
+          <div class="wx-seo-canvas-wrap">
+            <canvas class="wx-seo-canvas" id="wx-seo-canvas" aria-label="Curva animada de crecimiento de tráfico orgánico en Google"></canvas>
+          </div>
+        </div>
+
+        <div class="wx-seo-blocks">
+          ${pillars
+            .map(
+              p => `
+            <article class="wx-seo-card">
+              <span class="wx-seo-num">${p.num}</span>
+              <h3 class="wx-seo-card-title">${p.title}</h3>
+              <p class="wx-seo-card-desc">${p.desc}</p>
+              <div class="wx-seo-tags">
+                ${p.tags.map(t => `<span>${t}</span>`).join('')}
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+
+        <div class="wx-seo-closing">
+          <h3 class="wx-seo-closing-h">
+            “Un sitio bonito que nadie encuentra <span class="wx-accent">no vende.</span>”
+          </h3>
+          <button type="button" class="wx-cta-primary" data-wx-magnetic data-wx-scroll="wx-finale">
+            <span>Cotizar sitio con SEO</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderSiteTypeSchematic(kind) {
+  if (kind === 'shop') {
+    return `
+      <div class="wx-t-schem">
+        <div class="wx-t-mini-grid">
+          <span class="wx-t-box"><i></i><b>Producto</b></span>
+          <span class="wx-t-box"><i></i><b>12 MSI</b></span>
+          <span class="wx-t-box wx-t-box--accent"><b>Carrito</b><small>SPEI · OXXO</small></span>
+        </div>
+      </div>
+    `;
+  }
+  if (kind === 'b2b') {
+    return `
+      <div class="wx-t-schem">
+        <div class="wx-t-rows">
+          <div><span>SKU · Lote 50+</span><b class="wx-accent">Nivel Pro</b></div>
+          <div><span>Pedido Mayoreo</span><b>Acceso Portal</b></div>
+        </div>
+      </div>
+    `;
+  }
+  if (kind === 'lms') {
+    return `
+      <div class="wx-t-schem">
+        <div class="wx-t-lms">
+          <span class="wx-t-play">▶</span>
+          <div><b>Módulo 01 · Video HD</b><span>Acceso alumnos + Certificado</span></div>
+        </div>
+      </div>
+    `;
+  }
+  return `
+    <div class="wx-t-schem">
+      <div class="wx-t-hero-s">
+        <div><i class="wx-t-l1"></i><i class="wx-t-l2"></i><span class="wx-t-pill">Cotizar</span></div>
+        <span class="wx-t-thumb"></span>
+      </div>
+    </div>
+  `;
+}
+
+function renderSiteTypesAct() {
+  return `
+    <section class="wx-types" id="wx-site-types">
+      <div class="wx-frame">
+        <div class="wx-sec-head">
+          <span class="wx-sec-eyebrow">SELECCIONA TU ARQUITECTURA</span>
+          <h2 class="wx-sec-h2">¿Qué tipo de sitio <span class="wx-accent">necesitas?</span></h2>
+          <p class="wx-sec-sub">Elige el formato ideal para tu modelo de negocio y recibe una cotización a medida en 24 h.</p>
+        </div>
+
+        <div class="wx-types-grid">
+          ${SITE_TYPES.map(
+            (type, idx) => `
+            <article class="wx-type-card ${idx === 0 ? 'is-selected' : ''}" data-type-card="${type.id}">
+              <div class="wx-type-top">
+                <span class="wx-type-code">${type.code}</span>
+                ${renderSiteTypeSchematic(type.schematic)}
+              </div>
+
+              <div class="wx-type-body">
+                <h3 class="wx-type-title">${type.id}</h3>
+                <p class="wx-type-desc">${type.desc}</p>
+                <div class="wx-type-ideal">
+                  <small>Ideal para:</small>
+                  <span>${type.ideal}</span>
                 </div>
               </div>
 
-              <div class="wx-iso-caption">
-                <div class="wx-iso-pills">
-                  ${ISO_LAYERS.map((layer, idx) => `
-                    <button type="button" class="wx-step-pill ${idx === 0 ? 'is-active' : ''}" data-iso-btn="${idx}">
-                      ${layer.num}
-                    </button>
-                  `).join('')}
+              <button type="button" class="wx-type-btn" data-select-site-type="${type.id}">
+                <span>Cotizar este</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+            </article>
+          `
+          ).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderAnatomyAct() {
+  const first = ANATOMY_POINTS[0];
+  return `
+    <section class="wx-anatomy" id="wx-anatomy">
+      <div class="wx-frame">
+        <div class="wx-sec-head">
+          <span class="wx-sec-eyebrow">DISEÑO + ESTRATEGIA VISIBLE</span>
+          <h2 class="wx-sec-h2">Anatomía de un sitio que <span class="wx-accent">convierte y posiciona.</span></h2>
+          <p class="wx-sec-sub">Pasa el cursor sobre cada punto numerado para ver qué hace cada pieza por tu negocio.</p>
+        </div>
+
+        <div class="wx-anat-grid">
+          <div class="wx-anat-stage" id="wx-anat-stage">
+            <div class="wx-anat-browser">
+              <div class="wx-anat-chrome">
+                <div class="wx-anat-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span class="wx-anat-url">https://tuempresa.mx</span>
+                <span class="wx-anat-speed wx-anat-zone" data-anat-zone="2">⚡ 0.7s Carga · 99/100</span>
+              </div>
+
+              <div class="wx-anat-canvas">
+                <div class="wx-anat-top-nav">
+                  <b>TU MARCA</b>
+                  <div><span>Servicios</span><span>Nosotros</span><span>Blog</span></div>
+                  <i>Cotizar</i>
                 </div>
-                <div class="wx-iso-num" id="wx-iso-num">${first.num}</div>
-                <h2 class="wx-iso-title" id="wx-iso-title">${first.title}</h2>
-                <p class="wx-iso-sub" id="wx-iso-sub">${first.sub}</p>
+
+                <div class="wx-anat-hero-row">
+                  <div class="wx-anat-zone wx-anat-hero-box is-active" data-anat-zone="0">
+                    <small>PROPUESTA DE VALOR</small>
+                    <b>Soluciones claras que resuelven hoy.</b>
+                    <span class="wx-anat-cta">Solicitar cotización →</span>
+                  </div>
+
+                  <div class="wx-anat-zone wx-anat-custom-box" data-anat-zone="1">
+                    <span class="wx-anat-figma-tag">Figma + Wix Studio</span>
+                    <div class="wx-anat-art">
+                      <i></i><i></i>
+                    </div>
+                    <small>Diseño 100% a medida</small>
+                  </div>
+                </div>
+
+                <div class="wx-anat-zone wx-anat-seo-strip" data-anat-zone="3">
+                  <span>H1 / H2 Jerárquico</span>
+                  <span>Páginas por ciudad</span>
+                  <span>Blog mensual SEO</span>
+                </div>
+
+                <div class="wx-anat-zone wx-anat-contact-dock" data-anat-zone="4">
+                  <span class="wx-anat-wa">● WhatsApp 1 clic</span>
+                  <span class="wx-anat-frm">Formulario 30 seg</span>
+                </div>
+
+                <div class="wx-anat-zone wx-anat-mobile-mock" data-anat-zone="5" aria-hidden="true">
+                  <div class="wx-anat-notch"></div>
+                  <b>TU MARCA</b>
+                  <p>Versión móvil fluida y veloz</p>
+                  <span>Cotizar ahora</span>
+                </div>
+              </div>
+
+              ${ANATOMY_POINTS.map(
+                (pt, idx) => `
+                <button
+                  type="button"
+                  class="wx-anat-pin ${idx === 0 ? 'is-active' : ''}"
+                  data-anat-pin="${idx}"
+                  style="left:${pt.x}%;top:${pt.y}%;"
+                  aria-label="Punto ${pt.num}: ${pt.title} — ${pt.arrow}"
+                >${pt.num}</button>
+              `
+              ).join('')}
+            </div>
+
+            <div class="wx-anat-live-bar" id="wx-anat-live-bar" aria-live="polite">
+              <span class="wx-anat-live-num" id="wx-anat-live-num">0${first.num}</span>
+              <div>
+                <b id="wx-anat-live-title">${first.title} → <span class="wx-accent">${first.arrow}</span></b>
+                <p id="wx-anat-live-desc">${first.desc}</p>
               </div>
             </div>
+          </div>
+
+          <div class="wx-anat-list">
+            ${ANATOMY_POINTS.map(
+              (pt, idx) => `
+              <button
+                type="button"
+                class="wx-anat-item ${idx === 0 ? 'is-active' : ''}"
+                data-anat-item="${idx}"
+              >
+                <span class="wx-anat-item-num">0${pt.num}</span>
+                <div class="wx-anat-item-copy">
+                  <b>${pt.title} <span class="wx-accent">→ ${pt.arrow}</span></b>
+                  <p>${pt.desc}</p>
+                </div>
+              </button>
+            `
+            ).join('')}
           </div>
         </div>
       </div>
@@ -540,8 +785,9 @@ function renderProjectsAct() {
               <p class="wx-proj-tag" id="wx-proj-tag">${shortTag(first)}</p>
 
               <div class="wx-proj-kpis" id="wx-proj-kpis">
-                ${(first?.metrics || []).slice(0, 2).map(m => `
+                ${(CASE_WEB_KPIS[first?.id] || []).map(m => `
                   <div class="wx-proj-kpi">
+                    <small class="wx-proj-kpi-kind">${m.kind}</small>
                     <b>${m.value}</b>
                     <span>${m.label}</span>
                   </div>
@@ -587,15 +833,15 @@ function renderHorizontalAct() {
   const phases = [
     {
       num: 'FASE 01 · DÍAS 01–05',
-      tag: '-58% Fricción',
-      title: 'Arquitectura & Embudo UX',
-      desc: 'Mapeamos el recorrido exacto desde el clic en anuncios hasta el cierre de venta o lead.',
+      tag: 'UX + SEO Base',
+      title: 'Arquitectura UX & Estrategia SEO',
+      desc: 'Definimos palabras clave compradoras, estructura para posicionar en Google y embudo de conversión.',
       subs: [
-        '01. Auditoría de tráfico Meta & Google',
+        '01. Estrategia SEO y arquitectura del sitio',
         '02. Wireframe interactivo de conversión',
-        '03. Embudo directo a WhatsApp & Checkout'
+        '03. Embudo directo a WhatsApp & Formulario'
       ],
-      badge: 'SIMULACIÓN EMBUDO UX',
+      badge: 'EMBUDO UX + ESTRATEGIA SEO',
       readout: 'Conversión: 3.8% · +128 Leads',
       dark: false
     },
@@ -630,14 +876,14 @@ function renderHorizontalAct() {
     {
       num: 'FASE 04 · DÍAS 22–28',
       tag: '● En Producción',
-      title: 'Auditoría 99/100 & Lanzamiento',
-      desc: 'Auditamos Core Web Vitals al 99/100, verificamos atribución CAPI y desplegamos en CDN global.',
+      title: 'Auditoría, Indexación y Posicionamiento',
+      desc: 'Auditamos Core Web Vitals al 99/100, activamos indexación y posicionamiento en Google y lanzamos.',
       subs: [
         '01. Stress-test Core Web Vitals (0.7s FCP)',
-        '02. Trazabilidad Meta CAPI & Google Tag Server',
-        '03. Despliegue Edge CDN & monitoreo ROAS'
+        '02. Indexación y posicionamiento en Google',
+        '03. Analítica, píxeles CAPI y CDN global'
       ],
-      badge: 'TELEMETRÍA DE LANZAMIENTO',
+      badge: 'INDEXACIÓN & LANZAMIENTO',
       readout: 'Vitals 99/100 · Ventas +240%',
       dark: false
     }
@@ -655,10 +901,10 @@ function renderHorizontalAct() {
 
             <div class="wx-hor-stepper">
               <div class="wx-hor-steps">
-                <button type="button" class="wx-hor-step is-active" data-hor-step="0">01 · Arquitectura UX</button>
+                <button type="button" class="wx-hor-step is-active" data-hor-step="0">01 · Estrategia SEO &amp; UX</button>
                 <button type="button" class="wx-hor-step" data-hor-step="1">02 · Diseño Figma &amp; 3D</button>
                 <button type="button" class="wx-hor-step" data-hor-step="2">03 · Ingeniería Headless</button>
-                <button type="button" class="wx-hor-step" data-hor-step="3">04 · QA &amp; Lanzamiento</button>
+                <button type="button" class="wx-hor-step" data-hor-step="3">04 · Indexación &amp; Launch</button>
               </div>
               <div class="wx-hor-rail-track" aria-hidden="true"><i id="wx-hor-bar-fill"></i></div>
             </div>
@@ -669,7 +915,7 @@ function renderHorizontalAct() {
               ${phases
                 .map(
                   (phase, idx) => `
-                <article class="wx-hor-card ${phase.dark ? 'wx-hor-card--dark' : ''} ${idx === 0 ? 'is-active' : ''}" data-hor-card="${idx}" onclick="window.dispatchEvent(new CustomEvent('open-cotizador-modal'))">
+                <article class="wx-hor-card ${phase.dark ? 'wx-hor-card--dark' : ''} ${idx === 0 ? 'is-active' : ''}" data-hor-card="${idx}" data-wx-scroll="wx-finale">
                   <div class="wx-hor-copy">
                     <div class="wx-hor-top">
                       <span class="wx-hor-num">${phase.num}</span>
@@ -716,74 +962,132 @@ function renderHorizontalAct() {
   `;
 }
 
-function renderResponsiveMorphAct() {
+function renderIncludesAct() {
+  const items = [
+    {
+      name: 'Hosting',
+      desc: 'Infraestructura veloz en CDN global con 99.9% de disponibilidad.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="#FF5A1F" stroke="none"/><circle cx="7" cy="17" r="1" fill="#10B981" stroke="none"/></svg>`
+    },
+    {
+      name: 'Dominio',
+      desc: 'Conexión y configuración DNS lista para tu dominio .com o .mx.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
+    },
+    {
+      name: 'SSL',
+      desc: 'Certificado HTTPS activo de extremo a extremo para confianza total.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="15.5" r="1.2" fill="#FF5A1F" stroke="none"/></svg>`
+    },
+    {
+      name: 'Correos',
+      desc: 'Cuentas de correo corporativo personalizadas con el nombre de tu marca.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`
+    },
+    {
+      name: 'SEO',
+      desc: 'Base técnica, metadatos, sitemap e indexación inicial en Google.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 12l2-2 2 1.5 3-3"/></svg>`
+    },
+    {
+      name: 'Blog',
+      desc: 'Sistema editorial autogestionable listo para publicar artículos clave.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>`
+    },
+    {
+      name: 'Capacitación',
+      desc: 'Sesión grabada paso a paso para editar textos, fotos y productos.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
+    },
+    {
+      name: 'Soporte',
+      desc: 'Acompañamiento técnico post-lanzamiento para dudas y mejoras.',
+      icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`
+    }
+  ];
+
   return `
-    <section class="wx-resp" id="wx-responsive">
+    <section class="wx-includes" id="wx-includes">
       <div class="wx-frame">
-        <div class="wx-resp-head">
-          <h2 class="wx-resp-h2">Fluido en cada <span class="wx-accent">pantalla.</span></h2>
-          <div class="wx-vp-switch" role="tablist" aria-label="Selector de pantalla">
-            <button type="button" class="wx-vp-btn is-active" data-vp-mode="desktop">Desktop</button>
-            <button type="button" class="wx-vp-btn" data-vp-mode="tablet">Tablet</button>
-            <button type="button" class="wx-vp-btn" data-vp-mode="mobile">Mobile</button>
-          </div>
+        <div class="wx-sec-head">
+          <span class="wx-sec-eyebrow">LLAVE EN MANO</span>
+          <h2 class="wx-sec-h2">Todo listo para operar. <span class="wx-accent">Qué incluye.</span></h2>
+          <p class="wx-sec-sub">No te preocupes por configuraciones técnicas sueltas: entregamos tu proyecto completo y conectado.</p>
         </div>
 
-        <div class="wx-morph-stage">
-          <div class="wx-morph-device" id="wx-morph-device" data-mode="desktop">
-            <div class="wx-morph-top" aria-hidden="true"><div class="wx-morph-notch"></div></div>
-            <div class="wx-morph-screen">
-              <div class="wx-rf-nav">
-                <span class="wx-site-brand">VESTA STUDIO</span>
-                <div class="wx-rf-links">
-                  <span>Catálogo</span>
-                  <span>Showroom 3D</span>
-                  <span>Envíos</span>
-                </div>
-                <span class="wx-rf-bag">Bolsa (2)</span>
-              </div>
+        <div class="wx-inc-grid">
+          ${items
+            .map(
+              item => `
+            <article class="wx-inc-card">
+              <div class="wx-inc-icon">${item.icon}</div>
+              <h3 class="wx-inc-title">${item.name}</h3>
+              <p class="wx-inc-desc">${item.desc}</p>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    </section>
+  `;
+}
 
-              <div class="wx-rf-hero">
-                <div class="wx-rf-hero-txt">
-                  <b>Colección Travertino 2026</b>
-                  <span>Comprar ahora →</span>
-                </div>
-                <div class="wx-rf-hero-img">
-                  <img src="/images/ads/ad-vesta.jpg" alt="Vesta Studio Responsive" loading="eager">
-                </div>
-              </div>
+function renderFaqAct() {
+  const faqs = [
+    {
+      q: '¿Cuánto cuesta?',
+      a: '<strong>Depende de tu proyecto; cotizamos en 24 h.</strong> Cada negocio necesita un alcance distinto según el tipo de sitio, secciones, integraciones y estrategia SEO. Cuéntanos qué necesitas en el formulario inferior y en menos de 24 horas hábiles te enviamos una propuesta clara y a tu medida.'
+    },
+    {
+      q: '¿En cuánto tiempo queda listo mi sitio web?',
+      a: 'Entre 3 y 6 semanas según el tipo de proyecto (sitio corporativo, tienda online, tienda mayorista o plataforma de cursos), con avances reales desde la primera semana.'
+    },
+    {
+      q: '¿Podré actualizar textos, precios o artículos sin saber código?',
+      a: 'Sí. Incluimos capacitación práctica y un panel intuitivo en Wix Studio o tu arquitectura CMS para que edites contenido, productos y blog cuando lo necesites.'
+    },
+    {
+      q: '¿El sitio incluye SEO para aparecer en Google?',
+      a: 'Sí. Todos nuestros proyectos nacen con SEO técnico (velocidad, metadatos, títulos y Core Web Vitals), estructura orientada a búsquedas e indexación en Google desde el lanzamiento.'
+    },
+    {
+      q: '¿Cómo es el esquema de pago?',
+      a: 'Trabajamos con 50% de anticipo para iniciar la arquitectura y diseño, y 50% restante al aprobar tu sitio listo para publicación. Emitimos factura fiscal CFDI.'
+    }
+  ];
 
-              <div class="wx-rf-grid">
-                <div class="wx-rf-item">
-                  <b>Sofá Modular</b>
-                  <span>$26,500 · 12 MSI</span>
-                </div>
-                <div class="wx-rf-item">
-                  <b>Mesa Piedra</b>
-                  <span>$18,400 · SPEI</span>
-                </div>
-                <div class="wx-rf-item">
-                  <b>Lámpara Arco</b>
-                  <span>$6,900 · En stock</span>
+  return `
+    <section class="wx-faq" id="wx-faq">
+      <div class="wx-frame wx-faq-wrap">
+        <div class="wx-sec-head" style="text-align:center;margin:0 auto clamp(32px,5vh,48px);">
+          <span class="wx-sec-eyebrow">CLARIDAD ANTES DE EMPEZAR</span>
+          <h2 class="wx-sec-h2">Preguntas <span class="wx-accent">frecuentes.</span></h2>
+        </div>
+
+        <div class="wx-faq-list" id="wx-faq-list">
+          ${faqs
+            .map(
+              (item, idx) => `
+            <div class="wx-faq-item ${idx === 0 ? 'is-open' : ''}" data-faq-item="${idx}">
+              <button
+                type="button"
+                class="wx-faq-q"
+                aria-expanded="${idx === 0 ? 'true' : 'false'}"
+                data-faq-btn="${idx}"
+              >
+                <span>${item.q}</span>
+                <i class="wx-faq-plus" aria-hidden="true"></i>
+              </button>
+              <div class="wx-faq-a">
+                <div class="wx-faq-a-inner">
+                  <p>${item.a}</p>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-        <div class="wx-stats-strip" id="wx-stats-strip">
-          <div class="wx-stat-item">
-            <b data-wx-count="0.7" data-decimals="1" data-suffix="s">0.7s</b>
-            <span>Carga instantánea</span>
-          </div>
-          <div class="wx-stat-item">
-            <b data-wx-count="99" data-decimals="0" data-suffix="/100">99/100</b>
-            <span>Core Web Vitals</span>
-          </div>
-          <div class="wx-stat-item">
-            <b data-wx-count="60" data-decimals="0" data-suffix="fps">60fps</b>
-            <span>Motion nativo</span>
-          </div>
+          `
+            )
+            .join('')}
         </div>
       </div>
     </section>
@@ -791,8 +1095,9 @@ function renderResponsiveMorphAct() {
 }
 
 function renderFinaleAct() {
+  const defaultType = SITE_TYPES[0].id;
   const waHref = `https://wa.me/525592441070?text=${encodeURIComponent(
-    'Hola Dilo Digital, quiero iniciar un proyecto web Awwwards.'
+    `Hola Dilo Digital, quiero cotizar un proyecto (${defaultType}).`
   )}`;
 
   return `
@@ -812,20 +1117,72 @@ function renderFinaleAct() {
         <path d="M10 34C10 20.7 20.7 10 34 10C47.3 10 58 20.7 58 34V58H34C20.7 58 10 47.3 10 34Z" fill="rgba(255,90,31,0.75)"/>
       </svg>
 
-      <div class="wx-finale-inner">
-        <h2 class="wx-finale-h2">
-          Hagamos tu web<br><span class="wx-accent">inolvidable.</span>
-        </h2>
+      <div class="wx-frame wx-finale-grid">
+        <div class="wx-finale-copy">
+          <div class="wx-seo-eyebrow">
+            <i aria-hidden="true"></i>
+            <span>COTIZAMOS TU PROYECTO EN 24 H</span>
+          </div>
+          <h2 class="wx-finale-h2">
+            Hagamos tu web<br><span class="wx-accent">inolvidable.</span>
+          </h2>
+          <p class="wx-finale-desc">
+            Déjanos tus datos con el tipo de sitio que necesitas. Analizamos tu mercado y te enviamos una propuesta a medida en menos de 24 horas.
+          </p>
 
-        <div class="wx-finale-actions">
-          <button type="button" class="wx-cta-primary" data-wx-magnetic onclick="window.dispatchEvent(new CustomEvent('open-cotizador-modal'))">
-            <span>Iniciar proyecto</span>
-            <span aria-hidden="true">↗</span>
-          </button>
-          <a href="${waHref}" target="_blank" rel="noopener" class="wx-cta-ghost wx-cta-ghost--dark" data-wx-magnetic>
-            <span>WhatsApp directo</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+          <div class="wx-finale-actions">
+            <a href="${waHref}" id="wx-finale-wa-link" target="_blank" rel="noopener" class="wx-cta-ghost wx-cta-ghost--dark" data-wx-magnetic>
+              <span>WhatsApp directo</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="wx-finale-card">
+          <form class="wx-quick-form" id="wx-finale-form" novalidate>
+            <div class="wx-form-type-head">
+              <label class="wx-form-label" for="wx-form-name">Tipo de sitio</label>
+              <span class="wx-form-prebadge" id="wx-form-prebadge">Preseleccionado</span>
+            </div>
+
+            <div class="wx-form-type-pills" id="wx-form-type-pills" role="radiogroup" aria-label="Tipo de sitio">
+              ${SITE_TYPES.map(
+                (t, i) => `
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked="${i === 0 ? 'true' : 'false'}"
+                  class="wx-form-pill ${i === 0 ? 'is-active' : ''}"
+                  data-form-type-pill="${t.id}"
+                >${t.id}</button>
+              `
+              ).join('')}
+            </div>
+            <input type="hidden" id="wx-form-type" name="siteType" value="${defaultType}">
+
+            <div class="wx-form-row">
+              <div>
+                <label class="wx-form-label" for="wx-form-name">Nombre *</label>
+                <input type="text" class="wx-form-input" id="wx-form-name" placeholder="Tu nombre" required>
+              </div>
+              <div>
+                <label class="wx-form-label" for="wx-form-contact">WhatsApp o correo *</label>
+                <input type="text" class="wx-form-input" id="wx-form-contact" placeholder="+52 55 0000 0000" required>
+              </div>
+            </div>
+
+            <div>
+              <label class="wx-form-label" for="wx-form-project">¿A qué se dedica tu negocio? (opcional)</label>
+              <input type="text" class="wx-form-input" id="wx-form-project" placeholder="Ej. Clínica dental, marca de moda, distribuidora B2B...">
+            </div>
+
+            <button type="submit" class="wx-cta-primary wx-form-submit" data-wx-magnetic>
+              <span>Recibir cotización en 24 h</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+
+            <div class="wx-form-msg" id="wx-form-msg" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -836,11 +1193,14 @@ export function renderWebLandingView() {
   return `
     <main class="wx-page" data-service-id="web-ecommerce">
       ${renderHeroAct()}
-      ${renderManifestoAct()}
-      ${renderIsometricAct()}
-      ${renderProjectsAct()}
+      ${renderPromisesStrip()}
+      ${renderSeoAct()}
+      ${renderSiteTypesAct()}
+      ${renderAnatomyAct()}
       ${renderHorizontalAct()}
-      ${renderResponsiveMorphAct()}
+      ${renderProjectsAct()}
+      ${renderIncludesAct()}
+      ${renderFaqAct()}
       ${renderFinaleAct()}
     </main>
   `;
@@ -1148,148 +1508,320 @@ function initHeroMultiDeviceController(reduceMotion) {
   });
 }
 
-function initManifestoInkController() {
-  const sec = document.getElementById('wx-manifesto');
-  const rows = Array.from(document.querySelectorAll('[data-mani-row]'));
-  if (!sec || !rows.length) return;
+function initSeoCurveCanvas() {
+  const sec = document.getElementById('wx-seo');
+  const canvas = document.getElementById('wx-seo-canvas');
+  if (!sec || !canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
 
-  const RANGES = [
-    [0.04, 0.34],
-    [0.32, 0.64],
-    [0.60, 0.92]
-  ];
-
+  let w = 0;
+  let h = 0;
+  let dpr = 1;
   let raf = null;
-  const update = () => {
-    raf = null;
-    if (window.innerWidth <= 960) return;
-    const r = sec.getBoundingClientRect();
-    const span = Math.max(1, sec.offsetHeight - window.innerHeight);
-    const prog = clamp(-r.top / span, 0, 1);
+  let active = true;
 
-    rows.forEach((row, i) => {
-      const [lo, hi] = RANGES[i] || [0, 1];
-      const p = clamp((prog - lo) / (hi - lo), 0, 1);
-      const pct = `${(p * 100).toFixed(1)}%`;
-      row.querySelectorAll('.wx-ink-word').forEach(w => w.style.setProperty('--fill-pct', pct));
-      const pill = row.querySelector('.wx-inline-pill');
-      if (pill) {
-        const wPx = p * 150;
-        pill.style.setProperty('--pill-w', `${wPx.toFixed(1)}px`);
-        pill.style.setProperty('--pill-op', clamp(p * 2.5, 0, 1).toFixed(3));
-      }
+  const resize = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = canvas.clientWidth || canvas.parentElement?.clientWidth || 1000;
+    h = canvas.clientHeight || canvas.parentElement?.clientHeight || 300;
+    canvas.width = Math.max(1, Math.floor(w * dpr));
+    canvas.height = Math.max(1, Math.floor(h * dpr));
+  };
+
+  const drawFrame = now => {
+    const t = now * 0.001;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+
+    const padL = 42;
+    const padR = 28;
+    const padT = 28;
+    const padB = 42;
+    const pw = Math.max(120, w - padL - padR);
+    const ph = Math.max(90, h - padT - padB);
+
+    // Subtle dark telemetry grid
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.06)';
+    ctx.lineWidth = 1;
+    for (let r = 0; r <= 4; r++) {
+      const y = padT + (ph / 4) * r;
+      ctx.beginPath();
+      ctx.moveTo(padL, y);
+      ctx.lineTo(padL + pw, y);
+      ctx.stroke();
+    }
+
+    const months = ['Mes 1 · Base SEO', 'Mes 3 · Indexación', 'Mes 6 · Top 10 Google', 'Mes 9 · Local + Blog', 'Mes 12 · Tráfico Constante'];
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.54)';
+    ctx.font = '600 10.5px Outfit, sans-serif';
+    months.forEach((lbl, idx) => {
+      const mx = padL + (pw * idx) / (months.length - 1);
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      ctx.moveTo(mx, padT);
+      ctx.lineTo(mx, padT + ph);
+      ctx.stroke();
+      const alignOffset = idx === months.length - 1 ? -118 : idx === 0 ? 0 : -46;
+      ctx.fillText(lbl, mx + alignOffset, h - 14);
     });
+
+    // Baseline comparison: template without SEO
+    const flatY = padT + ph * 0.86;
+    ctx.save();
+    ctx.setLineDash([5, 5]);
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(padL, flatY);
+    ctx.lineTo(padL + pw, flatY - ph * 0.04);
+    ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.44)';
+    ctx.font = '600 10px Outfit, sans-serif';
+    ctx.fillText('Sitio sin SEO (estancado)', padL + 10, flatY - 8);
+
+    // Ascending organic growth spline
+    const pts = [];
+    const totalSamples = 48;
+    for (let i = 0; i <= totalSamples; i++) {
+      const u = i / totalSamples;
+      const x = padL + u * pw;
+      const rise = Math.pow(u, 1.48) * 0.82 + 0.06;
+      const pulse = Math.sin(u * 6 - t * 2.2) * 0.015 * u;
+      const y = padT + ph - clamp(rise + pulse, 0.05, 0.94) * ph;
+      pts.push([x, y, u]);
+    }
+
+    // Area gradient fill
+    const fillGrad = ctx.createLinearGradient(0, padT, 0, padT + ph);
+    fillGrad.addColorStop(0, 'rgba(16, 185, 129, 0.28)');
+    fillGrad.addColorStop(0.55, 'rgba(255, 90, 31, 0.16)');
+    fillGrad.addColorStop(1, 'rgba(255, 90, 31, 0)');
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], padT + ph);
+    pts.forEach(([x, y]) => ctx.lineTo(x, y));
+    ctx.lineTo(pts[pts.length - 1][0], padT + ph);
+    ctx.closePath();
+    ctx.fillStyle = fillGrad;
+    ctx.fill();
+
+    // Gradient curve stroke
+    const lineGrad = ctx.createLinearGradient(padL, 0, padL + pw, 0);
+    lineGrad.addColorStop(0, '#FF5A1F');
+    lineGrad.addColorStop(0.65, '#FF8A00');
+    lineGrad.addColorStop(1, '#10B981');
+    ctx.strokeStyle = lineGrad;
+    ctx.lineWidth = 3.4;
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    pts.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+    ctx.stroke();
+
+    // Traveling glowing signal dot along the organic curve
+    const sigIdx = Math.floor(((t * 0.32) % 1) * (pts.length - 1));
+    const sigPt = pts[sigIdx];
+    ctx.fillStyle = 'rgba(255, 90, 31, 0.28)';
+    ctx.beginPath();
+    ctx.arc(sigPt[0], sigPt[1], 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#FFFFFF';
+    ctx.beginPath();
+    ctx.arc(sigPt[0], sigPt[1], 4.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Milestone callout nodes
+    const milestones = [
+      { idx: 12, label: 'SEO Técnico OK', color: '#FF5A1F' },
+      { idx: 26, label: 'Blog + Keywords', color: '#FF8A00' },
+      { idx: 38, label: 'Top 3 Local', color: '#34D399' }
+    ];
+    milestones.forEach(m => {
+      const mp = pts[m.idx];
+      ctx.fillStyle = '#0B0C0F';
+      ctx.beginPath();
+      ctx.arc(mp[0], mp[1], 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = m.color;
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '700 10px Outfit, sans-serif';
+      ctx.fillText(m.label, mp[0] - 32, mp[1] - 13);
+    });
+
+    // Peak pulsing radar beacon
+    const tip = pts[pts.length - 1];
+    const pulseR = 6 + ((t * 14) % 16);
+    ctx.strokeStyle = `rgba(16, 185, 129, ${1 - ((t * 14) % 16) / 16})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(tip[0], tip[1], pulseR, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.fillStyle = '#10B981';
+    ctx.beginPath();
+    ctx.arc(tip[0], tip[1], 5, 0, Math.PI * 2);
+    ctx.fill();
+
+    if (active) raf = requestAnimationFrame(drawFrame);
   };
 
-  const onScroll = () => {
-    if (!raf) raf = requestAnimationFrame(update);
-  };
+  resize();
+  window.addEventListener('resize', resize);
+  raf = requestAnimationFrame(drawFrame);
 
-  window.addEventListener('scroll', onScroll, { passive: true });
-  update();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      entries => {
+        const vis = entries.some(e => e.isIntersecting);
+        if (vis && !active) {
+          active = true;
+          resize();
+          raf = requestAnimationFrame(drawFrame);
+        } else if (!vis && active) {
+          active = false;
+          if (raf) cancelAnimationFrame(raf);
+          raf = null;
+        }
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(sec);
+    registerServiceCleanup(() => io.disconnect());
+  }
 
   registerServiceCleanup(() => {
-    window.removeEventListener('scroll', onScroll);
+    active = false;
+    window.removeEventListener('resize', resize);
     if (raf) cancelAnimationFrame(raf);
   });
 }
 
-function initIsometricPeelController() {
-  const track = document.getElementById('wx-iso-track');
-  const rig = document.getElementById('wx-iso-rig');
-  const numEl = document.getElementById('wx-iso-num');
-  const titleEl = document.getElementById('wx-iso-title');
-  const subEl = document.getElementById('wx-iso-sub');
-  const slabs = Array.from(document.querySelectorAll('[data-iso-slab]'));
-  const btns = Array.from(document.querySelectorAll('[data-iso-btn]'));
-  if (!track || !slabs.length) return;
+function initSiteTypeSelector() {
+  const cards = Array.from(document.querySelectorAll('[data-type-card]'));
+  const typeBtns = Array.from(document.querySelectorAll('[data-select-site-type]'));
+  const formPills = Array.from(document.querySelectorAll('[data-form-type-pill]'));
+  const hiddenInput = document.getElementById('wx-form-type');
+  const waLink = document.getElementById('wx-finale-wa-link');
+  const pillGroup = document.getElementById('wx-form-type-pills');
+  const nameInput = document.getElementById('wx-form-name');
+  if (!formPills.length && !cards.length) return;
 
-  let current = -1;
-
-  const paintMeta = idx => {
-    if (idx === current) return;
-    current = idx;
-    const item = ISO_LAYERS[idx] || ISO_LAYERS[0];
-    slabs.forEach((s, i) => s.classList.toggle('is-focus', i === idx));
-    btns.forEach((b, i) => b.classList.toggle('is-active', i === idx));
-    if (numEl) numEl.textContent = item.num;
-    if (titleEl) titleEl.textContent = item.title;
-    if (subEl) subEl.textContent = item.sub;
-  };
-
-  const applyPeel = layerFloat => {
-    paintMeta(Math.min(slabs.length - 1, Math.round(layerFloat)));
-
-    slabs.forEach((slab, i) => {
-      const baseZ = (slabs.length - 1 - i) * 56;
-      if (i < layerFloat) {
-        const peel = Math.min(1, layerFloat - i);
-        slab.style.setProperty('--sx', `${(-peel * 280).toFixed(1)}px`);
-        slab.style.setProperty('--sy', `${(-peel * 210).toFixed(1)}px`);
-        slab.style.setProperty('--sz', `${(baseZ + peel * 140).toFixed(1)}px`);
-        slab.style.setProperty('--sry', `${(-peel * 20).toFixed(2)}deg`);
-        slab.style.setProperty('--s-op', Math.max(0.06, 1 - peel * 0.94).toFixed(3));
-        slab.style.pointerEvents = peel > 0.5 ? 'none' : 'auto';
-      } else {
-        slab.style.setProperty('--sx', '0px');
-        slab.style.setProperty('--sy', '0px');
-        slab.style.setProperty('--sz', `${baseZ}px`);
-        slab.style.setProperty('--sry', '0deg');
-        slab.style.setProperty('--s-op', '1');
-        slab.style.pointerEvents = 'auto';
-      }
+  const setSiteType = (typeName, { scrollToForm = false } = {}) => {
+    cards.forEach(c => c.classList.toggle('is-selected', c.getAttribute('data-type-card') === typeName));
+    formPills.forEach(p => {
+      const match = p.getAttribute('data-form-type-pill') === typeName;
+      p.classList.toggle('is-active', match);
+      p.setAttribute('aria-checked', match ? 'true' : 'false');
     });
-  };
+    if (hiddenInput) hiddenInput.value = typeName;
+    if (waLink) {
+      waLink.setAttribute(
+        'href',
+        `https://wa.me/525592441070?text=${encodeURIComponent(
+          `Hola Dilo Digital, quiero cotizar un proyecto (${typeName}).`
+        )}`
+      );
+    }
 
-  const jumpTo = idx => {
-    if (window.innerWidth > 960) {
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      const span = Math.max(1, track.offsetHeight - window.innerHeight);
-      window.scrollTo({ top: Math.max(0, top + (idx / Math.max(1, slabs.length - 1)) * span), behavior: 'smooth' });
-    } else {
-      applyPeel(idx);
+    if (scrollToForm) {
+      const finale = document.getElementById('wx-finale');
+      if (finale) {
+        const y = finale.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+      if (pillGroup) {
+        pillGroup.classList.remove('is-pulsing');
+        void pillGroup.offsetWidth;
+        pillGroup.classList.add('is-pulsing');
+      }
+      setTimeout(() => {
+        nameInput?.focus({ preventScroll: true });
+      }, 650);
     }
   };
 
-  slabs.forEach((s, i) => {
-    const fn = () => jumpTo(i);
-    s.addEventListener('click', fn);
-    registerServiceCleanup(() => s.removeEventListener('click', fn));
+  typeBtns.forEach(btn => {
+    const fn = e => {
+      e.stopPropagation();
+      const chosen = btn.getAttribute('data-select-site-type');
+      if (chosen) setSiteType(chosen, { scrollToForm: true });
+    };
+    btn.addEventListener('click', fn);
+    registerServiceCleanup(() => btn.removeEventListener('click', fn));
   });
 
-  btns.forEach((b, i) => {
-    const fn = () => jumpTo(i);
-    b.addEventListener('click', fn);
-    registerServiceCleanup(() => b.removeEventListener('click', fn));
+  cards.forEach(card => {
+    const fn = () => {
+      const chosen = card.getAttribute('data-type-card');
+      if (chosen) setSiteType(chosen, { scrollToForm: false });
+    };
+    card.addEventListener('click', fn);
+    registerServiceCleanup(() => card.removeEventListener('click', fn));
   });
 
-  let raf = null;
-  const update = () => {
-    raf = null;
-    if (window.innerWidth <= 960) return;
-    const r = track.getBoundingClientRect();
-    const span = Math.max(1, track.offsetHeight - window.innerHeight);
-    const prog = clamp(-r.top / span, 0, 1);
+  formPills.forEach(pill => {
+    const fn = () => {
+      const chosen = pill.getAttribute('data-form-type-pill');
+      if (chosen) setSiteType(chosen, { scrollToForm: false });
+    };
+    pill.addEventListener('click', fn);
+    registerServiceCleanup(() => pill.removeEventListener('click', fn));
+  });
+}
 
-    applyPeel(prog * (slabs.length - 1));
-    if (rig) {
-      rig.style.setProperty('--iso-rx', `${(46 + prog * 10).toFixed(2)}deg`);
-      rig.style.setProperty('--iso-rz', `${(-26 - prog * 18).toFixed(2)}deg`);
-    }
+function initAnatomyController() {
+  const pins = Array.from(document.querySelectorAll('[data-anat-pin]'));
+  const zones = Array.from(document.querySelectorAll('[data-anat-zone]'));
+  const items = Array.from(document.querySelectorAll('[data-anat-item]'));
+  const liveNum = document.getElementById('wx-anat-live-num');
+  const liveTitle = document.getElementById('wx-anat-live-title');
+  const liveDesc = document.getElementById('wx-anat-live-desc');
+  if (!pins.length && !items.length) return;
+
+  let activeIdx = -1;
+
+  const activate = idx => {
+    if (idx === activeIdx) return;
+    activeIdx = idx;
+    const pt = ANATOMY_POINTS[idx] || ANATOMY_POINTS[0];
+    pins.forEach(p => p.classList.toggle('is-active', parseInt(p.getAttribute('data-anat-pin'), 10) === idx));
+    zones.forEach(z => z.classList.toggle('is-active', parseInt(z.getAttribute('data-anat-zone'), 10) === idx));
+    items.forEach(it => it.classList.toggle('is-active', parseInt(it.getAttribute('data-anat-item'), 10) === idx));
+    if (liveNum) liveNum.textContent = `0${pt.num}`;
+    if (liveTitle) liveTitle.innerHTML = `${pt.title} → <span class="wx-accent">${pt.arrow}</span>`;
+    if (liveDesc) liveDesc.textContent = pt.desc;
   };
 
-  const onScroll = () => {
-    if (!raf) raf = requestAnimationFrame(update);
-  };
-
-  window.addEventListener('scroll', onScroll, { passive: true });
-  applyPeel(0);
-  update();
-
-  registerServiceCleanup(() => {
-    window.removeEventListener('scroll', onScroll);
-    if (raf) cancelAnimationFrame(raf);
+  pins.forEach(pin => {
+    const idx = parseInt(pin.getAttribute('data-anat-pin') || '0', 10);
+    const fn = () => activate(idx);
+    pin.addEventListener('mouseenter', fn);
+    pin.addEventListener('focus', fn);
+    pin.addEventListener('click', fn);
+    registerServiceCleanup(() => {
+      pin.removeEventListener('mouseenter', fn);
+      pin.removeEventListener('focus', fn);
+      pin.removeEventListener('click', fn);
+    });
   });
+
+  items.forEach(item => {
+    const idx = parseInt(item.getAttribute('data-anat-item') || '0', 10);
+    const fn = () => activate(idx);
+    item.addEventListener('mouseenter', fn);
+    item.addEventListener('focus', fn);
+    item.addEventListener('click', fn);
+    registerServiceCleanup(() => {
+      item.removeEventListener('mouseenter', fn);
+      item.removeEventListener('focus', fn);
+      item.removeEventListener('click', fn);
+    });
+  });
+
+  activate(0);
 }
 
 function initSplitProjectsController() {
@@ -1321,12 +1853,18 @@ function initSplitProjectsController() {
     if (titleEl && item) titleEl.textContent = item.client;
     if (tagEl && item) tagEl.textContent = (item.serviceType || item.categoryName || '').split(',').slice(0, 2).join(' · ');
     if (kpisEl && item) {
-      kpisEl.innerHTML = (item.metrics || []).slice(0, 2).map(m => `
+      const kpis = CASE_WEB_KPIS[item.id] || [];
+      kpisEl.innerHTML = kpis
+        .map(
+          m => `
         <div class="wx-proj-kpi">
+          <small class="wx-proj-kpi-kind">${m.kind}</small>
           <b>${m.value}</b>
           <span>${m.label}</span>
         </div>
-      `).join('');
+      `
+        )
+        .join('');
     }
     if (linkEl && item) linkEl.setAttribute('href', `#/proyecto/${item.slug}`);
   };
@@ -1547,9 +2085,9 @@ function drawProcessPhase0(ctx, w, h, t) {
   const srcX = 24;
   const srcW = Math.min(136, w * 0.22);
   const sources = [
-    { name: 'Meta Ads', metric: 'CTR 4.2%' },
-    { name: 'Google Ads', metric: 'CPC Opt.' },
-    { name: 'TikTok Ads', metric: 'UGC Hook' }
+    { name: 'Estrategia SEO', metric: 'Keywords Google' },
+    { name: 'Meta & Ads', metric: 'Tráfico Pago' },
+    { name: 'SEO Local', metric: 'Google Maps' }
   ];
 
   const boxX = srcX + srcW + w * 0.14;
@@ -2063,7 +2601,7 @@ function drawProcessPhase3(ctx, w, h, t) {
 
   ctx.fillStyle = '#0D0E11';
   ctx.font = '800 11px Unbounded, sans-serif';
-  ctx.fillText('ROAS & Tráfico Orgánico', cx + 16, topY + 26);
+  ctx.fillText('Indexación & Tráfico Orgánico', cx + 16, topY + 26);
   ctx.fillStyle = '#FF5A1F';
   ctx.font = '800 11px Outfit, sans-serif';
   ctx.fillText('+240% Ventas', cx + cw - 94, topY + 26);
@@ -2252,89 +2790,79 @@ function initProcessSimulationsController() {
   });
 }
 
-function initResponsiveMorphController(reduceMotion) {
-  const sec = document.getElementById('wx-responsive');
-  const device = document.getElementById('wx-morph-device');
-  const btns = Array.from(document.querySelectorAll('[data-vp-mode]'));
-  if (!sec || !device || !btns.length) return;
-
-  const MODES = ['desktop', 'tablet', 'mobile'];
-  let modeIdx = 0;
-  let userPinned = false;
-  let cycleTimer = null;
-
-  const setMode = mode => {
-    device.setAttribute('data-mode', mode);
-    btns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-vp-mode') === mode));
-  };
+function initFaqController() {
+  const btns = Array.from(document.querySelectorAll('[data-faq-btn]'));
+  const items = Array.from(document.querySelectorAll('[data-faq-item]'));
+  if (!btns.length) return;
 
   btns.forEach(btn => {
     const fn = () => {
-      userPinned = true;
-      if (cycleTimer) {
-        clearInterval(cycleTimer);
-        cycleTimer = null;
+      const idx = btn.getAttribute('data-faq-btn');
+      const targetItem = document.querySelector(`[data-faq-item="${idx}"]`);
+      const wasOpen = targetItem?.classList.contains('is-open');
+
+      items.forEach(it => {
+        it.classList.remove('is-open');
+        const b = it.querySelector('[data-faq-btn]');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+
+      if (!wasOpen && targetItem) {
+        targetItem.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
       }
-      setMode(btn.getAttribute('data-vp-mode'));
     };
     btn.addEventListener('click', fn);
     registerServiceCleanup(() => btn.removeEventListener('click', fn));
   });
+}
 
-  if (!reduceMotion && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(
-      entries => {
-        const vis = entries.some(e => e.isIntersecting);
-        if (vis && !userPinned && !cycleTimer) {
-          cycleTimer = setInterval(() => {
-            modeIdx = (modeIdx + 1) % MODES.length;
-            setMode(MODES[modeIdx]);
-          }, 3000);
-        } else if (!vis && cycleTimer) {
-          clearInterval(cycleTimer);
-          cycleTimer = null;
-        }
-      },
-      { threshold: 0.2 }
-    );
-    io.observe(sec);
-    registerServiceCleanup(() => io.disconnect());
-  }
+function initFinaleFormController() {
+  const form = document.getElementById('wx-finale-form');
+  const typeEl = document.getElementById('wx-form-type');
+  const nameEl = document.getElementById('wx-form-name');
+  const contactEl = document.getElementById('wx-form-contact');
+  const projectEl = document.getElementById('wx-form-project');
+  const msgEl = document.getElementById('wx-form-msg');
+  if (!form) return;
 
-  registerServiceCleanup(() => {
-    if (cycleTimer) clearInterval(cycleTimer);
-  });
+  const onSubmit = e => {
+    e.preventDefault();
+    const siteType = typeEl?.value || 'Sitio web';
+    const name = nameEl?.value.trim() || '';
+    const contact = contactEl?.value.trim() || '';
+    const project = projectEl?.value.trim() || 'No especificado';
 
-  const strip = document.getElementById('wx-stats-strip');
-  const countEls = Array.from(document.querySelectorAll('[data-wx-count]'));
-  if (strip && countEls.length && !reduceMotion && 'IntersectionObserver' in window) {
-    let animated = false;
-    const countIo = new IntersectionObserver(
-      entries => {
-        if (animated || !entries.some(e => e.isIntersecting)) return;
-        animated = true;
-        countIo.disconnect();
+    if (!name || !contact) {
+      if (msgEl) {
+        msgEl.className = 'wx-form-msg is-error';
+        msgEl.textContent = 'Por favor ingresa tu nombre y tu WhatsApp o correo para cotizar.';
+      }
+      (!name ? nameEl : contactEl)?.focus();
+      return;
+    }
 
-        const t0 = performance.now();
-        const dur = 950;
-        const tick = now => {
-          const p = Math.min(1, (now - t0) / dur);
-          const eased = 1 - Math.pow(1 - p, 3);
-          countEls.forEach(el => {
-            const target = parseFloat(el.getAttribute('data-wx-count'));
-            const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
-            const suffix = el.getAttribute('data-suffix') || '';
-            el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
-          });
-          if (p < 1) requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      },
-      { threshold: 0.35 }
-    );
-    countIo.observe(strip);
-    registerServiceCleanup(() => countIo.disconnect());
-  }
+    confetti({ particleCount: 70, spread: 65, origin: { y: 0.72 } });
+    if (msgEl) {
+      msgEl.className = 'wx-form-msg is-success';
+      msgEl.textContent = `✓ Solicitud lista para "${siteType}". Abriendo WhatsApp con tu asesor...`;
+    }
+
+    const msg =
+      `¡Hola Dilo Digital! 👋 Quiero cotizar en 24 h:\n\n` +
+      `• *Tipo de sitio:* ${siteType}\n` +
+      `• *Nombre:* ${name}\n` +
+      `• *Contacto:* ${contact}\n` +
+      `• *Giro / Notas:* ${project}`;
+    const url = `https://wa.me/525592441070?text=${encodeURIComponent(msg)}`;
+
+    setTimeout(() => {
+      window.open(url, '_blank', 'noopener');
+    }, 650);
+  };
+
+  form.addEventListener('submit', onSubmit);
+  registerServiceCleanup(() => form.removeEventListener('submit', onSubmit));
 }
 
 function initFinaleSpotlightAndMagnet(reduceMotion) {
@@ -2400,13 +2928,15 @@ export function initWebLandingEvents() {
 
   initHeroCanvas(reduceMotion);
   initHeroMultiDeviceController(reduceMotion);
-  initManifestoInkController();
-  initIsometricPeelController();
-  initSplitProjectsController();
+  initSeoCurveCanvas();
+  initSiteTypeSelector();
+  initAnatomyController();
   initHorizontalGlideController();
   initProcessSimulationsController();
-  initResponsiveMorphController(reduceMotion);
+  initSplitProjectsController();
+  initFaqController();
   initFinaleSpotlightAndMagnet(reduceMotion);
+  initFinaleFormController();
   initScrollButtons();
 }
 
