@@ -319,12 +319,6 @@ export function initProjectDetailEvents(slugOrId) {
   // Scroll to top cleanly
   window.scrollTo({ top: 0, behavior: 'instant' });
 
-  // Update browser tab title
-  const project = findProject(slugOrId);
-  if (project) {
-    document.title = `${project.title} · Caso de Éxito · Dilo Digital MX`;
-  }
-
   // Audio click on back button
   document.getElementById('pjd-back-btn')?.addEventListener('click', () => {
     sounds.playClick();

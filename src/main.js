@@ -50,6 +50,7 @@ import { renderCheckoutSuccessView, initCheckoutSuccessEvents, cleanupCheckoutSu
 import { initPixel, trackPageView } from './checkout/pixel.js';
 import { renderLegalView, initLegalEvents, getLegalDocKey } from './pages/LegalView.js';
 import { cleanupServicePage } from './components/service/ServiceShared.js';
+import { applyRouteSeo } from './utils/seoConfig.js';
 
 /** Evita que buscadores indexen el checkout (URLs con datos de la orden). */
 function setNoIndex(enabled) {
@@ -77,20 +78,51 @@ class App {
   }
 
   init() {
-    window.addEventListener('hashchange', () => this.handleRoute());
+    window.addEventListener('hashchange', () => {
+      if (window.location.pathname !== '/' && window.location.hash.startsWith('#/')) {
+        window.history.replaceState(null, '', '/' + window.location.hash);
+      }
+      this.handleRoute();
+    });
+    window.addEventListener('popstate', () => this.handleRoute());
     this.handleRoute();
   }
 
   parseHash() {
-    const hash = window.location.hash || '#/';
-    const [path, queryString] = hash.split('?');
-    const params = new URLSearchParams(queryString || '');
-    return { path, params };
+    const rawHash = window.location.hash || '';
+    const rawPathname = (window.location.pathname || '/')
+      .replace(/\/index\.html$/i, '')
+      .replace(/\/+$/, '') || '/';
+
+    // 1. Standard #/... hash routes
+    if (rawHash.startsWith('#/')) {
+      const [pathPart, hashQuery] = rawHash.split('?');
+      const normalizedPath = pathPart.length > 2 ? pathPart.replace(/\/+$/, '') : pathPart;
+      const querySource = hashQuery !== undefined ? hashQuery : window.location.search.replace(/^\?/, '');
+      const params = new URLSearchParams(querySource || '');
+      return { path: normalizedPath, params };
+    }
+
+    // 2. Clean pathname route when hash is empty, '#', or an in-page section anchor
+    if (rawPathname !== '/') {
+      const params = new URLSearchParams(window.location.search.replace(/^\?/, '') || '');
+      return { path: `#${rawPathname}`, params };
+    }
+
+    // 3. Home route
+    const params = new URLSearchParams(window.location.search.replace(/^\?/, '') || '');
+    return { path: '#/', params };
   }
 
   handleRoute() {
     const { path, params } = this.parseHash();
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    const inPageAnchor =
+      window.location.hash && !window.location.hash.startsWith('#/') && window.location.hash.length > 1
+        ? window.location.hash.slice(1)
+        : null;
+    if (!inPageAnchor) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
     cleanupCheckoutSuccess();
     cleanupCheckout();
     cleanupServicePage();
@@ -102,6 +134,9 @@ class App {
       document.body.classList.add('dco-mode');
       document.body.classList.remove('dlg-mode');
       setNoIndex(true);
+      document.title = isSuccess
+        ? 'Orden Confirmada | Dilo Digital MX'
+        : 'Checkout Seguro | Dilo Digital MX';
       document.body.classList.remove('dilo-modal-open');
       document.body.style.overflow = '';
       this.appEl.innerHTML = `<div id="router-view">${isSuccess ? renderCheckoutSuccessView(params) : renderCheckoutView(params)}</div>`;
@@ -115,6 +150,7 @@ class App {
     // Páginas legales: shell propio, limpio y legible
     const legalKey = getLegalDocKey(path);
     if (legalKey) {
+      applyRouteSeo(path);
       document.body.classList.add('dlg-mode');
       document.body.classList.remove('dilo-modal-open');
       document.body.style.overflow = '';
@@ -123,7 +159,7 @@ class App {
       return;
     }
     document.body.classList.remove('dlg-mode');
-    document.title = this.defaultTitle;
+    applyRouteSeo(path);
 
     let activeRoute = 'home';
     let mainContentHtml = '';

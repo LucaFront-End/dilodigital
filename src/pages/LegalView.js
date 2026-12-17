@@ -185,8 +185,6 @@ export function renderLegalView(key) {
 }
 
 export function initLegalEvents(key) {
-  const doc = DOCS[key] || DOCS.terminos;
-  document.title = `${doc.title} · Dilo Digital`;
   const page = document.getElementById('dlg-page');
   if (!page) return;
   // Índice: desplazamiento suave sin romper el router por hash
