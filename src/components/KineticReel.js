@@ -5,7 +5,7 @@
 
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PROJECTS } from '../data/projects.js';
+import { FEATURED_PROJECTS } from '../data/projects.js';
 import { sounds } from '../utils/SoundEngine.js';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -96,7 +96,7 @@ export function renderKineticReel() {
           </div>
 
           <!-- 01 -> 06. Monumental Panoramic Case Cards -->
-          ${PROJECTS.map((p, idx) => {
+          ${FEATURED_PROJECTS.map((p, idx) => {
             const accent = CATEGORY_ACCENTS[p.category] || CATEGORY_ACCENTS.branding;
             const cardNum = String(idx + 1).padStart(2, '0');
             return `

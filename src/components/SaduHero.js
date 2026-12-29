@@ -5,37 +5,20 @@
 // ================================================================
 
 import gsap from 'gsap';
+import { FEATURED_PROJECTS } from '../data/projects.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Application } from '@splinetool/runtime';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* ── Asset URLs for Loader Shutter Images ── */
-const IMGS = {
-  i1: 'https://www.sadumedia.com/wp-content/uploads/2025/06/0e3479a7dafb42bac87188f122f446f91a671346-480x267.jpeg',
-  i2: 'https://www.sadumedia.com/wp-content/uploads/2025/06/5a59c5d0639ac1e8adea57d31e6fd1bcc7f38196-480x263.jpeg',
-  i3: 'https://www.sadumedia.com/wp-content/uploads/2025/06/9631dea991b6d2e67b55a5cf3be4ea4c46221947-480x326.jpeg',
-  i4: 'https://www.sadumedia.com/wp-content/uploads/2025/06/b3355dc09596a8ed6757a31aa43aca437c18f867-480x265.jpeg',
-  i5: 'https://www.sadumedia.com/wp-content/uploads/2025/06/dbd5a15e67b130c4a80f31bd76cc904f70a3fadf-480x326.jpeg',
-  i6: 'https://www.sadumedia.com/wp-content/uploads/2025/06/e2ccb866e2301283e57ed1410de55e07ed81f536-480x270.jpeg',
-};
-
-const LOADER_IMGS = [
-  'https://www.sadumedia.com/wp-content/uploads/2025/06/mcdonalds-mccrispy-chicken-scaled-1-480x270.jpg',
-  'https://www.sadumedia.com/wp-content/uploads/2025/06/mcdonalds-mini-kufta-dc-480x270.jpg',
-  'https://www.sadumedia.com/wp-content/uploads/2025/06/sbd-fraud-campaign-480x270.jpg',
-  'https://www.sadumedia.com/wp-content/uploads/2025/06/Formula-E-05-scaled-2-480x272.jpeg',
-  'https://www.sadumedia.com/wp-content/uploads/2025/06/formula-e-jedda-e-prix-480x270.jpg',
-];
+const LOADER_PROJECTS = FEATURED_PROJECTS.slice(0, 5);
 
 const SPLINE_SCENE_URL = 'https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode';
 
-const VIDEO_FULL = 'https://player.vimeo.com/progressive_redirect/playback/1005912608/rendition/1080p/file.mp4?loc=external&oauth2_token_id=1792346465&signature=02390617c05215e31e50654a97063c01bd4191c8bfd1aad4c29a726eea75ace8';
-
-function createThumb(src) {
+function createThumb(project) {
   return `
     <div class="sm-thumb">
-      <img src="${src}" alt="Agency Showcase" loading="lazy">
+      <img src="${project.coverImage}" alt="${project.client}" loading="lazy">
     </div>
   `;
 }
@@ -61,13 +44,13 @@ export function renderSaduHero() {
 
     <!-- Media container: Starts clipped into the slot, then expands to 100vw x 100vh -->
     <div class="sm-loader-medias" id="sm-loader-medias">
-      ${LOADER_IMGS.map((src, i) => `
+      ${LOADER_PROJECTS.map((project, i) => `
         <div class="sm-loader-media" data-slide-index="${i}">
-          <img src="${src}" alt="Showcase Preview">
+          <img src="${project.coverImage}" alt="${project.title}">
         </div>
       `).join('')}
       <!-- Final slide: Capture of the hero that expands to fullscreen -->
-      <div class="sm-loader-media sm-loader-media-hero" data-slide-index="${LOADER_IMGS.length}">
+      <div class="sm-loader-media sm-loader-media-hero" data-slide-index="${LOADER_PROJECTS.length}">
         <img src="/images/hero-capture.png" alt="Dilo Digital Hero" class="sm-hero-capture-img">
       </div>
       <div class="sm-loader-media-overlay"></div>
@@ -164,15 +147,15 @@ export function renderSaduHero() {
         <div class="sm-line-item sm-line-1" data-line-index="1">
           <div class="sm-line-sticky-inner">
             <div class="sm-line-thumbs thumbs-left">
-              ${createThumb(IMGS.i1)}
-              ${createThumb(IMGS.i2)}
-              ${createThumb(IMGS.i3)}
+              ${createThumb(FEATURED_PROJECTS[0])}
+              ${createThumb(FEATURED_PROJECTS[1])}
+              ${createThumb(FEATURED_PROJECTS[2])}
             </div>
             <div class="sm-line-title">Branding & Diseño</div>
             <div class="sm-line-thumbs thumbs-right">
-              ${createThumb(IMGS.i4)}
-              ${createThumb(IMGS.i5)}
-              ${createThumb(IMGS.i6)}
+              ${createThumb(FEATURED_PROJECTS[3])}
+              ${createThumb(FEATURED_PROJECTS[4])}
+              ${createThumb(FEATURED_PROJECTS[5])}
             </div>
           </div>
         </div>
@@ -181,15 +164,15 @@ export function renderSaduHero() {
         <div class="sm-line-item sm-line-2" data-line-index="2">
           <div class="sm-line-sticky-inner">
             <div class="sm-line-thumbs thumbs-left">
-              ${createThumb(IMGS.i6)}
-              ${createThumb(IMGS.i5)}
-              ${createThumb(IMGS.i4)}
+              ${createThumb(FEATURED_PROJECTS[5])}
+              ${createThumb(FEATURED_PROJECTS[4])}
+              ${createThumb(FEATURED_PROJECTS[3])}
             </div>
             <div class="sm-line-title">Marketing Digital</div>
             <div class="sm-line-thumbs thumbs-right">
-              ${createThumb(IMGS.i3)}
-              ${createThumb(IMGS.i2)}
-              ${createThumb(IMGS.i1)}
+              ${createThumb(FEATURED_PROJECTS[2])}
+              ${createThumb(FEATURED_PROJECTS[1])}
+              ${createThumb(FEATURED_PROJECTS[0])}
             </div>
           </div>
         </div>
@@ -220,20 +203,6 @@ export function renderSaduHero() {
         </div>
 
       </div>
-    </div>
-
-    <!-- ⑤ 1080P REEL POPUP MODAL -->
-    <div class="sm-popup" id="sm-video-popup">
-      <div class="sm-popup-video-box">
-        <video id="sm-popup-video-player" src="${VIDEO_FULL}" controls playsinline></video>
-      </div>
-      <button class="sm-btn-3d sm-popup-close-btn" id="sm-popup-close" aria-label="Cerrar Video">
-        <div class="sm-btn-flipper">
-          <div class="sm-btn-face f-top">Cerrar.</div>
-          <div class="sm-btn-face f-main">Cerrar.</div>
-          <div class="sm-btn-face f-bot">Cerrar.</div>
-        </div>
-      </button>
     </div>
 
   </section>
@@ -696,9 +665,6 @@ export function initSaduHeroEvents() {
       // Spotlight mouse-follow on hero
       initSpotlight();
 
-      // Video popup player
-      initVideoPopup();
-
       ScrollTrigger.sort();
       ScrollTrigger.refresh();
     }
@@ -817,33 +783,6 @@ export function initSaduHeroEvents() {
         requestAnimationFrame(loop);
       };
       requestAnimationFrame(loop);
-    }
-
-    /* ═══════════════════════════════════════════════════
-     D. VIDEO POPUP MODAL
-     ═══════════════════════════════════════════════════ */
-    function initVideoPopup() {
-      const popup = document.getElementById('sm-video-popup');
-      const player = document.getElementById('sm-popup-video-player');
-      const closeBtn = document.getElementById('sm-popup-close');
-
-      if (!popup || !player) return;
-
-      const close = () => {
-        popup.classList.remove('is-open');
-        player.pause();
-      };
-
-      if (closeBtn) closeBtn.addEventListener('click', close);
-      popup.addEventListener('click', (e) => {
-        if (e.target === popup) close();
-      });
-
-      window.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && popup.classList.contains('is-open')) {
-          close();
-        }
-      });
     }
   }
 }

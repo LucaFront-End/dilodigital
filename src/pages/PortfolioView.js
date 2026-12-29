@@ -1,51 +1,75 @@
-import { PROJECTS } from '../data/projects.js';
-import { CATEGORIES } from '../data/categories.js';
+import { FEATURED_PROJECTS, PROJECTS } from '../data/projects.js';
 import { sounds } from '../utils/SoundEngine.js';
 import { renderFinalCta, initFinalCtaEvents } from '../components/FinalCta.js';
 
-export function renderPortfolioView(filterCategory = 'all') {
-  const filteredProjects = filterCategory === 'all' 
-    ? PROJECTS 
-    : PROJECTS.filter(p => p.category === filterCategory);
+const groups = {
+  destacados: 'Destacados',
+  estudios: 'Estudios',
+  tiendas: 'Tiendas',
+  industria: 'Industria',
+  servicios: 'Servicios',
+  tecnologia: 'Tecnología',
+  experiencias: 'Experiencias'
+};
+
+function normalize(value) {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+}
+
+export function renderPortfolioView(category = 'all') {
+  const filterCategory = Object.hasOwn(groups, category) ? category : 'all';
+  const filteredProjects = filterCategory === 'destacados'
+    ? FEATURED_PROJECTS
+    : PROJECTS.filter(p => filterCategory === 'all' || p.category === filterCategory);
 
   return `
     <main class="page-portfolio" style="padding-top: calc(var(--header-height) + 2.5rem); padding-bottom: 0;">
       <section class="container" style="margin-bottom: 4rem;">
         <div class="cat-tag-wrap" style="margin-bottom: 1.2rem;">
           <span class="cat-diamond-dot"></span>
-          <span class="cat-tag-text">PORTAFOLIO SELECCIONADO &middot; CASOS REALES</span>
+          <span class="cat-tag-text">PORTAFOLIO SELECCIONADO</span>
         </div>
         <h1 style="font-family: var(--sm-font-heading); font-size: clamp(2rem, 4vw, 3.8rem); font-weight: 900; line-height: 1.06; letter-spacing: -0.03em; word-spacing: normal; text-transform: uppercase; color: #141718; margin: 0 0 1rem;">
           PROYECTOS QUE <span class="cat-hero-title-accent" style="margin-left: 0.06em;">DEJAN MARCA</span>
         </h1>
         <p style="font-family: var(--sm-font-body); font-size: clamp(1.05rem, 1.25vw, 1.2rem); color: var(--text-secondary); max-width: 680px; line-height: 1.6; margin-bottom: 2.5rem;">
-          Una muestra de marcas blindadas legalmente, desarrollos web desacoplados en Vite y campañas de performance que multiplicaron los ingresos de nuestros clientes.
+          Desde planear un viaje a Japón hasta probar un nuevo look. Descubre cómo diseñamos cada experiencia para escritorio y celular.
         </p>
 
         <!-- Filter Bar -->
         <div class="cases-filter-bar" id="portfolio-filter-bar">
-          <button class="case-filter-btn ${filterCategory === 'all' ? 'is-active' : ''}" data-filter="all" data-cursor="hover">
+          <button class="case-filter-btn ${filterCategory === 'all' ? 'is-active' : ''}" aria-pressed="${filterCategory === 'all'}" data-filter="all" data-cursor="hover">
             Todos (${PROJECTS.length})
           </button>
-          ${CATEGORIES.map(cat => `
-            <button class="case-filter-btn ${filterCategory === cat.id ? 'is-active' : ''}" data-filter="${cat.id}" data-cursor="hover">
-              ${cat.shortTitle}
+          ${Object.entries(groups).map(([id, label]) => `
+            <button class="case-filter-btn ${filterCategory === id ? 'is-active' : ''}" aria-pressed="${filterCategory === id}" data-filter="${id}" data-cursor="hover">
+              ${label}
             </button>
           `).join('')}
         </div>
 
-        <!-- Projects Grid -->
+        <div class="portfolio-search">
+          <label>
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+            </svg>
+            <input type="search" aria-label="Buscar en la selección" placeholder="Buscar marca o sector" id="portfolio-search">
+          </label>
+          <span id="portfolio-count" role="status">${filteredProjects.length} proyectos</span>
+        </div>
+        <p class="portfolio-empty" hidden>Sin coincidencias en esta selección. Prueba con otro nombre o elige <a href="#/portafolio">Todos</a>.</p>
+
         <div class="cases-grid" id="portfolio-grid">
           ${filteredProjects.map(p => `
-            <div class="case-card scale-on-hover" data-project-id="${p.id}">
+            <div class="case-card scale-on-hover" data-project-id="${p.id}" data-search="${normalize([p.client, p.title, p.sector, p.location, p.categoryName, ...p.tags].join(' '))}">
               <a href="#/proyecto/${p.slug || p.id}" class="case-media-box" style="display: block; text-decoration: none;" data-cursor="view">
-                <img src="${p.coverImage}" alt="${p.title}" loading="lazy">
+                <img src="${p.coverImage}" alt="Sitio de ${p.title}" width="1440" height="900" loading="lazy">
                 <span class="case-badge-top">${p.categoryName}</span>
               </a>
               <div class="case-body">
                 <div>
                   <div class="case-client-row">
-                    <span>${p.client}</span>
+                    <span>${p.sector}</span>
                     <span>${p.location}</span>
                   </div>
                   <h4 class="case-title">
@@ -57,15 +81,6 @@ export function renderPortfolioView(filterCategory = 'all') {
                 </div>
 
                 <div>
-                  <div class="case-metrics-banner">
-                    ${p.metrics.map(m => `
-                      <div class="case-metric-item">
-                        <div class="case-metric-num">${m.value}</div>
-                        <div class="case-metric-lbl">${m.label}</div>
-                      </div>
-                    `).join('')}
-                  </div>
-
                   <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.2rem;">
                     ${p.tags.map(t => `
                       <span class="badge" style="background: var(--bg-subtle); color: var(--text-secondary); font-size: 0.72rem; padding: 0.25rem 0.6rem;">
@@ -75,7 +90,7 @@ export function renderPortfolioView(filterCategory = 'all') {
                   </div>
 
                   <a href="#/proyecto/${p.slug || p.id}" class="btn btn-outline btn-sm btn-view-project" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none;" data-cursor="view">
-                    <span>Ver Caso Completo & Entregables</span>
+                    <span>Ver proyecto</span>
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                       <line x1="7" y1="17" x2="17" y2="7"></line>
                       <polyline points="7 7 17 7 17 17"></polyline>
@@ -96,6 +111,21 @@ export function renderPortfolioView(filterCategory = 'all') {
 
 export function initPortfolioEvents() {
   initFinalCtaEvents();
+
+  const search = document.getElementById('portfolio-search');
+  const cards = Array.from(document.querySelectorAll('#portfolio-grid .case-card'));
+  const count = document.getElementById('portfolio-count');
+  const empty = document.querySelector('.portfolio-empty');
+  search.addEventListener('input', () => {
+    const words = normalize(search.value).split(/\s+/);
+    let visible = 0;
+    for (const card of cards) {
+      card.hidden = !words.every(word => card.dataset.search.includes(word));
+      if (!card.hidden) visible++;
+    }
+    count.textContent = visible === 1 ? '1 proyecto' : `${visible} proyectos`;
+    empty.hidden = visible > 0;
+  });
 
   const filterBtns = document.querySelectorAll('.case-filter-btn');
 

@@ -72,12 +72,11 @@ function buildCreativeWorkJsonLd(project, cleanPath) {
   return {
     '@context': 'https://schema.org',
     '@type': 'CreativeWork',
-    name: `${project.title} — Caso de Éxito ${SITE_NAME}`,
+    name: `${project.title} — Proyecto de ${SITE_NAME}`,
     headline: project.title,
     description: project.summary,
     url: buildCanonical(cleanPath),
     image: toAbsoluteImage(project.coverImage),
-    datePublished: `${project.year || '2025'}-01-01`,
     creator: {
       '@type': 'Organization',
       name: SITE_NAME,
@@ -139,12 +138,12 @@ const STATIC_ROUTE_CONFIGS = [
   },
   {
     cleanPath: '/portafolio',
-    title: 'Portafolio y Casos de Éxito de Branding, Web & Ads | Dilo Digital MX',
+    title: 'Portafolio de Desarrollo Web y Tiendas en Línea | Dilo Digital MX',
     description:
-      'Explora los casos de éxito de Dilo Digital MX: marcas registradas ante el IMPI, plataformas ecommerce Headless de 0.7s FCP y campañas Performance Ads con ROAS superior a 5x.',
+      'Explora proyectos de Dilo Digital MX para RutaXAsia, Studio CAB, Jasman y otras marcas. Conoce cada sitio, sus funciones y el proceso de diseño.',
     h1: 'Proyectos y Casos de Éxito que Dejan Marca',
     lead:
-      'Conoce resultados reales en branding, blindaje IMPI, arquitectura web Headless, posicionamiento SEO/GEO, producción 4K y crecimiento comercial en México.',
+      'Viajes, tecnología, estudios de diseño, tiendas y catálogos industriales con capturas y detalles de cada proyecto.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE
   },
@@ -451,7 +450,7 @@ export function getAllPrerenderRoutes() {
   for (const project of PROJECTS) {
     const slug = project.slug || project.id;
     const cleanPath = `/proyecto/${slug}`;
-    const title = `${project.title} | Caso de Éxito ${project.categoryName} | ${SITE_NAME}`;
+    const title = `${project.title} | ${project.categoryName} | ${SITE_NAME}`;
     const description = `${project.summary} ${project.resultsSummary}`.slice(0, 290);
 
     routes.push({
@@ -461,7 +460,7 @@ export function getAllPrerenderRoutes() {
       canonical: buildCanonical(cleanPath),
       ogType: 'article',
       ogImage: toAbsoluteImage(project.coverImage),
-      h1: `${project.title} — Caso de Éxito ${project.categoryName}`,
+      h1: `${project.title} — ${project.categoryName}`,
       lead: `${project.summary} ${project.resultsSummary}`,
       jsonLd: buildCreativeWorkJsonLd(project, cleanPath)
     });
@@ -546,7 +545,7 @@ export function resolveRouteSeo(hashOrPath = '/') {
     }
   }
 
-  // Project ID/short-slug resolution (e.g. /proyecto/case-aurora -> /proyecto/aurora-joyeria)
+  // Project ID/short-slug resolution (e.g. /proyecto/case-jasman -> /proyecto/jasman)
   if (clean.startsWith('/proyecto/')) {
     const rawId = clean.replace('/proyecto/', '');
     const project = findProjectByAnyIdentifier(rawId);

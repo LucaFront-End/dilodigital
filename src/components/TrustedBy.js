@@ -5,6 +5,7 @@
 // ================================================================
 
 import gsap from 'gsap';
+import { FEATURED_PROJECTS, PROJECTS } from '../data/projects.js';
 
 // Curated Real Enterprise Brands & Global Platform Partners for Dilo Digital MX
 const BRANDS_ROW_1 = [
@@ -97,99 +98,12 @@ const BRANDS_ROW_1 = [
   }
 ];
 
-const BRANDS_ROW_2 = [
-  {
-    name: 'BBVA México',
-    category: 'Banca Corporativa & Digital',
-    svg: `
-      <svg height="28" viewBox="0 0 76 28" fill="none">
-        <rect width="76" height="28" rx="6" fill="#004481"/>
-        <text x="38" y="20.5" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="16" fill="#FFFFFF" text-anchor="middle" letter-spacing="1.5">BBVA</text>
-      </svg>
-    `,
-    tag: 'BANCA TIER 1'
-  },
-  {
-    name: 'Kavak',
-    category: 'Unicornio Automotriz Tech',
-    svg: `
-      <svg height="28" viewBox="0 0 76 28" fill="none">
-        <rect width="76" height="28" rx="6" fill="#111827"/>
-        <text x="35" y="20" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="17" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.5">kavak</text>
-        <circle cx="61" cy="9.5" r="2.8" fill="#2563EB"/>
-      </svg>
-    `,
-    tag: 'SCALE-UP LÍDER'
-  },
-  {
-    name: 'Nu México',
-    category: 'Neobanca & Tarjetas Digitales',
-    svg: `
-      <svg height="34" viewBox="0 0 34 34" fill="none">
-        <rect width="34" height="34" rx="8" fill="#820AD1"/>
-        <text x="17" y="24" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="19" fill="#FFFFFF" text-anchor="middle">nu</text>
-      </svg>
-    `,
-    tag: 'FINTECH UNICORN'
-  },
-  {
-    name: 'OXXO',
-    category: 'FEMSA Comercio & Red OXXO Pay',
-    svg: `
-      <svg height="28" viewBox="0 0 76 28" fill="none">
-        <rect width="76" height="28" rx="6" fill="#E31B23"/>
-        <text x="38" y="20.5" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="17" fill="#FFD100" text-anchor="middle" letter-spacing="2">OXXO</text>
-      </svg>
-    `,
-    tag: 'RETAIL OMNICANAL'
-  },
-  {
-    name: 'Cinépolis',
-    category: 'Entretenimiento & Experiencias',
-    svg: `
-      <svg height="34" viewBox="0 0 34 34" fill="none">
-        <circle cx="17" cy="17" r="16" fill="#0B2265"/>
-        <path d="M10 12h14M10 17h14M10 22h8" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="23" cy="22" r="2" fill="#FFC72C"/>
-      </svg>
-    `,
-    tag: 'MARCA GLOBAL MX'
-  },
-  {
-    name: 'Grupo Bimbo',
-    category: 'Consumo Masivo Multinacional',
-    svg: `
-      <svg height="28" viewBox="0 0 76 28" fill="none">
-        <rect width="76" height="28" rx="6" fill="#004481"/>
-        <text x="38" y="20" font-family="'Outfit', Arial, sans-serif" font-weight="900" font-size="15" fill="#FFFFFF" text-anchor="middle" letter-spacing="1">BIMBO</text>
-      </svg>
-    `,
-    tag: 'ENTERPRISE B2C'
-  },
-  {
-    name: 'Clip',
-    category: 'Terminales & Pagos Digitales',
-    svg: `
-      <svg height="34" viewBox="0 0 34 34" fill="none">
-        <rect width="34" height="34" rx="8" fill="#FF5E00"/>
-        <circle cx="17" cy="17" r="7.5" fill="none" stroke="#FFFFFF" stroke-width="2.8"/>
-        <circle cx="17" cy="17" r="2.8" fill="#FFFFFF"/>
-      </svg>
-    `,
-    tag: 'FINTECH CHECKOUT'
-  },
-  {
-    name: 'Aeroméxico',
-    category: 'Línea Aérea Bandera de México',
-    svg: `
-      <svg height="34" viewBox="0 0 34 34" fill="none">
-        <circle cx="17" cy="17" r="16" fill="#0B2341"/>
-        <path d="M17 6.5l3.5 7.5 6.5 1.5-6.5 1.5-3.5 7.5-3.5-7.5-6.5-1.5 6.5-1.5z" fill="#E31B23"/>
-      </svg>
-    `,
-    tag: 'AEROLÍNEA LÍDER'
-  }
-];
+const BRANDS_ROW_2 = FEATURED_PROJECTS.map(p => ({
+  name: p.client,
+  category: p.sector,
+  tag: p.categoryName,
+  svg: `<img src="${p.coverImage}" alt="" loading="lazy" width="80" height="50" style="border-radius:6px;max-height:100%;object-fit:contain">`
+}));
 
 function renderBrandCard(brand) {
   return `
@@ -224,41 +138,30 @@ export function renderTrustedBy() {
         
         <div class="tb-tag-wrap">
           <span class="tb-diamond-dot"></span>
-          <span class="tb-tag-text">CLIENTES & ALIANZAS ESTRATÉGICAS</span>
+          <span class="tb-tag-text">DILO DIGITAL MX</span>
         </div>
 
         <h2 class="tb-title">
-          RESPALDADOS POR<br>
-          <span class="tb-title-accent">LOS MEJORES.</span>
+          CLIENTES Y<br>
+          <span class="tb-title-accent">TECNOLOGÍA.</span>
         </h2>
 
         <p class="tb-subtitle">
-          Si estás en buena compañía, estás en el lugar correcto.
+          Las marcas con las que trabajamos y las herramientas que usamos.
         </p>
 
-        <!-- Stats Micro-Bar -->
         <div class="tb-stats-row">
-          <div class="tb-stat-pill">
-            <span class="tb-stat-num">+140</span>
-            <span class="tb-stat-label">Marcas Líderes</span>
-          </div>
-          <div class="tb-stat-sep"></div>
-          <div class="tb-stat-pill">
-            <span class="tb-stat-num">98.4%</span>
-            <span class="tb-stat-label">Retención B2B</span>
-          </div>
-          <div class="tb-stat-sep"></div>
-          <div class="tb-stat-pill">
-            <span class="tb-stat-num">Tier 1</span>
-            <span class="tb-stat-label">Estándar Global</span>
-          </div>
+          <a class="tb-stat-pill" href="#/portafolio">
+            <span class="tb-stat-num">${PROJECTS.length}</span>
+            <span class="tb-stat-label">Proyectos en el portafolio ↗</span>
+          </a>
         </div>
 
       </div>
     </div>
 
     <!-- Background Dual Continuous Running Marquees in Opposite Directions -->
-    <div class="tb-marquees-container" aria-label="Carruseles continuos de marcas aliadas">
+    <div class="tb-marquees-container" aria-label="Plataformas y clientes">
       
       <!-- Top Row: Scrolls Continuously to the LEFT <-- -->
       <div class="tb-marquee-wrapper tb-row-left">

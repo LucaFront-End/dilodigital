@@ -1,15 +1,13 @@
 // Flagship Home View for Dilo Digital MX
 import { CATEGORIES } from '../data/categories.js';
-import { PROJECTS, TESTIMONIALS } from '../data/projects.js';
 import { sounds } from '../utils/SoundEngine.js';
 import { SoundwaveCanvas } from '../utils/SoundwaveCanvas.js';
 import { renderSaduHero, initSaduHeroEvents } from '../components/SaduHero.js';
 import { renderDinametraServices, initDinametraServicesEvents } from '../components/DinametraServices.js';
-import { renderKineticReel, initKineticReelEvents } from '../components/KineticReel.js';
 import { renderWorksWheel, initWorksWheelEvents } from '../components/WorksWheel.js';
 import { renderTrustedBy, initTrustedByEvents } from '../components/TrustedBy.js';
 import { renderMethodStepper, initMethodStepperEvents } from '../components/MethodStepper.js';
-import { renderTestimonialsMarquee, initTestimonialsMarqueeEvents } from '../components/TestimonialsMarquee.js';
+import { renderProjectHighlights } from '../components/TestimonialsMarquee.js';
 import { renderFinalCta, initFinalCtaEvents } from '../components/FinalCta.js';
 
 let soundwaveInstance = null;
@@ -147,8 +145,8 @@ export function renderHomeView() {
       ${renderMethodStepper()}
 
 
-      <!-- 8. INFINITE TESTIMONIALS CAROUSEL — DUAL ROW WITH EDGE BLUR -->
-      ${renderTestimonialsMarquee()}
+      <!-- 8. PROJECT HIGHLIGHTS -->
+      ${renderProjectHighlights()}
 
       <!-- 9. SIGNATURE HIGH-ENERGY CALL TO ACTION -->
       ${renderFinalCta()}
@@ -245,8 +243,7 @@ export function initHomeEvents() {
   // 5. Initialize El Método Dilo 4-Step Stepper Events
   initMethodStepperEvents();
 
-  // 6. Initialize Infinite Testimonials Marquee Events
-  initTestimonialsMarqueeEvents();
+
 
   // 7. Initialize Final CTA Events
   initFinalCtaEvents();

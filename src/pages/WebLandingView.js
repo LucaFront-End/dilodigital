@@ -5,17 +5,17 @@
 // ================================================================
 
 import confetti from 'canvas-confetti';
-import { PROJECTS } from '../data/projects.js';
+import { PROJECT_BY_SLUG as portfolio } from '../data/projects.js';
 import {
   registerServiceCleanup,
   cleanupServicePage
 } from '../components/service/ServiceShared.js';
 
 const DEVICE_META = [
-  { num: '01 / 04', label: 'Sitio Corporativo & Cotizador B2B' },
-  { num: '02 / 04', label: 'Tienda E-Commerce Headless' },
-  { num: '03 / 04', label: 'CMS Autogestionable · Wix Studio' },
-  { num: '04 / 04', label: 'Checkout Mobile · 12 MSI' }
+  { num: '01 / 04', label: 'Studio CAB · Portafolio' },
+  { num: '02 / 04', label: 'Sutra México · Tienda' },
+  { num: '03 / 04', label: 'Maja World Wide · Catálogo' },
+  { num: '04 / 04', label: 'Levecs y Velvet · Vista móvil' }
 ];
 
 const SITE_TYPES = [
@@ -49,84 +49,55 @@ const SITE_TYPES = [
   }
 ];
 
+const webCases = [portfolio.rutaxasia, portfolio['studio-cab'], portfolio.sutra, portfolio.maja, portfolio.levecs];
+
 const ANATOMY_POINTS = [
   {
-    num: 1,
-    title: 'Titular y CTA visibles',
-    arrow: 'Convierte',
-    desc: 'Mensaje claro desde el primer vistazo y llamado a la acción visible para transformar visitas en prospectos.',
-    x: 34,
-    y: 50
+    shortLabel: '01 Titular', title: 'Un primer paso claro', arrow: 'Agendar o buscar',
+    desc: 'Jasman ofrece dos opciones desde la portada. Puedes pedir una cita o encontrar el taller más cercano.',
+    project: portfolio.jasman, badge: 'Citas'
   },
   {
-    num: 2,
-    title: 'Diseño a medida',
-    arrow: 'Único, no plantilla',
-    desc: 'Creado desde cero en Figma y Wix Studio con la personalidad real de tu marca para diferenciarte.',
-    x: 75,
-    y: 31
+    shortLabel: '02 Diseño', title: 'Un espacio a pantalla completa', arrow: 'Conocer el estudio',
+    desc: 'En Studio CAB la foto de un interior ocupa toda la portada. La tipografía y los accesos al portafolio dejan la obra a la vista.',
+    project: portfolio['studio-cab'], badge: 'Interiores'
   },
   {
-    num: 3,
-    title: 'Velocidad de carga',
-    arrow: 'Google lo premia y el cliente no se va',
-    desc: 'Carga en menos de un segundo y Core Web Vitals optimizados para retener visitas y escalar posiciones.',
-    x: 76,
-    y: 5.5
+    shortLabel: '03 Tienda', title: 'Elegir un producto', arrow: 'Explorar la colección',
+    desc: 'Sutra reúne los filtros, las imágenes y los precios de sus velas de arena en una sola vista para facilitar la comparación.',
+    project: portfolio.sutra, badge: 'Catálogo', detail: 0
   },
   {
-    num: 4,
-    title: 'Estructura SEO',
-    arrow: 'Prospectos orgánicos',
-    desc: 'Títulos jerárquicos, páginas por servicio o ciudad y blog preparado para atraer búsquedas sin anuncios.',
-    x: 73,
-    y: 69
+    shortLabel: '04 Servicios', title: 'Una página por servicio', arrow: 'Ir al detalle',
+    desc: 'Levecs dedica una página a la ciberseguridad gestionada. Quien llega con esa necesidad puede revisar la cobertura o pedir un diagnóstico.',
+    project: portfolio.levecs, badge: 'Ciberseguridad', detail: 0
   },
   {
-    num: 5,
-    title: 'WhatsApp y formulario',
-    arrow: 'El prospecto te escribe en un clic',
-    desc: 'Contacto inmediato por WhatsApp o formulario corto justo cuando el cliente decide cotizar.',
-    x: 46,
-    y: 88
+    shortLabel: '05 Mapa', title: 'Cobertura interactiva', arrow: 'Ubicar una región',
+    desc: 'Maja organiza la distribución de resinas en cinco zonas. El mapa ayuda a identificar qué región atiende a cada planta.',
+    project: portfolio.maja, badge: 'Logística', detail: 1
   },
   {
-    num: 6,
-    title: 'Versión móvil',
-    arrow: 'La mayoría de tus visitas llegan por celular',
-    desc: 'Diseño adaptable pensado primero para teléfono: navegación fluida, lectura clara y clic inmediato.',
-    x: 89,
-    y: 58
+    shortLabel: '06 Móvil', title: 'Cotizar desde el celular', arrow: 'Abrir WhatsApp',
+    desc: 'En Velvet el mueble sigue siendo el protagonista al cambiar de pantalla. El botón de cotización queda al alcance del pulgar.',
+    project: portfolio.velvet, badge: 'Móvil', mobile: true
   }
-];
+].map((point, index) => ({ ...point, num: index + 1, client: point.project.client }));
 
-const CASE_WEB_KPIS = {
-  'case-lumina': [
-    { kind: 'Tráfico orgánico', value: '+280%', label: 'Visitas desde Google (Top 3)' },
-    { kind: 'Conversión', value: '+240%', label: 'Cotizaciones calificadas' }
-  ],
-  'case-vesta': [
-    { kind: 'Tráfico orgánico', value: '+310%', label: 'Búsquedas comerciales sin pauta' },
-    { kind: 'Conversión', value: '3.8%', label: 'Tasa de compra en tienda' }
-  ],
-  'case-nomada': [
-    { kind: 'Tráfico orgánico', value: '+225%', label: 'Lectores de blog y catálogo' },
-    { kind: 'Conversión', value: '+190%', label: 'Suscripciones recurrentes' }
-  ],
-  'case-nexus': [
-    { kind: 'Tráfico orgánico', value: '+195%', label: 'Captación B2B en buscadores' },
-    { kind: 'Conversión', value: '44%', label: 'Cierre de onboarding digital' }
-  ]
-};
+function renderScreen(project, mobile = false) {
+  return `<img class="wx-site-shot" src="${mobile ? project.mobileImage : project.coverImage}"
+    alt="${project.title} · ${mobile ? 'Vista móvil' : 'Sitio web'}" draggable="false">`;
+}
 
-const MINI_MARK_SVG = `
-  <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="2" y="2" width="9" height="9" fill="#FFFFFF"/>
-    <path d="M13 2H17.5C20 2 22 4 22 6.5C22 9 20 11 17.5 11H13V2Z" fill="#FFFFFF"/>
-    <circle cx="6.5" cy="17.5" r="4.5" fill="#FFFFFF"/>
-    <path d="M13 17.5C13 15 15 13 17.5 13C20 13 22 15 22 17.5V22H17.5C15 22 13 20 13 17.5Z" fill="#FF5A1F"/>
-  </svg>
-`;
+function renderCaseFeatures(project) {
+  return project.metrics.slice(0, 2).map(m => `
+    <div class="wx-proj-kpi">
+      <small class="wx-proj-kpi-kind">${m.label}</small>
+      <b>${m.value}</b>
+      <span>${m.note}</span>
+    </div>
+  `).join('');
+}
 
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 
@@ -138,7 +109,7 @@ function renderHeroAct() {
 
         <div class="wx-dev-caption" id="wx-dev-caption" aria-hidden="true">
           <b id="wx-cap-num">01 / 04</b>
-          <span id="wx-cap-txt">Sitio Corporativo &amp; Cotizador B2B</span>
+          <span id="wx-cap-txt">${DEVICE_META[0].label}</span>
         </div>
 
         <div class="wx-hero-head" id="wx-hero-head">
@@ -165,160 +136,30 @@ function renderHeroAct() {
         </div>
 
         <div class="wx-device-stage" id="wx-device-stage">
-          <!-- DEVICE 0: CORPORATE B2B WEBSITE + M2 QUOTER -->
           <div class="wx-dev-item wx-dev-desktop" data-hero-dev="0">
             <div class="wx-mon-bezel">
               <div class="wx-mon-bar">
                 <div class="wx-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                <span class="wx-bar-domain">luminaarquitectos.mx</span>
-                <span class="wx-bar-speed">0.7s FCP · 99/100</span>
+                <span class="wx-bar-domain">${portfolio['studio-cab'].website}</span>
+                <span class="wx-bar-speed">Portafolio</span>
               </div>
-              <div class="wx-mon-screen">
-                <div class="wx-site-nav">
-                  <span class="wx-site-brand">LÚMINA</span>
-                  <div class="wx-site-links">
-                    <span>Proyectos</span>
-                    <span>Estudio</span>
-                    <span>Cotizador</span>
-                  </div>
-                  <span class="wx-site-pill">Agendar</span>
-                </div>
-                <div class="wx-corp-body">
-                  <div>
-                    <div class="wx-corp-tag">ARQUITECTURA B2B</div>
-                    <div class="wx-corp-h">Residencias de autor llave en mano.</div>
-                    <div class="wx-corp-quoter">
-                      <span>320 m² · Travertino</span>
-                      <b>$6.4M MXN</b>
-                    </div>
-                    <div class="wx-corp-foot">
-                      <span class="wx-corp-btn">Cotizar en WhatsApp ↗</span>
-                      <span class="wx-corp-kpi">+240% Leads</span>
-                    </div>
-                  </div>
-                  <div class="wx-corp-photo">
-                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80" alt="Proyecto arquitectónico Lúmina" loading="eager">
-                    <span class="wx-corp-chip">Lighthouse 99/100</span>
-                  </div>
-                </div>
-              </div>
+              <div class="wx-mon-screen">${renderScreen(portfolio['studio-cab'])}</div>
             </div>
             <div class="wx-mon-stand" aria-hidden="true"></div>
             <div class="wx-mon-foot" aria-hidden="true"></div>
           </div>
-
-          <!-- DEVICE 1: 3D HINGED LAPTOP PRO -> E-COMMERCE PDP -->
           <div class="wx-dev-item wx-dev-laptop" data-hero-dev="1" style="--dop:0;">
             <div class="wx-lap-lid">
-              <div class="wx-lap-screen">
-                <div class="wx-site-nav">
-                  <span class="wx-site-brand">VESTA LIVING</span>
-                  <div class="wx-site-links">
-                    <span>Salas</span>
-                    <span>Comedores</span>
-                    <span>Envíos MX</span>
-                  </div>
-                  <span class="wx-site-pill">Carrito (2)</span>
-                </div>
-                <div class="wx-pdp-grid">
-                  <div class="wx-pdp-img">
-                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80" alt="Sofá Modular Travertino" loading="eager">
-                    <span class="wx-pdp-badge">Envío Skydropx 24h</span>
-                  </div>
-                  <div>
-                    <div class="wx-corp-tag">COLECCIÓN D2C</div>
-                    <div class="wx-corp-h">Sofá Modular Travertino</div>
-                    <div class="wx-pdp-price">$26,500 MXN</div>
-                    <div class="wx-pdp-msi">12x $2,208 sin intereses</div>
-                    <div class="wx-swatches" aria-hidden="true">
-                      <i style="background:#EAE6DF;"></i>
-                      <i style="background:#FF5A1F;"></i>
-                      <i style="background:#181A20;"></i>
-                    </div>
-                    <div class="wx-pdp-buy">Agregar al carrito →</div>
-                    <div class="wx-pdp-pays">Stripe · SPEI · OXXO · Mercado Pago</div>
-                  </div>
-                </div>
-              </div>
+              <div class="wx-lap-screen">${renderScreen(portfolio.sutra)}</div>
             </div>
             <div class="wx-lap-deck" aria-hidden="true"></div>
           </div>
-
-          <!-- DEVICE 2: TITANIUM TABLET -> WIX STUDIO SELF-MANAGED CMS PANEL -->
           <div class="wx-dev-item wx-dev-tablet" data-hero-dev="2" style="--dop:0;">
-            <div class="wx-cms-head">
-              <span class="wx-site-brand">NÓMADA · Panel Wix Studio CMS</span>
-              <span class="wx-cms-live">● Sin código · En vivo</span>
-            </div>
-            <div class="wx-cms-kpis">
-              <div class="wx-cms-tile">
-                <span>Ventas Hoy</span>
-                <b>$42,800 (+34%)</b>
-              </div>
-              <div class="wx-cms-tile">
-                <span>Suscriptores</span>
-                <b>318 activos</b>
-              </div>
-              <div class="wx-cms-tile">
-                <span>Conversión</span>
-                <b>3.8%</b>
-              </div>
-            </div>
-            <div class="wx-cms-rows">
-              <div class="wx-cms-row">
-                <div class="wx-cms-prod">
-                  <img src="/images/ads/ad-nomada.jpg" alt="Blend Sierra" loading="eager">
-                  <div>
-                    <b>Blend Sierra · Suscripción Mensual</b>
-                    <span>$420 MXN · Cobro recurrente Stripe</span>
-                  </div>
-                </div>
-                <span class="wx-cms-status">Publicado ✓</span>
-              </div>
-              <div class="wx-cms-row">
-                <div class="wx-cms-prod">
-                  <img src="/images/ads/ad-vesta.jpg" alt="Colección Mesa" loading="eager">
-                  <div>
-                    <b>Colección Mesa Travertino</b>
-                    <span>$4,890 MXN · Guía Skydropx Lista</span>
-                  </div>
-                </div>
-                <span class="wx-cms-status">Publicado ✓</span>
-              </div>
-            </div>
+            ${renderScreen(portfolio.maja)}
           </div>
-
-          <!-- DEVICE 3: DUAL TITANIUM IPHONES -> MOBILE STORE + 1-CLIC CHECKOUT -->
           <div class="wx-dev-item wx-dev-phones" data-hero-dev="3" style="--dop:0;">
-            <div class="wx-phone wx-phone--left">
-              <div class="wx-mob-top">
-                <span>VESTA</span>
-                <span>Bolsa (1)</span>
-              </div>
-              <div class="wx-mob-pic">
-                <img src="/images/ads/ad-vesta.jpg" alt="Mesa Centro Piedra" loading="eager">
-              </div>
-              <div class="wx-mob-meta">
-                <b>Mesa Centro Piedra</b>
-                <span>$18,400 MXN · 12 MSI</span>
-              </div>
-              <div class="wx-phone-cta">Pagar en 1 clic →</div>
-            </div>
-            <div class="wx-phone wx-phone--right">
-              <div class="wx-co-top">
-                ${MINI_MARK_SVG}
-                <span class="wx-co-badge">✓ Pago Confirmado</span>
-              </div>
-              <div>
-                <div class="wx-co-amt">$18,400 MXN</div>
-                <div class="wx-co-sub">Vesta Living · 12 MSI</div>
-              </div>
-              <div>
-                <div class="wx-co-row"><span>Pasarela</span><b>Stripe / SPEI</b></div>
-                <div class="wx-co-row"><span>Envío</span><b>Skydropx #MX-884</b></div>
-                <div class="wx-co-row"><span>Notificación</span><b>WhatsApp ✓</b></div>
-              </div>
-            </div>
+            <div class="wx-phone wx-phone--left">${renderScreen(portfolio.levecs, true)}</div>
+            <div class="wx-phone wx-phone--right">${renderScreen(portfolio.velvet, true)}</div>
           </div>
         </div>
 
@@ -337,73 +178,49 @@ function renderHeroAct() {
 function renderPromisesStrip() {
   const promises = [
     {
+      kicker: 'CONVERSIÓN',
       title: 'Diseñados para convertir.',
-      desc: 'Cada sección guía al clic de cotización o compra.',
-      icon: `
-        <svg class="wx-prom-svg wx-prom-svg--target" width="112" height="112" viewBox="0 0 112 112" fill="none" aria-hidden="true">
-          <circle cx="52" cy="54" r="38" stroke="rgba(13,14,17,0.12)" stroke-width="1.5" stroke-dasharray="4 6"/>
-          <circle cx="52" cy="54" r="24" stroke="#0B0C0F" stroke-width="1.8"/>
-          <circle class="wx-anim-ring" cx="52" cy="54" r="10" stroke="#FF5A1F" stroke-width="2.2"/>
-          <circle cx="52" cy="54" r="4" fill="#FF5A1F"/>
-          <g class="wx-anim-cursor">
-            <path d="M56 58L82 69L70 73.5L65.5 85L56 58Z" fill="#0B0C0F" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
-          </g>
-        </svg>
-      `
+      desc: 'Cada sección guía al clic de cotización o compra.'
     },
     {
+      kicker: 'IDENTIDAD 100%',
       title: 'Únicos, no plantillas.',
-      desc: 'Diseño a medida en Figma y Wix Studio, con tu identidad.',
-      icon: `
-        <svg class="wx-prom-svg wx-prom-svg--figma" width="112" height="112" viewBox="0 0 112 112" fill="none" aria-hidden="true">
-          <rect x="18" y="22" width="76" height="68" rx="10" stroke="#0B0C0F" stroke-width="1.8"/>
-          <line x1="18" y1="38" x2="94" y2="38" stroke="rgba(13,14,17,0.14)" stroke-width="1.5"/>
-          <path class="wx-anim-bezier" d="M28 74C38 46 74 82 84 50" stroke="#FF5A1F" stroke-width="2.6" stroke-linecap="round"/>
-          <circle cx="28" cy="74" r="4.5" fill="#FFFFFF" stroke="#0B0C0F" stroke-width="2"/>
-          <circle cx="84" cy="50" r="4.5" fill="#FF5A1F"/>
-          <rect class="wx-anim-handle" x="15" y="19" width="6" height="6" fill="#FF5A1F"/>
-          <rect class="wx-anim-handle" x="91" y="19" width="6" height="6" fill="#FF5A1F"/>
-          <rect class="wx-anim-handle" x="15" y="87" width="6" height="6" fill="#FF5A1F"/>
-          <rect class="wx-anim-handle" x="91" y="87" width="6" height="6" fill="#FF5A1F"/>
-        </svg>
-      `
+      desc: 'Diseño a medida en Figma y Wix Studio, con tu identidad.'
     },
     {
+      kicker: 'GOOGLE + TRÁFICO',
       title: 'Posicionamiento orgánico.',
-      desc: 'SEO fuerte desde el día uno para que lleguen prospectos sin pagar anuncios.',
-      icon: `
-        <svg class="wx-prom-svg wx-prom-svg--seo" width="112" height="112" viewBox="0 0 112 112" fill="none" aria-hidden="true">
-          <line x1="16" y1="90" x2="96" y2="90" stroke="rgba(13,14,17,0.14)" stroke-width="1.5"/>
-          <rect x="22" y="64" width="12" height="26" rx="4" fill="rgba(13,14,17,0.18)"/>
-          <rect x="40" y="50" width="12" height="40" rx="4" fill="rgba(13,14,17,0.36)"/>
-          <rect x="58" y="34" width="12" height="56" rx="4" fill="#0B0C0F"/>
-          <rect class="wx-anim-bar" x="76" y="18" width="12" height="72" rx="4" fill="#FF5A1F"/>
-          <path class="wx-anim-curve" d="M24 54C42 46 56 30 82 14" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
-          <circle class="wx-anim-beacon" cx="82" cy="14" r="5" fill="#10B981"/>
-        </svg>
-      `
+      desc: 'SEO fuerte desde el día uno para que lleguen prospectos sin pagar anuncios.'
     }
   ];
 
   return `
     <section class="wx-promises" id="wx-promises">
-      <div class="wx-promises-gallery">
-        ${promises
-          .map(
-            (item, idx) => `
-          <article class="wx-promise-col">
-            <div class="wx-promise-top">
-              <span class="wx-promise-num">0${idx + 1}</span>
-              <div class="wx-promise-sculpture">${item.icon}</div>
-            </div>
-            <div class="wx-promise-copy">
-              <h2 class="wx-promise-title">${item.title}</h2>
-              <p class="wx-promise-desc">${item.desc}</p>
-            </div>
-          </article>
-        `
-          )
-          .join('')}
+      <div class="wx-frame">
+        <div class="wx-prom-deck" id="wx-prom-deck">
+          ${promises
+            .map(
+              (item, idx) => `
+            <article class="wx-prom-panel ${idx === 0 ? 'is-active' : ''}" data-prom-panel="${idx}" tabindex="0" role="button" aria-pressed="${idx === 0 ? 'true' : 'false'}">
+              <div class="wx-prom-glow" aria-hidden="true"></div>
+              <div class="wx-prom-head">
+                <span class="wx-prom-num">0${idx + 1}</span>
+                <span class="wx-prom-kicker">${item.kicker}</span>
+              </div>
+              <div class="wx-prom-stage" aria-hidden="true">
+                <div class="wx-prom-canvas-wrap">
+                  <canvas class="wx-prom-canvas" data-prom-canvas="${idx}"></canvas>
+                </div>
+              </div>
+              <div class="wx-prom-copy">
+                <h2 class="wx-prom-title">${item.title}</h2>
+                <p class="wx-prom-desc">${item.desc}</p>
+              </div>
+            </article>
+          `
+            )
+            .join('')}
+        </div>
       </div>
     </section>
   `;
@@ -446,7 +263,7 @@ function renderSeoAct() {
 
               <div class="wx-seo-metric">
                 <b id="wx-seo-live-pct">+35%</b>
-                <span>Tráfico orgánico · $0 MXN CPC</span>
+                <span>Ejemplo de tráfico orgánico</span>
               </div>
             </div>
 
@@ -489,13 +306,13 @@ function renderSeoAct() {
 function renderTypePreviewUI(type) {
   if (type.schematic === 'shop') {
     return `
-      <div class="wx-tp-nav"><b>VESTA STORE</b><span>Catálogo · Carrito (2)</span></div>
+      <div class="wx-tp-nav"><b>${portfolio.sutra.client}</b><span>Tienda · Velas</span></div>
       <div class="wx-tp-body wx-tp-grid">
-        <img src="/images/ads/ad-vesta.jpg" alt="Tienda online D2C" loading="eager">
+        <img src="${portfolio.sutra.gallery[0]}" alt="Tienda online D2C" loading="eager">
         <div>
           <small class="wx-tp-kicker">E-COMMERCE D2C</small>
-          <b>Catálogo vivo con 12 MSI, SPEI y OXXO</b>
-          <span class="wx-tp-cta">Comprar en 1 clic →</span>
+          <b>Velas de arena y rituales</b>
+          <span class="wx-tp-cta">Explorar colección →</span>
         </div>
       </div>
     `;
@@ -523,14 +340,14 @@ function renderTypePreviewUI(type) {
     `;
   }
   return `
-    <div class="wx-tp-nav"><b>LÚMINA ESTUDIO</b><span>Servicios · SEO #1</span></div>
+    <div class="wx-tp-nav"><b>${portfolio['studio-cab'].client}</b><span>Estudio · Obras</span></div>
     <div class="wx-tp-body wx-tp-grid">
       <div>
         <small class="wx-tp-kicker">SITIO CORPORATIVO</small>
-        <b>Arquitectura enfocada en cotizaciones y Google</b>
+        <b>Arquitectura e interiorismo</b>
         <span class="wx-tp-cta">Solicitar cotización →</span>
       </div>
-      <img src="/images/heroes/hero-web.jpg" alt="Sitio web corporativo a medida" loading="eager">
+      <img src="${portfolio['studio-cab'].coverImage}" alt="Sitio de Studio CAB" loading="eager">
     </div>
   `;
 }
@@ -597,15 +414,15 @@ function renderAnatomyAct() {
           <div class="wx-frame wx-anat-inner">
             <div class="wx-anat-top">
               <div>
-                <span class="wx-sec-eyebrow">EXPLORA CADA PIEZA</span>
+                <span class="wx-sec-eyebrow">EXPLORA CADA PLANO · CASOS REALES</span>
                 <h2 class="wx-anat-h2">Anatomía de un sitio que <span class="wx-accent">convierte y posiciona.</span></h2>
               </div>
 
-              <div class="wx-anat-pills" role="tablist" aria-label="Piezas clave del sitio">
+              <div class="wx-anat-pills" role="tablist" aria-label="Planos conectados de sitios reales">
                 ${ANATOMY_POINTS.map(
                   (pt, idx) => `
                   <button type="button" class="wx-anat-step ${idx === 0 ? 'is-active' : ''}" data-anat-item="${idx}">
-                    0${pt.num}
+                    ${pt.shortLabel}
                   </button>
                 `
                 ).join('')}
@@ -613,72 +430,39 @@ function renderAnatomyAct() {
             </div>
 
             <div class="wx-anat-grid">
-              <div class="wx-anat-browser">
-                <div class="wx-anat-chrome">
-                  <div class="wx-anat-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                  <span class="wx-anat-url">https://tuempresa.mx</span>
-                  <span class="wx-anat-speed wx-anat-zone" data-anat-zone="2">⚡ 0.7s Carga · 99/100</span>
-                </div>
-
-                <div class="wx-anat-canvas">
-                  <div class="wx-anat-top-nav">
-                    <b>TU MARCA</b>
-                    <div><span>Servicios</span><span>Blog SEO</span></div>
-                    <i>Cotizar</i>
-                  </div>
-
-                  <div class="wx-anat-hero-row">
-                    <div class="wx-anat-zone wx-anat-hero-box is-active" data-anat-zone="0">
-                      <small>TITULAR CLARO</small>
-                      <b>Soluciones reales que convierten hoy.</b>
-                      <span class="wx-anat-cta">Solicitar cotización →</span>
-                    </div>
-
-                    <div class="wx-anat-zone wx-anat-custom-box" data-anat-zone="1">
-                      <img src="/images/heroes/hero-web.jpg" alt="Diseño a medida en Figma" loading="eager">
-                      <span>Figma · Diseño 100% único</span>
-                    </div>
-                  </div>
-
-                  <div class="wx-anat-zone wx-anat-seo-strip" data-anat-zone="3">
-                    <span>Títulos H1/H2</span>
-                    <span>Páginas por servicio y ciudad</span>
-                    <span>Blog SEO</span>
-                  </div>
-
-                  <div class="wx-anat-zone wx-anat-contact-dock" data-anat-zone="4">
-                    <span class="wx-anat-wa">● WhatsApp 1 clic</span>
-                    <span class="wx-anat-frm">Formulario 30 seg</span>
-                  </div>
-
-                  <div class="wx-anat-zone wx-anat-mobile-mock" data-anat-zone="5" aria-hidden="true">
-                    <div class="wx-anat-notch"></div>
-                    <b>TU MARCA</b>
-                    <p>Navegación fluida en celular</p>
-                    <span>Cotizar ahora</span>
-                  </div>
-                </div>
-
-                ${ANATOMY_POINTS.map(
-                  (pt, idx) => `
-                  <button
-                    type="button"
-                    class="wx-anat-pin ${idx === 0 ? 'is-active' : ''}"
-                    data-anat-pin="${idx}"
-                    style="left:${pt.x}%;top:${pt.y}%;"
-                    aria-label="Punto ${pt.num}: ${pt.title} — ${pt.arrow}"
-                  >${pt.num}</button>
-                `
-                ).join('')}
+              <div class="wx-anat-stage" id="wx-anat-stage">
+                ${ANATOMY_POINTS.map(({ project, detail, mobile, num, badge }, idx) => {
+                  const src = detail != null ? project.gallery[detail] : project.coverImage;
+                  const alt = detail != null ? project.galleryAlt[detail] : project.title;
+                  return `
+                    <article class="wx-anat-plane ${!idx ? 'is-active' : ''}" data-anat-plane="${idx}">
+                      <div class="wx-anat-chrome">
+                        <div class="wx-anat-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                        <span class="wx-anat-url">${project.website}</span>
+                        <span class="wx-anat-chip">0${num} · ${badge}</span>
+                      </div>
+                      <div class="wx-anat-example ${mobile ? 'wx-anat-example--mobile' : ''}">
+                        <img src="${src}" alt="${alt}" loading="lazy">
+                        ${mobile ? renderScreen(project, true) : ''}
+                      </div>
+                    </article>`;
+                }).join('')}
               </div>
 
               <div class="wx-anat-focus" aria-live="polite">
-                <div class="wx-anat-focus-meta" id="wx-anat-focus-meta">PIEZA 01 / 06</div>
+                <div class="wx-anat-focus-head">
+                  <div class="wx-anat-focus-meta" id="wx-anat-focus-meta">PIEZA 01 / 06</div>
+                  <span class="wx-anat-client-pill" id="wx-anat-client-pill">${first.client} · ${first.badge}</span>
+                </div>
                 <div class="wx-anat-big-num" id="wx-anat-big-num">0${first.num}</div>
                 <h3 class="wx-anat-big-title" id="wx-anat-live-title">${first.title}</h3>
                 <span class="wx-anat-big-arrow" id="wx-anat-big-arrow">→ ${first.arrow}</span>
                 <p class="wx-anat-big-desc" id="wx-anat-live-desc">${first.desc}</p>
                 <div class="wx-anat-rail" aria-hidden="true"><i id="wx-anat-rail-fill"></i></div>
+                <div class="wx-anat-nav-btns">
+                  <button type="button" class="wx-anat-nav-btn" id="wx-anat-prev" aria-label="Plano anterior">← Anterior</button>
+                  <button type="button" class="wx-anat-nav-btn" id="wx-anat-next" aria-label="Siguiente plano">Siguiente plano →</button>
+                </div>
               </div>
             </div>
           </div>
@@ -688,85 +472,8 @@ function renderAnatomyAct() {
   `;
 }
 
-function renderProjectVisualBody(p) {
-  if (p.id === 'case-nexus') {
-    return `
-      <div class="wx-proj-canvas">
-        <div class="wx-nexus-portal">
-          <div class="wx-nx-step">
-            <b>1. Expediente KYC Validado</b>
-            <span>✓ 100% Online</span>
-          </div>
-          <div class="wx-nx-step">
-            <b>2. Contrato NOM-151 Firmado</b>
-            <span>✓ Sello Legal</span>
-          </div>
-          <div class="wx-nx-step">
-            <b>3. Sincronizado en HubSpot CRM</b>
-            <span>12 Min Total</span>
-          </div>
-        </div>
-        <div class="wx-proj-ui-nav">
-          <span>NEXUS PRIVATE WEALTH · Portal Inversionistas</span>
-          <span class="wx-ui-pill-cta">Onboarding 12 min</span>
-        </div>
-        <div class="wx-proj-mob-frame" aria-hidden="true">
-          <div style="height:100%;padding:16px 10px;display:flex;flex-direction:column;justify-content:center;gap:8px;background:#12151E;color:#fff;">
-            <span style="font-size:0.55rem;color:#34D399;font-weight:800;">● NOM-151</span>
-            <b style="font-size:0.7rem;">Firma Móvil Autorizada</b>
-            <div class="wx-proj-mob-pill">Portal Activo</div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  const cardOverlay = {
-    'case-lumina': {
-      tag: 'COTIZADOR M²',
-      title: 'Residencial · 350 m²',
-      sub: 'Cotizar directo por WhatsApp ↗',
-      mobLabel: 'Cotizar Obra'
-    },
-    'case-vesta': {
-      tag: 'SHOWROOM 3D',
-      title: 'Travertino · Nogal · Lino',
-      sub: '$26,500 MXN · 12 MSI Stripe',
-      mobLabel: 'Ver en 3D'
-    },
-    'case-nomada': {
-      tag: 'SUSCRIPCIÓN -15%',
-      title: 'Plan Mensual Tueste Vivo',
-      sub: 'Cobro automático Stripe · Envío Gratis',
-      mobLabel: 'Suscribirme'
-    }
-  }[p.id] || { tag: 'WEB APP', title: p.client, sub: p.location, mobLabel: 'Abrir' };
-
-  return `
-    <div class="wx-proj-canvas">
-      <img src="${p.coverImage}" alt="${p.client}" loading="eager">
-      <div class="wx-proj-scrim" aria-hidden="true"></div>
-      <div class="wx-proj-ui-nav">
-        <span>${p.client}</span>
-        <span class="wx-ui-pill-cta">${p.metrics?.[0]?.value || '0.7s'}</span>
-      </div>
-      <div class="wx-proj-ui-card">
-        <small>${cardOverlay.tag}</small>
-        <b>${cardOverlay.title}</b>
-        <span>${cardOverlay.sub}</span>
-      </div>
-      <div class="wx-proj-mob-frame" aria-hidden="true">
-        <img src="${p.gallery?.[0] || p.coverImage}" alt="" loading="lazy">
-        <div class="wx-proj-mob-pill">${cardOverlay.mobLabel}</div>
-      </div>
-    </div>
-  `;
-}
-
 function renderProjectsAct() {
-  const cases = ['case-lumina', 'case-vesta', 'case-nomada', 'case-nexus']
-    .map(id => PROJECTS.find(p => p.id === id))
-    .filter(Boolean);
+  const cases = webCases;
   const first = cases[0];
   const shortTag = c => (c?.serviceType || c?.categoryName || '').split(',').slice(0, 2).join(' · ');
 
@@ -780,7 +487,7 @@ function renderProjectsAct() {
               <div class="wx-proj-tabs">
                 ${cases.map((p, i) => `
                   <button type="button" class="wx-proj-tab ${i === 0 ? 'is-active' : ''}" data-proj-btn="${i}">
-                    ${String(i + 1).padStart(2, '0')} · ${p.client.split(' ')[0]}
+                    ${String(i + 1).padStart(2, '0')} · ${p.client}
                   </button>
                 `).join('')}
               </div>
@@ -797,13 +504,7 @@ function renderProjectsAct() {
               <p class="wx-proj-tag" id="wx-proj-tag">${shortTag(first)}</p>
 
               <div class="wx-proj-kpis" id="wx-proj-kpis">
-                ${(CASE_WEB_KPIS[first?.id] || []).map(m => `
-                  <div class="wx-proj-kpi">
-                    <small class="wx-proj-kpi-kind">${m.kind}</small>
-                    <b>${m.value}</b>
-                    <span>${m.label}</span>
-                  </div>
-                `).join('')}
+                ${renderCaseFeatures(first)}
               </div>
 
               <div style="margin-top:26px;">
@@ -823,10 +524,10 @@ function renderProjectsAct() {
                 >
                   <div class="wx-proj-chrome">
                     <div class="wx-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                    <span class="wx-bar-domain">https://${p.website}</span>
-                    <span class="wx-bar-speed">99 / 100</span>
+                    <span class="wx-bar-domain">${p.website}</span>
+                    <span class="wx-bar-speed">${p.year}</span>
                   </div>
-                  ${renderProjectVisualBody(p)}
+                  <div class="wx-proj-capture">${renderScreen(p)}</div>
                 </article>
               `).join('')}
             </div>
@@ -889,14 +590,14 @@ function renderHorizontalAct() {
       num: 'FASE 04 · DÍAS 22–28',
       tag: '● En Producción',
       title: 'Auditoría, Indexación y Posicionamiento',
-      desc: 'Auditamos Core Web Vitals al 99/100, activamos indexación y posicionamiento en Google y lanzamos.',
+      desc: 'Revisamos los Core Web Vitals, activamos indexación y posicionamiento en Google y lanzamos.',
       subs: [
-        '01. Stress-test Core Web Vitals (0.7s FCP)',
+        '01. Pruebas de carga y Core Web Vitals',
         '02. Indexación y posicionamiento en Google',
         '03. Analítica, píxeles CAPI y CDN global'
       ],
       badge: 'INDEXACIÓN & LANZAMIENTO',
-      readout: 'Vitals 99/100 · Ventas +240%',
+      readout: 'Rendimiento · Indexación',
       dark: false
     }
   ];
@@ -974,75 +675,114 @@ function renderHorizontalAct() {
   `;
 }
 
-function renderIncludesAct() {
-  const items = [
-    {
-      name: 'Hosting',
-      desc: 'CDN global 99.9%',
-      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="#FF5A1F" stroke="none"/><circle cx="7" cy="17" r="1" fill="#10B981" stroke="none"/></svg>`
-    },
-    {
-      name: 'Dominio',
-      desc: 'Conexión .com o .mx',
-      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
-    },
-    {
-      name: 'SSL',
-      desc: 'Candado HTTPS activo',
-      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="15.5" r="1.2" fill="#FF5A1F" stroke="none"/></svg>`
-    },
-    {
-      name: 'Correos',
-      desc: 'Cuentas corporativas',
-      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`
-    },
-    {
-      name: 'SEO',
-      desc: 'Indexación en Google',
-      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 12l2-2 2 1.5 3-3"/></svg>`
-    },
-    {
-      name: 'Blog',
-      desc: 'Editorial autogestionable',
-      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>`
-    },
-    {
-      name: 'Capacitación',
-      desc: 'Sesión 1 a 1 sin código',
-      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
-    },
-    {
-      name: 'Soporte',
-      desc: 'Respaldo directo',
-      icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`
-    }
-  ];
+const INCLUDES_MODULES = [
+  {
+    name: 'Hosting',
+    desc: 'CDN global 99.9%',
+    detail: 'Nodos edge en todo el continente con caché distribuida y carga instantánea.',
+    metric: '99.99% Uptime',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><circle cx="7" cy="7" r="1" fill="#FF5A1F" stroke="none"/><circle cx="7" cy="17" r="1" fill="#10B981" stroke="none"/></svg>`
+  },
+  {
+    name: 'Dominio',
+    desc: 'Conexión .com o .mx',
+    detail: 'Apuntado DNS profesional con registros SPF, DKIM y propagación prioritaria.',
+    metric: 'DNS Edge',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>`
+  },
+  {
+    name: 'SSL',
+    desc: 'Candado HTTPS activo',
+    detail: 'Cifrado TLS 1.3 con renovación automática y cabeceras HTTP endurecidas.',
+    metric: 'TLS 1.3',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="15.5" r="1.2" fill="#FF5A1F" stroke="none"/></svg>`
+  },
+  {
+    name: 'Correos',
+    desc: 'Cuentas corporativas',
+    detail: 'Buzones @tumarca integrados con alta entregabilidad para cotizaciones B2B.',
+    metric: 'hola@marca',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>`
+  },
+  {
+    name: 'SEO',
+    desc: 'Indexación en Google',
+    detail: 'Sitemap XML, Schema.org JSON-LD, Search Console y metas técnicas listas.',
+    metric: 'Indexado Day-1',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 12l2-2 2 1.5 3-3"/></svg>`
+  },
+  {
+    name: 'Blog',
+    desc: 'Editorial autogestionable',
+    detail: 'Sistema modular para publicar artículos y capturar búsquedas orgánicas.',
+    metric: 'CMS Modular',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M7 9h10M7 13h10M7 17h6"/></svg>`
+  },
+  {
+    name: 'Capacitación',
+    desc: 'Sesión 1 a 1 sin código',
+    detail: 'Entrenamiento privado en vivo y video guía para operar tu sitio sin fricción.',
+    metric: '1 a 1 Live',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`
+  },
+  {
+    name: 'Soporte',
+    desc: 'Respaldo directo',
+    detail: 'Monitoreo, backups versionados y canal directo de atención prioritaria.',
+    metric: '24h SLA',
+    icon: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>`
+  }
+];
 
+function renderIncludesAct() {
+  const first = INCLUDES_MODULES[0];
   return `
     <section class="wx-includes" id="wx-includes">
-      <div class="wx-frame">
-        <div class="wx-inc-head">
-          <h2 class="wx-sec-h2">Qué <span class="wx-accent">incluye.</span></h2>
-          <p class="wx-inc-sub">Todo listo y conectado desde el día uno.</p>
-        </div>
+      <div class="wx-inc-track" id="wx-inc-track">
+        <div class="wx-inc-sticky" id="wx-inc-sticky">
+          <div class="wx-frame wx-inc-inner">
+            <div class="wx-inc-head">
+              <div>
+                <h2 class="wx-sec-h2">Qué <span class="wx-accent">incluye.</span></h2>
+                <p class="wx-inc-sub">Todo listo y conectado desde el día uno.</p>
+              </div>
+              <div class="wx-inc-head-meta">
+                <span class="wx-inc-counter" id="wx-inc-status">01 / 08 · ACTIVO</span>
+              </div>
+            </div>
 
-        <div class="wx-inc-matrix">
-          ${items
-            .map(
-              (item, idx) => `
-            <article class="wx-inc-cell">
-              <div class="wx-inc-top">
-                <span class="wx-inc-num">0${idx + 1}</span>
-                <div class="wx-inc-icon">${item.icon}</div>
+            <div class="wx-inc-grid">
+              <div class="wx-inc-index" id="wx-inc-index" role="tablist" aria-label="Ecosistema incluido">
+                ${INCLUDES_MODULES.map(
+                  (item, idx) => `
+                  <button type="button" class="wx-inc-item ${idx === 0 ? 'is-active is-done' : ''}" data-inc-item="${idx}">
+                    <div class="wx-inc-item-top">
+                      <span class="wx-inc-num">0${idx + 1}</span>
+                      <span class="wx-inc-icon">${item.icon}</span>
+                    </div>
+                    <div class="wx-inc-item-foot">
+                      <h3 class="wx-inc-title">${item.name}</h3>
+                      <span class="wx-inc-desc">${item.desc}</span>
+                    </div>
+                    <span class="wx-inc-dot" aria-hidden="true"></span>
+                  </button>
+                `
+                ).join('')}
               </div>
-              <div class="wx-inc-foot">
-                <h3 class="wx-inc-title">${item.name}</h3>
-                <span class="wx-inc-desc">${item.desc}</span>
+
+              <div class="wx-inc-hub">
+                <canvas id="wx-inc-canvas" aria-hidden="true"></canvas>
+                <div class="wx-inc-dock" id="wx-inc-dock">
+                  <div class="wx-inc-dock-top">
+                    <span class="wx-inc-dock-code" id="wx-inc-dock-code">01 · ${first.name.toUpperCase()}</span>
+                    <span class="wx-inc-dock-metric" id="wx-inc-dock-metric">${first.metric}</span>
+                  </div>
+                  <strong class="wx-inc-dock-title" id="wx-inc-dock-title">${first.desc}</strong>
+                  <p class="wx-inc-dock-detail" id="wx-inc-dock-detail">${first.detail}</p>
+                </div>
               </div>
-            </article>
-          `
-            )
-            .join('')}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -1631,7 +1371,8 @@ function initSeoCurveCanvas() {
     }
 
     // Flat dashed baseline (Sitio sin SEO)
-    const flatY = padT + ph * 0.87;
+    const isNarrowCanvas = w < 460;
+    const flatY = padT + ph * 0.84;
     ctx.save();
     ctx.setLineDash([5, 6]);
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.2)';
@@ -1641,9 +1382,11 @@ function initSeoCurveCanvas() {
     ctx.lineTo(padL + pw, flatY - ph * 0.03);
     ctx.stroke();
     ctx.restore();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
-    ctx.font = '600 10px Outfit, sans-serif';
-    ctx.fillText('Sitio sin SEO (invisible)', padL + 4, flatY - 8);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+    ctx.font = isNarrowCanvas ? '600 9.5px Outfit, sans-serif' : '600 10px Outfit, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('Sitio sin SEO (invisible)', padL + pw - 4, flatY - 8);
+    ctx.textAlign = 'left';
 
     // Scroll-scrubbed ascending organic curve
     const pts = [];
@@ -1696,11 +1439,17 @@ function initSeoCurveCanvas() {
     }
 
     // Sequential milestone nodes ignited as curve climbs
-    const milestones = [
-      { ratio: 0.28, label: '01 Técnico 99/100', color: '#FF5A1F' },
-      { ratio: 0.56, label: '02 Keywords & Blog', color: '#FF8A00' },
-      { ratio: 0.84, label: '03 Top 3 Local', color: '#34D399' }
-    ];
+    const milestones = isNarrowCanvas
+      ? [
+          { ratio: 0.26, label: '01 Técnico', color: '#FF5A1F' },
+          { ratio: 0.56, label: '02 Keywords', color: '#FF8A00' },
+          { ratio: 0.86, label: '03 Top 3', color: '#34D399' }
+        ]
+      : [
+          { ratio: 0.28, label: '01 Técnico 99/100', color: '#FF5A1F' },
+          { ratio: 0.56, label: '02 Keywords & Blog', color: '#FF8A00' },
+          { ratio: 0.84, label: '03 Top 3 Local', color: '#34D399' }
+        ];
     milestones.forEach(m => {
       if (drawRatio < m.ratio) return;
       const mIdx = Math.min(pts.length - 1, Math.round(m.ratio * totalSamples));
@@ -1714,8 +1463,11 @@ function initSeoCurveCanvas() {
       ctx.stroke();
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = '700 10px Outfit, sans-serif';
-      ctx.fillText(m.label, mp[0] - 34, mp[1] - 13);
+      ctx.font = isNarrowCanvas ? '700 9.5px Outfit, sans-serif' : '700 10px Outfit, sans-serif';
+      ctx.textAlign = 'center';
+      const labelX = clamp(mp[0], padL + 38, padL + pw - 38);
+      ctx.fillText(m.label, labelX, mp[1] - 12);
+      ctx.textAlign = 'left';
     });
 
     // Live head beacon at current climbing tip
@@ -1851,63 +1603,64 @@ function initSiteTypeSelector() {
 
 function initAnatomyController() {
   const track = document.getElementById('wx-anat-track');
-  const pins = Array.from(document.querySelectorAll('[data-anat-pin]'));
-  const zones = Array.from(document.querySelectorAll('[data-anat-zone]'));
+  const planes = Array.from(document.querySelectorAll('[data-anat-plane]'));
   const items = Array.from(document.querySelectorAll('[data-anat-item]'));
   const metaEl = document.getElementById('wx-anat-focus-meta');
+  const clientPill = document.getElementById('wx-anat-client-pill');
   const numEl = document.getElementById('wx-anat-big-num');
   const titleEl = document.getElementById('wx-anat-live-title');
   const arrowEl = document.getElementById('wx-anat-big-arrow');
   const descEl = document.getElementById('wx-anat-live-desc');
   const railFill = document.getElementById('wx-anat-rail-fill');
-  if (!pins.length && !items.length) return;
+  const prevBtn = document.getElementById('wx-anat-prev');
+  const nextBtn = document.getElementById('wx-anat-next');
+  if (!planes.length && !items.length) return;
 
   let activeIdx = -1;
   let raf = null;
 
   const activate = idx => {
-    if (idx === activeIdx) return;
-    activeIdx = idx;
-    const pt = ANATOMY_POINTS[idx] || ANATOMY_POINTS[0];
-    pins.forEach(p => p.classList.toggle('is-active', parseInt(p.getAttribute('data-anat-pin'), 10) === idx));
-    zones.forEach(z => z.classList.toggle('is-active', parseInt(z.getAttribute('data-anat-zone'), 10) === idx));
-    items.forEach(it => it.classList.toggle('is-active', parseInt(it.getAttribute('data-anat-item'), 10) === idx));
+    const safeIdx = clamp(idx, 0, ANATOMY_POINTS.length - 1);
+    if (safeIdx === activeIdx) return;
+    activeIdx = safeIdx;
+    const pt = ANATOMY_POINTS[safeIdx] || ANATOMY_POINTS[0];
+
+    planes.forEach((plane, pIdx) => {
+      plane.classList.toggle('is-active', pIdx === safeIdx);
+      plane.classList.toggle('is-prev', pIdx < safeIdx);
+      plane.classList.toggle('is-next', pIdx > safeIdx);
+    });
+
+    items.forEach(it => it.classList.toggle('is-active', parseInt(it.getAttribute('data-anat-item'), 10) === safeIdx));
     if (metaEl) metaEl.textContent = `PIEZA 0${pt.num} / 0${ANATOMY_POINTS.length}`;
+    if (clientPill) clientPill.textContent = `${pt.client} · ${pt.badge}`;
     if (numEl) numEl.textContent = `0${pt.num}`;
     if (titleEl) titleEl.textContent = pt.title;
     if (arrowEl) arrowEl.textContent = `→ ${pt.arrow}`;
     if (descEl) descEl.textContent = pt.desc;
-    if (railFill) railFill.style.width = `${(((idx + 1) / ANATOMY_POINTS.length) * 100).toFixed(1)}%`;
+    if (railFill) railFill.style.width = `${(((safeIdx + 1) / ANATOMY_POINTS.length) * 100).toFixed(1)}%`;
   };
 
-  pins.forEach(pin => {
-    const idx = parseInt(pin.getAttribute('data-anat-pin') || '0', 10);
-    const fn = () => activate(idx);
-    pin.addEventListener('mouseenter', fn);
-    pin.addEventListener('focus', fn);
-    pin.addEventListener('click', fn);
-    registerServiceCleanup(() => {
-      pin.removeEventListener('mouseenter', fn);
-      pin.removeEventListener('focus', fn);
-      pin.removeEventListener('click', fn);
-    });
-  });
+  const goTo = idx => {
+    const safeIdx = clamp(idx, 0, ANATOMY_POINTS.length - 1);
+    if (track && window.innerWidth > 960) {
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const span = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo({
+        top: Math.max(0, top + (safeIdx / Math.max(1, ANATOMY_POINTS.length - 1)) * span),
+        behavior: 'smooth'
+      });
+    } else {
+      activate(safeIdx);
+    }
+  };
 
   items.forEach(item => {
     const idx = parseInt(item.getAttribute('data-anat-item') || '0', 10);
-    const onHover = () => activate(idx);
-    const onClick = () => {
-      if (track && window.innerWidth > 960) {
-        const top = track.getBoundingClientRect().top + window.scrollY;
-        const span = Math.max(1, track.offsetHeight - window.innerHeight);
-        window.scrollTo({
-          top: Math.max(0, top + (idx / Math.max(1, ANATOMY_POINTS.length - 1)) * span),
-          behavior: 'smooth'
-        });
-      } else {
-        activate(idx);
-      }
+    const onHover = () => {
+      if (window.innerWidth > 960) activate(idx);
     };
+    const onClick = () => goTo(idx);
     item.addEventListener('mouseenter', onHover);
     item.addEventListener('click', onClick);
     registerServiceCleanup(() => {
@@ -1915,6 +1668,18 @@ function initAnatomyController() {
       item.removeEventListener('click', onClick);
     });
   });
+
+  if (prevBtn) {
+    const onPrev = () => goTo((activeIdx <= 0 ? ANATOMY_POINTS.length - 1 : activeIdx - 1));
+    prevBtn.addEventListener('click', onPrev);
+    registerServiceCleanup(() => prevBtn.removeEventListener('click', onPrev));
+  }
+
+  if (nextBtn) {
+    const onNext = () => goTo((activeIdx + 1) % ANATOMY_POINTS.length);
+    nextBtn.addEventListener('click', onNext);
+    registerServiceCleanup(() => nextBtn.removeEventListener('click', onNext));
+  }
 
   const onScrollUpdate = () => {
     raf = null;
@@ -1952,9 +1717,7 @@ function initSplitProjectsController() {
   const fillEl = document.getElementById('wx-proj-progress-fill');
   if (!track || !slides.length) return;
 
-  const cases = ['case-lumina', 'case-vesta', 'case-nomada', 'case-nexus']
-    .map(id => PROJECTS.find(p => p.id === id))
-    .filter(Boolean);
+  const cases = webCases;
 
   let current = -1;
 
@@ -1967,20 +1730,7 @@ function initSplitProjectsController() {
     if (domainEl && item) domainEl.textContent = item.website;
     if (titleEl && item) titleEl.textContent = item.client;
     if (tagEl && item) tagEl.textContent = (item.serviceType || item.categoryName || '').split(',').slice(0, 2).join(' · ');
-    if (kpisEl && item) {
-      const kpis = CASE_WEB_KPIS[item.id] || [];
-      kpisEl.innerHTML = kpis
-        .map(
-          m => `
-        <div class="wx-proj-kpi">
-          <small class="wx-proj-kpi-kind">${m.kind}</small>
-          <b>${m.value}</b>
-          <span>${m.label}</span>
-        </div>
-      `
-        )
-        .join('');
-    }
+    if (kpisEl && item) kpisEl.innerHTML = renderCaseFeatures(item);
     if (linkEl && item) linkEl.setAttribute('href', `#/proyecto/${item.slug}`);
   };
 
@@ -2719,7 +2469,7 @@ function drawProcessPhase3(ctx, w, h, t) {
   ctx.fillText('Indexación & Tráfico Orgánico', cx + 16, topY + 26);
   ctx.fillStyle = '#FF5A1F';
   ctx.font = '800 11px Outfit, sans-serif';
-  ctx.fillText('+240% Ventas', cx + cw - 94, topY + 26);
+  ctx.fillText('Simulación', cx + cw - 94, topY + 26);
 
   // Horizontal reference grid
   const plotX = cx + 16;
@@ -3037,18 +2787,722 @@ function initScrollButtons() {
   });
 }
 
+function drawPromiseConversion(ctx, w, h, t, isDark = true) {
+  ctx.clearRect(0, 0, w, h);
+  const padX = Math.max(12, w * 0.05);
+  const padY = Math.max(10, h * 0.07);
+  const cw = w - padX * 2;
+  const ch = h - padY * 2;
+
+  // Subtle blueprint grid
+  ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.045)' : 'rgba(13,14,17,0.045)';
+  ctx.lineWidth = 1;
+  const step = 28;
+  for (let x = padX; x < w - padX; x += step) {
+    ctx.beginPath();
+    ctx.moveTo(x, padY);
+    ctx.lineTo(x, h - padY);
+    ctx.stroke();
+  }
+  for (let y = padY; y < h - padY; y += step) {
+    ctx.beginPath();
+    ctx.moveTo(padX, y);
+    ctx.lineTo(w - padX, y);
+    ctx.stroke();
+  }
+
+  // Mini funnel browser card
+  const boxW = Math.min(cw * 0.88, 340);
+  const boxH = Math.min(ch * 0.86, 174);
+  const bx = (w - boxW) * 0.5;
+  const by = (h - boxH) * 0.5;
+
+  drawRoundedBox(ctx, bx, by, boxW, boxH, 12);
+  ctx.fillStyle = isDark ? 'rgba(255,255,255,0.04)' : 'rgba(13,14,17,0.03)';
+  ctx.fill();
+  ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.12)' : 'rgba(13,14,17,0.14)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  // Wireframe headline + trust bars (kept clear of badge)
+  drawRoundedBox(ctx, bx + 16, by + 20, boxW * 0.42, 9, 4.5);
+  ctx.fillStyle = isDark ? 'rgba(255,255,255,0.82)' : 'rgba(13,14,17,0.78)';
+  ctx.fill();
+  drawRoundedBox(ctx, bx + 16, by + 36, boxW * 0.3, 6.5, 3);
+  ctx.fillStyle = isDark ? 'rgba(255,255,255,0.28)' : 'rgba(13,14,17,0.25)';
+  ctx.fill();
+
+  // Conversion metric pill top-right
+  const pulse = (Math.sin(t * 2.4) + 1) * 0.5;
+  drawRoundedBox(ctx, bx + boxW - 96, by + 15, 80, 21, 10.5);
+  ctx.fillStyle = isDark ? 'rgba(16,185,129,0.16)' : 'rgba(16,185,129,0.12)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(16,185,129,0.5)';
+  ctx.stroke();
+  ctx.fillStyle = isDark ? '#34D399' : '#059669';
+  ctx.font = '800 9.5px Outfit, sans-serif';
+  ctx.fillText('+4.2% CVR', bx + boxW - 83, by + 29);
+
+  // Target CTA button inside wireframe
+  const ctaW = Math.min(156, Math.max(134, boxW * 0.54));
+  const ctaH = 29;
+  const ctaX = bx + 16;
+  const ctaY = by + boxH - 44;
+  const cycle = (t * 0.42) % 1;
+  const isClick = cycle > 0.52 && cycle < 0.72;
+  const pressScale = isClick ? 0.96 : 1;
+
+  ctx.save();
+  ctx.translate(ctaX + ctaW * 0.5, ctaY + ctaH * 0.5);
+  ctx.scale(pressScale, pressScale);
+  drawRoundedBox(ctx, -ctaW * 0.5, -ctaH * 0.5, ctaW, ctaH, 14.5);
+  ctx.fillStyle = isClick ? '#FF7542' : '#FF5A1F';
+  ctx.fill();
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = '800 10px Outfit, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('COTIZAR PROYECTO ->', 0, 3.5);
+  ctx.restore();
+  ctx.textAlign = 'left';
+
+  // Trajectory path from top-right to CTA
+  const p0 = [bx + boxW * 0.78, by + 56];
+  const p1 = [bx + boxW * 0.65, by + boxH * 0.48];
+  const p2 = [ctaX + ctaW * 0.75, ctaY - 12];
+  const p3 = [ctaX + ctaW * 0.7, ctaY + ctaH * 0.5];
+
+  ctx.save();
+  ctx.setLineDash([4, 4]);
+  ctx.strokeStyle = 'rgba(255,90,31,0.45)';
+  ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(p0[0], p0[1]);
+  ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+  ctx.stroke();
+  ctx.restore();
+
+  if (cycle > 0.52) {
+    const rp = clamp((cycle - 0.52) / 0.48, 0, 1);
+    ctx.beginPath();
+    ctx.arc(p3[0], p3[1], 6 + rp * 24, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255,90,31,${(1 - rp) * 0.75})`;
+    ctx.lineWidth = 1.8;
+    ctx.stroke();
+  }
+
+  const cursorT = cycle < 0.52 ? clamp(cycle / 0.52, 0, 1) : 1;
+  const eased = cursorT < 0.5 ? 2 * cursorT * cursorT : 1 - Math.pow(-2 * cursorT + 2, 2) / 2;
+  const [cx, cy] = drawBezierPoint(p0, p1, p2, p3, eased);
+  drawVectorCursor(ctx, cx, cy, isClick ? 'Clic' : 'Lead', '#FF5A1F');
+
+  ctx.beginPath();
+  ctx.arc(bx + boxW - 22, by + boxH - 20, 3.5 + pulse * 1.4, 0, Math.PI * 2);
+  ctx.fillStyle = 'rgba(255,90,31,0.75)';
+  ctx.fill();
+}
+
+function drawPromiseFigma(ctx, w, h, t, isDark = true) {
+  ctx.clearRect(0, 0, w, h);
+  const padX = Math.max(12, w * 0.05);
+  const padY = Math.max(10, h * 0.07);
+  const frameW = Math.min(w - padX * 2, 344);
+  const frameH = Math.min(h - padY * 2, 172);
+  const fx = (w - frameW) * 0.5;
+  const fy = (h - frameH) * 0.5;
+
+  drawRoundedBox(ctx, fx, fy, frameW, frameH, 10);
+  ctx.fillStyle = isDark ? 'rgba(255,255,255,0.035)' : 'rgba(13,14,17,0.025)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(255,90,31,0.55)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+
+  ctx.fillStyle = isDark ? 'rgba(255,255,255,0.58)' : 'rgba(13,14,17,0.58)';
+  ctx.font = '700 9.5px Outfit, sans-serif';
+  ctx.fillText('Frame · Identidad a medida', fx + 12, fy + 16);
+
+  const handles = [
+    [fx - 3, fy - 3],
+    [fx + frameW - 3, fy - 3],
+    [fx - 3, fy + frameH - 3],
+    [fx + frameW - 3, fy + frameH - 3]
+  ];
+  handles.forEach(([hx, hy]) => {
+    ctx.fillStyle = isDark ? '#0B0C0F' : '#FFFFFF';
+    ctx.fillRect(hx, hy, 6, 6);
+    ctx.strokeStyle = '#FF5A1F';
+    ctx.lineWidth = 1.4;
+    ctx.strokeRect(hx, hy, 6, 6);
+  });
+
+  const sway = Math.sin(t * 1.45) * 18;
+  const sway2 = Math.cos(t * 1.2) * 16;
+  const p0 = [fx + 26, fy + frameH * 0.72];
+  const p1 = [fx + frameW * 0.34, fy + frameH * 0.28 + sway];
+  const p2 = [fx + frameW * 0.66, fy + frameH * 0.78 + sway2];
+  const p3 = [fx + frameW - 26, fy + frameH * 0.36];
+
+  ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.24)' : 'rgba(13,14,17,0.22)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(p0[0], p0[1]);
+  ctx.lineTo(p1[0], p1[1]);
+  ctx.moveTo(p3[0], p3[1]);
+  ctx.lineTo(p2[0], p2[1]);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#FF5A1F';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(p0[0], p0[1]);
+  ctx.bezierCurveTo(p1[0], p1[1], p2[0], p2[1], p3[0], p3[1]);
+  ctx.stroke();
+
+  [p1, p2].forEach(([kx, ky]) => {
+    ctx.beginPath();
+    ctx.arc(kx, ky, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = isDark ? '#0B0C0F' : '#FFFFFF';
+    ctx.fill();
+    ctx.strokeStyle = isDark ? '#FFFFFF' : '#0B0C0F';
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+  });
+
+  [p0, p3].forEach(([ax, ay]) => {
+    ctx.fillStyle = '#FF5A1F';
+    ctx.fillRect(ax - 4, ay - 4, 8, 8);
+  });
+
+  const u = (t * 0.28) % 1;
+  const [mx, my] = drawBezierPoint(p0, p1, p2, p3, u);
+  drawVectorCursor(ctx, mx, my, 'Figma', '#FF5A1F');
+  drawVectorCursor(ctx, p2[0] + 6, p2[1] - 10, 'Wix Studio', '#2563EB');
+}
+
+function drawPromiseSeo(ctx, w, h, t, isDark = true) {
+  ctx.clearRect(0, 0, w, h);
+  const padX = Math.max(14, w * 0.06);
+  const padY = Math.max(16, h * 0.11);
+  const cw = Math.min(w - padX * 2, 340);
+  const ch = Math.min(h - padY * 2, 162);
+  const ox = (w - cw) * 0.5;
+  const oy = (h - ch) * 0.5 + 4;
+
+  for (let i = 0; i < 4; i++) {
+    const y = oy + (ch / 3) * i;
+    ctx.strokeStyle = isDark
+      ? i === 3 ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.06)'
+      : i === 3 ? 'rgba(13,14,17,0.2)' : 'rgba(13,14,17,0.06)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(ox, y);
+    ctx.lineTo(ox + cw, y);
+    ctx.stroke();
+  }
+
+  const bars = 6;
+  const slot = cw / bars;
+  const pulseIdx = Math.floor((t * 1.4) % bars);
+  for (let i = 0; i < bars; i++) {
+    const ratio = (i + 1) / bars;
+    const wave = Math.sin(t * 2.2 - i * 0.6) * 0.05;
+    const bh = clamp((0.2 + ratio * 0.66 + wave) * ch, 18, ch - 18);
+    const bx = ox + i * slot + slot * 0.22;
+    const bw = slot * 0.56;
+    const by = oy + ch - bh;
+    const isTop = i === bars - 1;
+
+    drawRoundedBox(ctx, bx, by, bw, bh, 5);
+    if (isTop) {
+      ctx.fillStyle = '#FF5A1F';
+    } else if (i === pulseIdx) {
+      ctx.fillStyle = 'rgba(255,90,31,0.52)';
+    } else {
+      ctx.fillStyle = isDark
+        ? `rgba(255,255,255,${0.12 + ratio * 0.2})`
+        : `rgba(13,14,17,${0.1 + ratio * 0.16})`;
+    }
+    ctx.fill();
+  }
+
+  const c0 = [ox + slot * 0.35, oy + ch - ch * 0.24];
+  const c1 = [ox + cw * 0.36, oy + ch * 0.72];
+  const c2 = [ox + cw * 0.64, oy + ch * 0.28];
+  const c3 = [ox + cw - slot * 0.42, oy + 14];
+
+  ctx.strokeStyle = '#10B981';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(c0[0], c0[1]);
+  ctx.bezierCurveTo(c1[0], c1[1], c2[0], c2[1], c3[0], c3[1]);
+  ctx.stroke();
+
+  const u = (t * 0.38) % 1;
+  const [px, py] = drawBezierPoint(c0, c1, c2, c3, u);
+  ctx.beginPath();
+  ctx.arc(px, py, 5, 0, Math.PI * 2);
+  ctx.fillStyle = '#FFFFFF';
+  ctx.fill();
+  ctx.strokeStyle = '#10B981';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Apex badge clearly framed left-above the #1 peak
+  drawRoundedBox(ctx, c3[0] - 114, oy - 10, 74, 21, 10.5);
+  ctx.fillStyle = isDark ? 'rgba(16,185,129,0.22)' : 'rgba(16,185,129,0.14)';
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(16,185,129,0.6)';
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  ctx.fillStyle = isDark ? '#34D399' : '#059669';
+  ctx.font = '800 9.5px Outfit, sans-serif';
+  ctx.fillText('#1 GOOGLE', c3[0] - 101, oy + 4);
+}
+
+function initPromisesController() {
+  const section = document.getElementById('wx-promises');
+  const deck = document.getElementById('wx-prom-deck');
+  const panels = Array.from(document.querySelectorAll('[data-prom-panel]'));
+  const canvases = Array.from(document.querySelectorAll('[data-prom-canvas]'));
+  if (!section || !deck || !panels.length) return;
+
+  let activeIdx = 0;
+  let visible = false;
+  let raf = null;
+
+  const setActive = idx => {
+    const safeIdx = clamp(idx, 0, panels.length - 1);
+    if (safeIdx === activeIdx && panels[safeIdx]?.classList.contains('is-active')) return;
+    activeIdx = safeIdx;
+    panels.forEach((p, i) => {
+      const on = i === activeIdx;
+      p.classList.toggle('is-active', on);
+      p.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  };
+
+  panels.forEach((panel, idx) => {
+    const activate = () => setActive(idx);
+    const onKey = e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        setActive(idx);
+      }
+    };
+    panel.addEventListener('mouseenter', activate, { passive: true });
+    panel.addEventListener('focus', activate);
+    panel.addEventListener('click', activate);
+    panel.addEventListener('keydown', onKey);
+    registerServiceCleanup(() => {
+      panel.removeEventListener('mouseenter', activate);
+      panel.removeEventListener('focus', activate);
+      panel.removeEventListener('click', activate);
+      panel.removeEventListener('keydown', onKey);
+    });
+  });
+
+  const contexts = canvases.map(c => ({
+    el: c,
+    ctx: c.getContext('2d'),
+    w: 320,
+    h: 190
+  }));
+
+  const resizeCanvas = item => {
+    const wrap = item.el.parentElement;
+    if (!wrap) return;
+    const rect = wrap.getBoundingClientRect();
+    const w = Math.max(220, Math.round(rect.width));
+    const h = Math.max(150, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (item.el.width !== Math.round(w * dpr) || item.el.height !== Math.round(h * dpr)) {
+      item.el.width = Math.round(w * dpr);
+      item.el.height = Math.round(h * dpr);
+    }
+    item.w = w;
+    item.h = h;
+    if (item.ctx) item.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  const resizeAll = () => contexts.forEach(resizeCanvas);
+  resizeAll();
+  window.addEventListener('resize', resizeAll, { passive: true });
+
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => resizeAll());
+    panels.forEach(p => ro.observe(p));
+    registerServiceCleanup(() => ro.disconnect());
+  }
+
+  const drawers = [drawPromiseConversion, drawPromiseFigma, drawPromiseSeo];
+  const t0 = performance.now();
+
+  const renderFrame = now => {
+    const t = (now - t0) * 0.001;
+    const isStackedMobile = window.innerWidth <= 960;
+    contexts.forEach((item, idx) => {
+      if (!item.ctx) return;
+      if (isStackedMobile || idx === activeIdx) {
+        resizeCanvas(item);
+        drawers[idx](item.ctx, item.w, item.h, t + idx * 0.9, idx === activeIdx);
+      }
+    });
+    if (visible) {
+      raf = requestAnimationFrame(renderFrame);
+    }
+  };
+
+  const rectInit = section.getBoundingClientRect();
+  if (rectInit.top < window.innerHeight && rectInit.bottom > 0) {
+    visible = true;
+    raf = requestAnimationFrame(renderFrame);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      entries => {
+        const isVis = entries.some(e => e.isIntersecting);
+        if (isVis && !visible) {
+          visible = true;
+          resizeAll();
+          raf = requestAnimationFrame(renderFrame);
+        } else if (!isVis && visible) {
+          visible = false;
+          if (raf) cancelAnimationFrame(raf);
+          raf = null;
+        }
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(section);
+    registerServiceCleanup(() => io.disconnect());
+  }
+
+  registerServiceCleanup(() => {
+    visible = false;
+    window.removeEventListener('resize', resizeAll);
+    if (raf) cancelAnimationFrame(raf);
+  });
+}
+
+function initIncludesHubController() {
+  const section = document.getElementById('wx-includes');
+  const track = document.getElementById('wx-inc-track');
+  const statusEl = document.getElementById('wx-inc-status');
+  const indexEl = document.getElementById('wx-inc-index');
+  const itemBtns = Array.from(document.querySelectorAll('[data-inc-item]'));
+  const canvas = document.getElementById('wx-inc-canvas');
+  const dockCodeEl = document.getElementById('wx-inc-dock-code');
+  const dockTitleEl = document.getElementById('wx-inc-dock-title');
+  const dockDetailEl = document.getElementById('wx-inc-dock-detail');
+  const dockMetricEl = document.getElementById('wx-inc-dock-metric');
+  if (!section || !track || !itemBtns.length || !canvas) return;
+
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  let scrollIdx = 0;
+  let hoverIdx = -1;
+  let activeIdx = -1;
+  let scrollRaf = null;
+  let canvasRaf = null;
+  let visible = false;
+  let cw = 640;
+  let ch = 460;
+
+  const applySelection = idx => {
+    const safeIdx = clamp(idx, 0, INCLUDES_MODULES.length - 1);
+    if (safeIdx === activeIdx) return;
+    activeIdx = safeIdx;
+    const mod = INCLUDES_MODULES[safeIdx];
+
+    itemBtns.forEach((btn, i) => {
+      btn.classList.toggle('is-active', i === safeIdx);
+      btn.classList.toggle('is-done', i <= safeIdx);
+    });
+
+    const numStr = String(safeIdx + 1).padStart(2, '0');
+    if (statusEl) statusEl.textContent = `${numStr} / 0${INCLUDES_MODULES.length} · ACTIVO`;
+    if (dockCodeEl) dockCodeEl.textContent = `${numStr} · ${mod.name.toUpperCase()}`;
+    if (dockTitleEl) dockTitleEl.textContent = mod.desc;
+    if (dockDetailEl) dockDetailEl.textContent = mod.detail;
+    if (dockMetricEl) dockMetricEl.textContent = mod.metric;
+  };
+
+  const computeFromScroll = () => {
+    scrollRaf = null;
+    if (window.innerWidth <= 960) return;
+    const rect = track.getBoundingClientRect();
+    const maxTravel = Math.max(1, track.offsetHeight - window.innerHeight);
+    const scrolled = clamp(-rect.top, 0, maxTravel);
+    const progress = scrolled / maxTravel;
+    scrollIdx = clamp(Math.round(progress * (INCLUDES_MODULES.length - 1)), 0, INCLUDES_MODULES.length - 1);
+    if (hoverIdx < 0) {
+      applySelection(scrollIdx);
+    }
+  };
+
+  const onScroll = () => {
+    if (!scrollRaf) scrollRaf = requestAnimationFrame(computeFromScroll);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  applySelection(0);
+
+  itemBtns.forEach((btn, idx) => {
+    const onEnter = () => {
+      hoverIdx = idx;
+      applySelection(idx);
+    };
+    const onClick = () => {
+      if (window.innerWidth <= 960) {
+        hoverIdx = idx;
+        applySelection(idx);
+        return;
+      }
+      const maxTravel = Math.max(1, track.offsetHeight - window.innerHeight);
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      const targetY = trackTop + (idx / (INCLUDES_MODULES.length - 1)) * maxTravel;
+      hoverIdx = -1;
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+      applySelection(idx);
+    };
+    btn.addEventListener('mouseenter', onEnter, { passive: true });
+    btn.addEventListener('focus', onEnter);
+    btn.addEventListener('click', onClick);
+    registerServiceCleanup(() => {
+      btn.removeEventListener('mouseenter', onEnter);
+      btn.removeEventListener('focus', onEnter);
+      btn.removeEventListener('click', onClick);
+    });
+  });
+
+  if (indexEl) {
+    const onIndexLeave = () => {
+      hoverIdx = -1;
+      if (window.innerWidth > 960) applySelection(scrollIdx);
+    };
+    indexEl.addEventListener('mouseleave', onIndexLeave, { passive: true });
+    registerServiceCleanup(() => indexEl.removeEventListener('mouseleave', onIndexLeave));
+  }
+
+  const resizeCanvas = () => {
+    const box = canvas.parentElement;
+    if (!box) return;
+    const rect = box.getBoundingClientRect();
+    cw = Math.max(280, Math.round(rect.width));
+    ch = Math.max(240, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+      canvas.width = Math.round(cw * dpr);
+      canvas.height = Math.round(ch * dpr);
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas, { passive: true });
+
+  const t0 = performance.now();
+  const drawHubFrame = now => {
+    const t = (now - t0) * 0.001;
+    ctx.clearRect(0, 0, cw, ch);
+
+    // Reserve lower zone for floating dark glass dock
+    const isNarrow = cw < 460;
+    const dockReserve = isNarrow ? 136 : 116;
+    const stageH = Math.max(165, ch - dockReserve);
+    const cx = cw * 0.5;
+    const cy = stageH * (isNarrow ? 0.48 : 0.52);
+    const rx = Math.min(cw * (isNarrow ? 0.24 : 0.36), 215);
+    const ry = Math.min(stageH * (isNarrow ? 0.3 : 0.36), 126);
+
+    // Faint orbital rings
+    ctx.save();
+    ctx.strokeStyle = 'rgba(13,14,17,0.08)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 6]);
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.setLineDash([]);
+    ctx.strokeStyle = 'rgba(13,14,17,0.04)';
+    ctx.beginPath();
+    ctx.ellipse(cx, cy, rx * 0.62, ry * 0.62, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+
+    const cur = activeIdx < 0 ? 0 : activeIdx;
+
+    // 8 radial connected conduits + comet streams
+    INCLUDES_MODULES.forEach((mod, i) => {
+      const ang = (i / INCLUDES_MODULES.length) * Math.PI * 2 - Math.PI * 0.5;
+      const nx = cx + Math.cos(ang) * rx;
+      const ny = cy + Math.sin(ang) * ry;
+      const isFocused = i === cur;
+      const isOnline = i <= cur;
+
+      // Conduit line from central core to module node
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(nx, ny);
+      if (isFocused) {
+        ctx.strokeStyle = 'rgba(255,90,31,0.75)';
+        ctx.lineWidth = 2.2;
+      } else if (isOnline) {
+        ctx.strokeStyle = 'rgba(16,185,129,0.34)';
+        ctx.lineWidth = 1.4;
+      } else {
+        ctx.strokeStyle = 'rgba(13,14,17,0.1)';
+        ctx.lineWidth = 1;
+      }
+      ctx.stroke();
+
+      // Traveling data packet on active/online conduits
+      if (isOnline) {
+        const speed = isFocused ? 0.85 : 0.42;
+        const p = (t * speed + i * 0.17) % 1;
+        const px = cx + (nx - cx) * p;
+        const py = cy + (ny - cy) * p;
+        ctx.beginPath();
+        ctx.arc(px, py, isFocused ? 4 : 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = isFocused ? '#FF5A1F' : '#10B981';
+        ctx.fill();
+      }
+
+      // Node glow + pill badge
+      if (isFocused) {
+        const ringPulse = (Math.sin(t * 3.5) + 1) * 0.5;
+        ctx.beginPath();
+        ctx.arc(nx, ny, 16 + ringPulse * 8, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255,90,31,${0.32 - ringPulse * 0.16})`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+      }
+
+      // Node circle
+      ctx.beginPath();
+      ctx.arc(nx, ny, isFocused ? 8.5 : 6, 0, Math.PI * 2);
+      ctx.fillStyle = isFocused ? '#FF5A1F' : isOnline ? '#10B981' : '#FFFFFF';
+      ctx.fill();
+      ctx.strokeStyle = isFocused ? '#FFFFFF' : isOnline ? '#FFFFFF' : 'rgba(13,14,17,0.28)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Crisp module label outside orbit
+      const labelOffset = 18;
+      const lx = cx + Math.cos(ang) * (rx + labelOffset);
+      const ly = cy + Math.sin(ang) * (ry + labelOffset);
+      ctx.font = isFocused ? '800 11px Outfit, sans-serif' : '700 10px Outfit, sans-serif';
+      ctx.textAlign = Math.cos(ang) > 0.2 ? 'left' : Math.cos(ang) < -0.2 ? 'right' : 'center';
+      ctx.textBaseline = Math.sin(ang) > 0.3 ? 'top' : Math.sin(ang) < -0.3 ? 'bottom' : 'middle';
+      ctx.fillStyle = isFocused ? '#0B0C0F' : isOnline ? '#3F3F46' : '#94A3B8';
+      ctx.fillText(mod.name, lx, ly);
+    });
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // Central rotating isometric core node (TU WEB · LIVE)
+    const bob = Math.sin(t * 2) * 3;
+    const coreW = 94;
+    const coreH = 44;
+    const rotW = coreW + Math.sin(t * 1.4) * 4;
+
+    ctx.save();
+    ctx.translate(cx, cy + bob);
+
+    // Core halo
+    const g = ctx.createRadialGradient(0, 0, 8, 0, 0, 68);
+    g.addColorStop(0, 'rgba(255,90,31,0.16)');
+    g.addColorStop(1, 'rgba(255,90,31,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, 68, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Lower stacked isometric slab
+    drawRoundedBox(ctx, -rotW * 0.5, -coreH * 0.5 + 8, rotW, coreH, 12);
+    ctx.fillStyle = 'rgba(11,12,15,0.16)';
+    ctx.fill();
+
+    // Main obsidian core hub pill
+    drawRoundedBox(ctx, -rotW * 0.5, -coreH * 0.5, rotW, coreH, 12);
+    ctx.fillStyle = '#0B0C0F';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,90,31,0.75)';
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    // Live LED + core text
+    ctx.beginPath();
+    ctx.arc(-rotW * 0.5 + 15, 0, 3.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#10B981';
+    ctx.fill();
+
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = '800 10.5px Outfit, sans-serif';
+    ctx.fillText('TU WEB · LIVE', 6, 0.5);
+    ctx.restore();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+
+    if (visible) {
+      canvasRaf = requestAnimationFrame(drawHubFrame);
+    }
+  };
+
+  const rectInit = section.getBoundingClientRect();
+  if (rectInit.top < window.innerHeight && rectInit.bottom > 0) {
+    visible = true;
+    canvasRaf = requestAnimationFrame(drawHubFrame);
+  }
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      entries => {
+        const isVis = entries.some(e => e.isIntersecting);
+        if (isVis && !visible) {
+          visible = true;
+          resizeCanvas();
+          canvasRaf = requestAnimationFrame(drawHubFrame);
+        } else if (!isVis && visible) {
+          visible = false;
+          if (canvasRaf) cancelAnimationFrame(canvasRaf);
+          canvasRaf = null;
+        }
+      },
+      { threshold: 0.02 }
+    );
+    io.observe(section);
+    registerServiceCleanup(() => io.disconnect());
+  }
+
+  registerServiceCleanup(() => {
+    visible = false;
+    window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('resize', resizeCanvas);
+    if (scrollRaf) cancelAnimationFrame(scrollRaf);
+    if (canvasRaf) cancelAnimationFrame(canvasRaf);
+  });
+}
+
 export function initWebLandingEvents() {
   // Always keep interactive canvas & horizontal scroll animations running smoothly
   const reduceMotion = false;
 
   initHeroCanvas(reduceMotion);
   initHeroMultiDeviceController(reduceMotion);
+  initPromisesController();
   initSeoCurveCanvas();
   initSiteTypeSelector();
   initAnatomyController();
   initHorizontalGlideController();
   initProcessSimulationsController();
   initSplitProjectsController();
+  initIncludesHubController();
   initFaqController();
   initFinaleSpotlightAndMagnet(reduceMotion);
   initFinaleFormController();

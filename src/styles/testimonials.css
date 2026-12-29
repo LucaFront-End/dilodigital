@@ -325,3 +325,12 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.tst-card { text-decoration: none; color: inherit; }
+.tst-card .tst-detail { width: 100%; height: auto; border-radius: 12px; border: 1px solid #15161910; }
+.tst-column:focus-within .tst-column-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .tst-columns-container { height: auto; max-height: none; mask-image: none; }
+  .tst-column-track { animation: none; }
+  .tst-card[aria-hidden] { display: none; }
+}

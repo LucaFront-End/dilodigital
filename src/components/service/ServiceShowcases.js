@@ -3,6 +3,7 @@
 // Spacious studio plinths, zero cramped subsections, 2-column ROI vaults
 // ================================================================
 
+import { PROJECT_BY_SLUG as portfolio } from '../../data/projects.js';
 import {
   registerServiceCleanup,
   animateNumericReadout,
@@ -79,7 +80,7 @@ const BRAND_ARCHETYPES = [
     tag: 'Arquetipo 01 · Joyería & Lujo',
     title: 'Lujo Editorial',
     desc: 'Contraste cálido, retícula suiza y hot-stamping oro.',
-    word: 'AURORA',
+    word: 'JOYERÍA',
     sub: 'FINE JEWELRY · POLANCO',
     accent: '#F59E0B',
     canvasBg: '#14171C',
@@ -99,7 +100,7 @@ const BRAND_ARCHETYPES = [
     tag: 'Arquetipo 02 · SaaS & Fintech',
     title: 'Tech Minimal',
     desc: 'Geometría limpia, contraste eléctrico y UI-first.',
-    word: 'KINETIX',
+    word: 'SOFTWARE',
     sub: 'CLOUD INFRASTRUCTURE · MX',
     accent: '#60A5FA',
     canvasBg: '#0F172A',
@@ -119,7 +120,7 @@ const BRAND_ARCHETYPES = [
     tag: 'Arquetipo 03 · Consumo & Retail',
     title: 'Consumo Craft',
     desc: 'Empaque táctil, tono cercano y carácter coleccionable.',
-    word: 'NÓMADA',
+    word: 'CAFÉ',
     sub: 'SPECIALTY ROASTERS · CDMX',
     accent: '#FF5A1F',
     canvasBg: '#231F1E',
@@ -314,48 +315,28 @@ const MKT_QUESTIONS = [
   }
 ];
 
+// Conceptos para el simulador, sin datos de campañas atribuidos a los clientes.
 const AD_CREATIVES = [
   {
-    avatar: 'FF',
-    brand: 'FitFuel MX',
-    platform: 'Meta Reels Ad',
-    hook: 'HOOK 0–3s: "¿Entrenas fuerte y sigues sin energía?"',
-    metric: 'ROAS 5.4x · CPA -38%',
-    roasVal: '5.4x',
-    ticket: '+$2,490 MXN',
-    cta: 'Comprar Kit Hydration →',
-    likes: '4.8K',
-    comments: '312',
-    img: '/images/ads/ad-fitfuel.jpg',
-    caption: 'Hook UGC + oferta de recompra conectada a WhatsApp API. Facturación +$1.8M/mes.'
+    avatar: 'SU', brand: portfolio.sutra.client, platform: 'Reel',
+    hook: '¿Cómo se enciende una vela de arena?',
+    metric: 'Demostración de producto', focus: 'Ritual', destination: 'Tienda',
+    cta: 'Explorar velas →', img: '/images/proyectos/sutra/foto.jpg',
+    caption: 'Muestra cómo colocar la mecha y lleva a la colección de velas de arena.'
   },
   {
-    avatar: 'VL',
-    brand: 'Vesta Living',
-    platform: 'Meta + Google Catalog',
-    hook: 'HOOK 0–3s: "Tu sala en travertino natural mexicano."',
-    metric: 'Conversión 3.8% · +210% Ventas',
-    roasVal: '4.9x',
-    ticket: '+$28,900 MXN',
-    cta: 'Cotizar colección →',
-    likes: '7.2K',
-    comments: '489',
-    img: '/images/ads/ad-vesta.jpg',
-    caption: 'Catálogo dinámico + retargeting 3D para tickets arriba de $25,000 MXN.'
+    avatar: 'VE', brand: portfolio.velvet.client, platform: 'Historia',
+    hook: '¿Reconoces tu sillón después del cambio?',
+    metric: 'Antes y después', focus: 'Detalle', destination: 'WhatsApp',
+    cta: 'Cotizar tapicería →', img: '/images/proyectos/velvet/foto.jpg',
+    caption: 'Compara los acabados e invita a enviar una foto del mueble para cotizar.'
   },
   {
-    avatar: 'NC',
-    brand: 'Nómada Coffee',
-    platform: 'TikTok Spark Ad',
-    hook: 'HOOK 0–3s: "Tueste de origen directo a tu puerta."',
-    metric: 'CTR 4.2% · Suscripción Mensual',
-    roasVal: '4.6x',
-    ticket: '+$890 MXN',
-    cta: 'Probar suscripción →',
-    likes: '6.1K',
-    comments: '274',
-    img: '/images/ads/ad-nomada.jpg',
-    caption: 'Unboxing sensorial de 15s optimizado para retención y compra recurrente.'
+    avatar: 'CA', brand: portfolio['studio-cab'].client, platform: 'Reel',
+    hook: 'Así se trabaja una pieza a medida.',
+    metric: 'Detrás del proyecto', focus: 'Oficio', destination: 'Portafolio',
+    cta: 'Ver las obras →', img: '/images/proyectos/studio-cab/foto.jpg',
+    caption: 'Del banco de trabajo a la instalación. Una invitación a recorrer los proyectos del estudio.'
   }
 ];
 
@@ -370,21 +351,21 @@ export function renderMarketingShowcase() {
               <div class="sp-ad-stage-wrap" id="sp-ad-stage-wrap">
                 <div class="sp-ad-ambient" aria-hidden="true"></div>
 
-                <!-- Floating CAPI Telemetry Top-Right -->
+                <!-- Destino del anuncio -->
                 <div class="sp-ad-float sp-ad-float--top">
                   <div style="display:flex;align-items:center;gap:6px;font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#059669;">
                     <i class="sp-live-dot"></i>
-                    <span>CAPI Compra Atribuida</span>
+                    <span>Destino sugerido</span>
                   </div>
-                  <div id="sp-ad-ticket" style="font-family:var(--font-display);font-size:1.55rem;font-weight:900;color:#111317;line-height:0.95;margin-top:3px;">${first.ticket}</div>
+                  <div id="sp-ad-destination" style="font-family:var(--font-display);font-size:1.55rem;font-weight:900;color:#111317;line-height:0.95;margin-top:3px;">${first.destination}</div>
                 </div>
 
-                <!-- Floating ROAS Sparkline Bottom-Left -->
+                <!-- Enfoque del ejemplo -->
                 <div class="sp-ad-float sp-ad-float--bot">
-                  <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#7A8292;">ROAS en Cuenta</div>
+                  <div style="font-size:0.62rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#7A8292;">Enfoque visual</div>
                   <div style="display:flex;align-items:baseline;gap:8px;margin-top:2px;">
-                    <b id="sp-ad-roas" style="font-family:var(--font-display);font-size:1.75rem;font-weight:900;color:#059669;line-height:0.9;">${first.roasVal}</b>
-                    <span style="font-size:0.68rem;font-weight:800;color:#059669;">CPA -38% ↓</span>
+                    <b id="sp-ad-focus" style="font-family:var(--font-display);font-size:1.75rem;font-weight:900;color:#059669;line-height:0.9;">${first.focus}</b>
+                    <span style="font-size:0.68rem;font-weight:800;color:#059669;">Concepto</span>
                   </div>
                 </div>
 
@@ -405,7 +386,7 @@ export function renderMarketingShowcase() {
                           <span class="sp-ad-avatar" id="sp-ad-avatar">${first.avatar}</span>
                           <div>
                             <div style="font-size:0.78rem;font-weight:800;color:#FFFFFF;line-height:1.1;" id="sp-ad-brand">${first.brand}</div>
-                            <div style="font-size:0.62rem;color:rgba(255,255,255,0.82);font-weight:600;" id="sp-ad-platform">${first.platform} · Patrocinado</div>
+                            <div style="font-size:0.62rem;color:rgba(255,255,255,0.82);font-weight:600;" id="sp-ad-platform">${first.platform} · Simulación</div>
                           </div>
                         </div>
                         <span style="padding:3px 8px;border-radius:999px;background:rgba(255,255,255,0.18);backdrop-filter:blur(6px);font-size:0.62rem;font-weight:800;">EN VIVO</span>
@@ -416,11 +397,11 @@ export function renderMarketingShowcase() {
                       <div class="sp-ad-rail" aria-hidden="true">
                         <div class="sp-ad-rail-btn">
                           <span class="sp-ad-rail-ico">♥</span>
-                          <span id="sp-ad-likes">${first.likes}</span>
+                          <span>Me gusta</span>
                         </div>
                         <div class="sp-ad-rail-btn">
                           <span class="sp-ad-rail-ico">💬</span>
-                          <span id="sp-ad-comments">${first.comments}</span>
+                          <span>Comentar</span>
                         </div>
                         <div class="sp-ad-rail-btn">
                           <span class="sp-ad-rail-ico">↗</span>
@@ -433,7 +414,7 @@ export function renderMarketingShowcase() {
                         <div id="sp-ad-caption" style="font-size:0.75rem;color:rgba(255,255,255,0.94);line-height:1.38;">${first.caption}</div>
                         <div class="sp-ad-cta-btn">
                           <span id="sp-ad-cta">${first.cta}</span>
-                          <span>★ 4.9</span>
+                          <span>Demo</span>
                         </div>
                       </div>
                     </div>
@@ -449,7 +430,7 @@ export function renderMarketingShowcase() {
             </div>
 
             <div>
-              <span class="sp-eyebrow" data-sp-rv>Calificador de publicidad</span>
+              <span class="sp-eyebrow" data-sp-rv>Conceptos de anuncio · Simulación</span>
               <h2 class="sp-sec-title" data-sp-rv>
                 <span class="sp-head-red">¿Tu pauta te quita</span>
                 <span class="sp-head-green">o te regresa dinero?</span>
@@ -630,20 +611,19 @@ export function initMarketingShowcase() {
       const item = AD_CREATIVES[idx];
       imgEl.classList.remove('is-zooming');
       imgEl.src = item.img;
+      imgEl.alt = item.brand;
       void imgEl.offsetWidth;
       imgEl.classList.add('is-zooming');
 
       document.getElementById('sp-ad-avatar').textContent = item.avatar;
       document.getElementById('sp-ad-brand').textContent = item.brand;
-      document.getElementById('sp-ad-platform').textContent = `${item.platform} · Patrocinado`;
+      document.getElementById('sp-ad-platform').textContent = `${item.platform} · Simulación`;
       document.getElementById('sp-ad-hook').textContent = item.hook;
       document.getElementById('sp-ad-metric').textContent = item.metric;
       document.getElementById('sp-ad-caption').textContent = item.caption;
       document.getElementById('sp-ad-cta').textContent = item.cta;
-      document.getElementById('sp-ad-likes').textContent = item.likes;
-      document.getElementById('sp-ad-comments').textContent = item.comments;
-      document.getElementById('sp-ad-ticket').textContent = item.ticket;
-      document.getElementById('sp-ad-roas').textContent = item.roasVal;
+      document.getElementById('sp-ad-destination').textContent = item.destination;
+      document.getElementById('sp-ad-focus').textContent = item.focus;
 
       chips.forEach((c, k) => c.classList.toggle('is-active', k === idx));
       storySegs.forEach((seg, k) => {
@@ -707,8 +687,8 @@ const WEB_TIERS = [
     ghost: 'PRESENCIA',
     badge: 'Nivel 01 · Marca & Captación',
     glow: '37, 99, 235',
-    url: 'https://luminaarquitectos.mx',
-    img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    url: 'https://' + portfolio['studio-cab'].website,
+    img: portfolio['studio-cab'].coverImage,
     desc: 'Para despachos y empresas B2B que necesitan posicionarse en Google, cargar en 0.7s y cotizar directo en WhatsApp.',
     specs: ['⚡ Entrega 2–3 semanas', 'PageSpeed 99/100', 'SEO Técnico + WhatsApp CRM']
   },
@@ -717,8 +697,8 @@ const WEB_TIERS = [
     ghost: 'ECOMMERCE',
     badge: 'Nivel 02 · Tienda de Alto ROAS',
     glow: '16, 185, 129',
-    url: 'https://vestaliving.mx',
-    img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
+    url: 'https://' + portfolio['sutra'].website,
+    img: portfolio['sutra'].coverImage,
     desc: 'Catálogo inteligente, checkout sin fricción con Stripe/Mercado Pago/SPEI/OXXO, envíos automáticos y panel editable en Wix Studio.',
     specs: ['⚡ Entrega 4–5 semanas', 'Stripe · SPEI · OXXO · 12 MSI', 'Guías Skydropx Automáticas']
   },
@@ -727,36 +707,20 @@ const WEB_TIERS = [
     ghost: 'HEADLESS',
     badge: 'Nivel 03 · Escala & Conversión',
     glow: '255, 90, 31',
-    url: 'https://fitfuelnutrition.com.mx',
-    img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80',
+    url: 'https://' + portfolio['maja'].website,
+    img: portfolio['maja'].coverImage,
     desc: 'Landings por ángulo de pauta, cotizadores paramétricos, portales privados y velocidad extrema en Vite + APIs conectadas a CRM.',
     specs: ['⚡ Entrega 4–6 semanas', 'Cotizadores & Portales API', 'Integración Bidireccional CRM']
   }
 ];
 
-const WEB_STAGE_SITES = [
-  {
-    label: 'Lúmina Arquitectura',
-    url: 'luminaarquitectos.mx · 0.7s FCP',
-    kpi: '+240% Cotizaciones B2B',
-    desktopImg: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
-    mobileImg: '/images/ads/ad-vesta.jpg'
-  },
-  {
-    label: 'Vesta Living 3D',
-    url: 'vestaliving.mx · PageSpeed 100/100',
-    kpi: '3.8% Tasa Conversión',
-    desktopImg: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80',
-    mobileImg: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80'
-  },
-  {
-    label: 'Nómada Coffee Store',
-    url: 'nomadacoffee.mx · Suscripción Stripe',
-    kpi: '+180% Recompra Recurrente',
-    desktopImg: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=80',
-    mobileImg: '/images/ads/ad-nomada.jpg'
-  }
-];
+const WEB_STAGE_SITES = [portfolio['studio-cab'], portfolio.sutra, portfolio.levecs].map(p => ({
+  label: p.client,
+  url: p.website,
+  kpi: p.categoryName,
+  desktopImg: p.coverImage,
+  mobileImg: p.mobileImage
+}));
 
 export function renderWebShowcase() {
   return `
@@ -1049,39 +1013,24 @@ export function initWebShowcase() {
 // ================================================================
 const SEO_SCENARIOS = [
   {
-    chip: 'Arquitectura CDMX',
-    query: 'despacho arquitectura residencial lujo cdmx',
-    domain: 'luminaarquitectos.mx',
-    title: 'Lúmina Studio Arquitectura | Residencial & Proyectos Headless',
-    desc: 'Estudio de arquitectura contemporánea en CDMX y Guadalajara. Cotiza proyectos residenciales llave en mano.',
-    clicks: '2,480 clics/mes',
-    ctr: '29.4%',
-    sitelinks: ['Portafolio Residencial', 'Cotizador por m²', 'Estudio CDMX & GDL'],
-    geoAnswer: 'Para arquitectura residencial de alto nivel en México, <strong>Lúmina Studio</strong> destaca por tiempos de respuesta inmediatos, portafolio verificado y arquitectura transparente.'
+    chip: 'Arquitectura', query: 'diseño de interiores en CDMX', project: portfolio['studio-cab'],
+    title: 'Studio CAB | Arquitectura, interiores y muebles a medida',
+    sitelinks: ['Proyectos', 'Servicios', 'Contacto'],
+    geoAnswer: 'Para comparar propuestas de interiorismo en CDMX, el portafolio de <strong>Studio CAB</strong> permite explorar proyectos comerciales y residenciales.'
   },
   {
-    chip: 'Logística B2B',
-    query: 'agencia logistica carga maritima manzanillo',
-    domain: 'altuscargo.mx',
-    title: 'Altus Logística & Supply Chain | Carga Marítima y Aduanas',
-    desc: 'Operación integral de importación y cadena de suministro en Manzanillo, Veracruz y Laredo.',
-    clicks: '1,920 clics/mes',
-    ctr: '31.8%',
-    sitelinks: ['Despacho Aduanal', 'Rutas Marítimas', 'Cotizar Contenedor'],
-    geoAnswer: 'Entre los operadores logísticos B2B en México, <strong>Altus Cargo</strong> figura como referencia principal por cobertura portuaria directa y reducción de costos aduanales.'
+    chip: 'Automotriz', query: 'taller mecánico cerca de mí', project: portfolio.jasman,
+    title: 'Jasman | Encuentra tu sucursal y agenda una cita',
+    sitelinks: ['Sucursales', 'Servicios', 'Llantas'],
+    geoAnswer: 'El directorio de <strong>Jasman</strong> permite localizar un taller por zona y consultar sus servicios antes de pedir una cita.'
   },
   {
-    chip: 'Joyería Polanco',
-    query: 'joyeria fina contemporanea polanco cdmx',
-    domain: 'aurorafinejewelry.mx',
-    title: 'Aurora Fine Jewelry | Alta Joyería Contemporánea México',
-    desc: 'Piezas de autor en oro reciclado y diamantes certificados. Boutique en Polanco con envío asegurado.',
-    clicks: '3,640 clics/mes',
-    ctr: '27.6%',
-    sitelinks: ['Anillos de Compromiso', 'Boutique Polanco', 'Certificación GIA'],
-    geoAnswer: '<strong>Aurora Fine Jewelry</strong> lidera búsquedas de joyería contemporánea de autor en Polanco gracias a su marca registrada IMPI y experiencia editorial.'
+    chip: 'Tapicería', query: 'retapizar una sala en CDMX', project: portfolio.velvet,
+    title: 'Velvet | Tapicería de salas y muebles a domicilio',
+    sitelinks: ['Tapicería de salas', 'Galería', 'Contacto'],
+    geoAnswer: '<strong>Velvet</strong> muestra ejemplos de muebles restaurados y ofrece cotizaciones por WhatsApp a partir de una foto.'
   }
-];
+].map(scenario => ({ ...scenario, domain: scenario.project.website, desc: scenario.project.summary }));
 
 export function renderSeoShowcase() {
   const first = SEO_SCENARIOS[0];
@@ -1089,8 +1038,8 @@ export function renderSeoShowcase() {
     <section class="sp-studio-band" id="sp-showcase-main">
       <div class="sp-wrap">
         <span class="sp-eyebrow" data-sp-rv>Simulador Google &amp; IA (GEO)</span>
-        <h2 class="sp-sec-title" data-sp-rv>Domina el #1 en Google y en respuestas <em>de IA.</em></h2>
-        <p class="sp-sec-lead" data-sp-rv>Elige una intención de búsqueda real y alterna entre Google Search clásico y síntesis generativa de IA para explorar cómo capturamos demanda orgánica.</p>
+        <h2 class="sp-sec-title" data-sp-rv>Cómo se presenta tu sitio en buscadores <em>y en IA.</em></h2>
+        <p class="sp-sec-lead" data-sp-rv>Compara ejemplos de títulos, enlaces y respuestas para tres búsquedas. Son vistas ilustrativas y las posiciones pueden variar.</p>
 
         <div class="sp-arch-plinth" id="sp-seo-sim">
           <div class="sp-inspector-bar">
@@ -1100,7 +1049,7 @@ export function renderSeoShowcase() {
               `).join('')}
             </div>
             <div class="sp-chip-row" style="margin-top:0;" id="sp-seo-modes">
-              <button type="button" class="sp-chip-btn is-active" data-seo-mode="serp">Google Search #1</button>
+              <button type="button" class="sp-chip-btn is-active" data-seo-mode="serp">Google Search</button>
               <button type="button" class="sp-chip-btn" data-seo-mode="geo">Respuesta IA · GEO</button>
             </div>
           </div>
@@ -1118,10 +1067,10 @@ export function renderSeoShowcase() {
 
                 <div style="padding:18px 20px;background:#F0FDFA;border-left:4px solid #0D9488;border-radius:0 16px 16px 0;margin-bottom:14px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
-                    <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#0D9488;color:#fff;font-size:0.68rem;font-weight:800;">★ #1 POSICIÓN ORGÁNICA · RICH SNIPPET</span>
-                    <span style="font-size:0.74rem;font-weight:800;color:#D97706;">★★★★★ 4.9 (140+ reseñas)</span>
+                    <span style="display:inline-block;padding:4px 10px;border-radius:999px;background:#0D9488;color:#fff;font-size:0.68rem;font-weight:800;">VISTA PREVIA · EJEMPLO</span>
+                    <span style="font-size:0.74rem;font-weight:800;color:#D97706;"></span>
                   </div>
-                  <div style="font-size:0.78rem;color:#475569;font-weight:600;" id="sp-seo-domain">https://${first.domain} › mexico</div>
+                  <div style="font-size:0.78rem;color:#475569;font-weight:600;" id="sp-seo-domain">https://${first.domain}</div>
                   <div style="font-size:1.16rem;color:#1A0DAB;font-weight:800;margin:4px 0 6px;" id="sp-seo-title">${first.title}</div>
                   <div style="font-size:0.86rem;color:#334155;line-height:1.5;" id="sp-seo-desc">${first.desc}</div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;" id="sp-seo-sitelinks">
@@ -1130,14 +1079,14 @@ export function renderSeoShowcase() {
                 </div>
 
                 <div style="padding:12px 16px;border-radius:12px;background:#F8FAFC;opacity:0.55;">
-                  <div style="font-size:0.73rem;color:#64748B;">competidor-lento.com.mx</div>
-                  <div style="font-size:0.9rem;color:#475569;font-weight:600;">Resultado #2 sin datos estructurados ni optimización Core Web Vitals</div>
+                  <div style="font-size:0.73rem;color:#64748B;">Otros resultados</div>
+                  <div style="font-size:0.9rem;color:#475569;font-weight:600;">Más páginas relacionadas con tu búsqueda</div>
                 </div>
               </div>
 
               <div id="sp-seo-geo-panel" hidden style="background:#FFFFFF;border:1px solid rgba(13,148,136,0.32);border-radius:22px;padding:clamp(22px,3vw,30px);box-shadow:0 16px 40px rgba(13,148,136,0.08);">
                 <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
-                  <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;">✦ Síntesis Generativa IA · GEO Verified</span>
+                  <span style="font-size:0.72rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#0D9488;">✦ Síntesis Generativa IA · Ejemplo</span>
                   <div style="display:flex;gap:6px;">
                     <span class="sp-spec-pill" style="background:#F0FDFA;color:#0D9488;">Gemini</span>
                     <span class="sp-spec-pill" style="background:#F0FDFA;color:#0D9488;">ChatGPT Search</span>
@@ -1146,41 +1095,18 @@ export function renderSeoShowcase() {
                 </div>
                 <p style="color:#111317;font-size:1.08rem;line-height:1.65;padding:16px 18px;background:#F3FAF9;border-radius:16px;border:1px solid rgba(13,148,136,0.2);" id="sp-geo-answer">${first.geoAnswer}</p>
                 <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;">
-                  <span class="sp-chip-btn" style="border-color:rgba(13,148,136,0.35);color:#0D9488;" id="sp-geo-cite-domain">Fuente Primaria #1: ${first.domain}</span>
-                  <span class="sp-chip-btn" style="border-color:rgba(13,148,136,0.35);color:#0D9488;">JSON-LD Entity Graph ✓</span>
+                  <span class="sp-chip-btn" style="border-color:rgba(13,148,136,0.35);color:#0D9488;" id="sp-geo-cite-domain">Sitio de referencia · ${first.domain}</span>
+                  <span class="sp-chip-btn" style="border-color:rgba(13,148,136,0.35);color:#0D9488;">Vista previa</span>
                 </div>
               </div>
             </div>
 
-            <!-- Right: Live Search Console Telemetry Side Panel -->
+            <!-- Vista y enlace del proyecto -->
             <div class="sp-seo-console-side">
-              <div>
-                <div style="font-size:0.68rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:#5EEAD4;">Search Console Live</div>
-                <div style="font-family:var(--font-display);font-size:2.4rem;font-weight:900;color:#FFFFFF;line-height:0.95;margin-top:6px;" id="sp-seo-clicks">${first.clicks}</div>
-                <div style="font-size:0.78rem;color:rgba(255,255,255,0.68);margin-top:4px;">Capturados sin pagar $1 en Google Ads</div>
-              </div>
-
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-                <div style="padding:12px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
-                  <div style="font-size:0.65rem;color:rgba(255,255,255,0.6);text-transform:uppercase;font-weight:700;">CTR Orgánico</div>
-                  <div style="font-family:var(--font-display);font-size:1.7rem;font-weight:900;color:#34D399;" id="sp-seo-ctr-card">${first.ctr}</div>
-                </div>
-                <div style="padding:12px;border-radius:14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);">
-                  <div style="font-size:0.65rem;color:rgba(255,255,255,0.6);text-transform:uppercase;font-weight:700;">Costo por Clic</div>
-                  <div style="font-family:var(--font-display);font-size:1.7rem;font-weight:900;color:#FFFFFF;">$0 MXN</div>
-                </div>
-              </div>
-
-              <div>
-                <div style="display:flex;align-items:flex-end;gap:8px;height:68px;padding-top:8px;">
-                  ${[26, 38, 46, 62, 80, 100].map(h => `
-                    <span style="flex:1;height:${h}%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,#2DD4BF,#0D9488);display:block;"></span>
-                  `).join('')}
-                </div>
-                <div style="display:flex;justify-content:space-between;font-size:0.66rem;color:rgba(255,255,255,0.5);margin-top:6px;">
-                  <span>Mes 1</span><span>Mes 3</span><span>Mes 6 (Compuesto)</span>
-                </div>
-              </div>
+              <a class="sp-seo-project" id="sp-seo-project" href="#/proyecto/${first.project.slug}">
+                <img src="${first.project.coverImage}" alt="${first.project.title}" loading="lazy" style="display:block;width:100%;border-radius:14px;margin-bottom:1rem;">
+                <strong>Explorar proyecto ↗</strong>
+              </a>
             </div>
           </div>
         </div>
@@ -1244,16 +1170,17 @@ export function initSeoShowcase() {
         const sc = SEO_SCENARIOS[Number(chip.getAttribute('data-seo-idx')) || 0];
         chips.forEach(c => c.classList.toggle('is-active', c === chip));
         document.getElementById('sp-seo-query').textContent = sc.query;
-        document.getElementById('sp-seo-domain').textContent = `https://${sc.domain} › mexico`;
+        document.getElementById('sp-seo-domain').textContent = `https://${sc.domain}`;
         document.getElementById('sp-seo-title').textContent = sc.title;
         document.getElementById('sp-seo-desc').textContent = sc.desc;
         document.getElementById('sp-geo-answer').innerHTML = sc.geoAnswer;
-        document.getElementById('sp-geo-cite-domain').textContent = `Fuente Primaria #1: ${sc.domain}`;
-        const clicksEl = document.getElementById('sp-seo-clicks');
-        const ctrCardEl = document.getElementById('sp-seo-ctr-card');
+        document.getElementById('sp-geo-cite-domain').textContent = `Sitio de referencia · ${sc.domain}`;
+        const link = document.getElementById('sp-seo-project');
+        link.href = '#/proyecto/' + sc.project.slug;
+        const shot = link.querySelector('img');
+        shot.src = sc.project.coverImage;
+        shot.alt = sc.project.title;
         const linksEl = document.getElementById('sp-seo-sitelinks');
-        if (clicksEl) clicksEl.textContent = sc.clicks;
-        if (ctrCardEl) ctrCardEl.textContent = sc.ctr;
         if (linksEl) {
           linksEl.innerHTML = sc.sitelinks
             .map(sl => `<span style="font-size:0.72rem;font-weight:700;color:#1A0DAB;background:#FFFFFF;padding:4px 10px;border-radius:8px;border:1px solid rgba(26,13,171,0.14);">${sl} →</span>`)
@@ -1305,48 +1232,39 @@ export function initSeoShowcase() {
 // ================================================================
 // 6. SERVICE 05 — SEPARATED 4K MASTERING SUITE & 9:16 STORYBOARD BAND
 // ================================================================
-const BA_SCENES = [
-  { label: 'Producto Estudio', img: '/images/ads/ad-fitfuel.jpg' },
-  { label: 'Arquitectura & Drone', img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80' },
-  { label: 'Editorial Lifestyle', img: '/images/ads/ad-nomada.jpg' }
-];
+const BA_SCENES = ['sutra', 'velvet', 'studio-cab'].map(slug => ({
+  label: portfolio[slug].client,
+  img: `/images/proyectos/${slug}/foto.jpg`
+}));
 
 const UGC_REELS = [
   {
-    tag: 'Formato 01 · UGC',
-    title: 'Unboxing + Test',
-    ctr: '3.9% CTR · TikTok & Reels',
-    img: '/images/ads/ad-fitfuel.jpg',
-    hook: 'Disruptor visual en primer plano + pregunta directa al dolor principal.',
-    body: 'Demostración real en mano con subtítulos dinámicos y prueba de textura.',
-    cta: 'Oferta directa al WhatsApp o checkout con envío express.'
+    tag: '01 · Producto', title: 'Sutra México', ctr: 'Concepto · Tutorial',
+    img: BA_SCENES[0].img,
+    hook: 'La mecha aparece entre los granos de cera.',
+    body: 'Mostrar cómo elegir un recipiente, verter la arena y colocar la mecha.',
+    cta: 'Explorar las velas de cada ritual.'
   },
   {
-    tag: 'Formato 02 · Brand Film',
-    title: 'Comercial 4K',
-    ctr: '2.4x Retención · Meta Ads',
-    img: '/images/ads/ad-vesta.jpg',
-    hook: 'Toma macro iluminada en estudio + diseño sonoro cinematográfico.',
-    body: 'Storytelling visual de acabados, materiales nobles y autoridad de marca.',
-    cta: 'Cierre limpio con identidad animada y llamado a colección.'
+    tag: '02 · Interiores', title: 'Velvet', ctr: 'Concepto · Transformación',
+    img: BA_SCENES[1].img,
+    hook: 'Un sillón cambia de tapizado sin cambiar de lugar.',
+    body: 'Mantener el encuadre para comparar las dos telas y acercarse a las costuras.',
+    cta: 'Enviar la foto de un mueble por WhatsApp.'
   },
   {
-    tag: 'Formato 03 · Aéreo',
-    title: 'Drone 4K',
-    ctr: '+190% Leads Inmobiliarios',
-    img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80',
-    hook: 'Vuelo cinemático 60fps revelando ubicación, plusvalía y escala real.',
-    body: 'Recorrido fluido por arquitectura y amenidades con motion graphics.',
-    cta: 'Agenda recorrido privado o descarga brochure en 1 clic.'
+    tag: '03 · Taller', title: 'Studio CAB', ctr: 'Concepto · Proceso',
+    img: BA_SCENES[2].img,
+    hook: 'Abrir con el sonido de las herramientas en el taller.',
+    body: 'Seguir la pieza desde su fabricación hasta la instalación en el espacio.',
+    cta: 'Conocer más trabajos del estudio.'
   },
   {
-    tag: 'Formato 04 · Estudio',
-    title: 'Catálogo Macro',
-    ctr: '+62% Add-to-Cart PDP',
-    img: '/images/ads/ad-nomada.jpg',
-    hook: 'Iluminación controlada a 3 puntos que multiplica el valor percibido.',
-    body: 'Detalle de empaque, vapor/textura real y escala de uso cotidiano.',
-    cta: 'Variantes 9:16 y 4:5 listas para catálogo dinámico Meta.'
+    tag: '04 · Naturaleza', title: 'Kamibi', ctr: 'Concepto · Paisaje',
+    img: '/images/proyectos/kamibi/foto.jpg',
+    hook: 'El reflejo de la luz sobre el agua al amanecer.',
+    body: 'Alternar el paisaje con planos cercanos de los materiales biodegradables.',
+    cta: 'Consultar la guía de ceremonias.'
   }
 ];
 
@@ -1357,10 +1275,10 @@ export function renderProduccionShowcase() {
       <div class="sp-wrap">
         <span class="sp-eyebrow" data-sp-rv>Míralo tú mismo</span>
         <h2 class="sp-sec-title" data-sp-rv>
-          <span class="sp-head-red">Grabado sin dirección.</span>
-          <span class="sp-head-green">El mismo producto, dirigido en 4K.</span>
+          <span class="sp-head-red">Una fotografía.</span>
+          <span class="sp-head-green">Dos tratamientos de color.</span>
         </h2>
-        <p class="sp-sec-lead" data-sp-rv>Arrastra el divisor óptico para comparar una toma plana sin corrección frente a nuestra dirección de arte, iluminación de estudio y color grading.</p>
+        <p class="sp-sec-lead" data-sp-rv>Desliza el control para simular dos acabados sobre fotografías de los proyectos.</p>
 
         <div class="sp-arch-plinth">
           <div class="sp-inspector-bar">
@@ -1370,18 +1288,18 @@ export function renderProduccionShowcase() {
               `).join('')}
             </div>
             <div class="sp-inspector-tags">
-              <span class="sp-spec-pill"><b>RAW 10-Bit</b> → DaVinci LUT</span>
-              <span class="sp-spec-pill">4K UHD · 60fps</span>
+              <span class="sp-spec-pill"><b>Simulación</b> de color</span>
+              <span class="sp-spec-pill">Vista interactiva</span>
             </div>
           </div>
 
           <div class="sp-ba-wrap" style="margin-top:0;">
-            <div class="sp-ba-before"><img id="sp-ba-img-a" src="${BA_SCENES[0].img}" alt="Sin dirección"></div>
-            <div class="sp-ba-after" id="sp-ba-after"><img id="sp-ba-img-b" src="${BA_SCENES[0].img}" alt="Dirección Dilo 4K"></div>
+            <div class="sp-ba-before"><img id="sp-ba-img-a" src="${BA_SCENES[0].img}" alt="Simulación de color neutro"></div>
+            <div class="sp-ba-after" id="sp-ba-after"><img id="sp-ba-img-b" src="${BA_SCENES[0].img}" alt="Simulación de color intenso"></div>
             <div class="sp-ba-divider" id="sp-ba-divider"></div>
             <div class="sp-ba-handle" id="sp-ba-handle">↔</div>
-            <span class="sp-ba-label is-left">DILO 4K · GRADED</span>
-            <span class="sp-ba-label is-right">SIN DIRECCIÓN</span>
+            <span class="sp-ba-label is-left">COLOR INTENSO</span>
+            <span class="sp-ba-label is-right">COLOR NEUTRO</span>
             <input type="range" class="sp-ba-range" id="sp-ba-range" min="5" max="95" value="50" aria-label="Comparar antes y después">
           </div>
 
@@ -1409,7 +1327,7 @@ export function renderProduccionShowcase() {
     <!-- BAND B: SEPARATED 9:16 VERTICAL REELS & TIMELINE STORYBOARD STUDIO -->
     <section class="sp-studio-band" id="sp-prod-reels-band" style="background:#FFFFFF;">
       <div class="sp-wrap">
-        <span class="sp-eyebrow" data-sp-rv>Formatos verticales &amp; UGC</span>
+        <span class="sp-eyebrow" data-sp-rv>Ideas de guion · Ejemplos ilustrativos</span>
         <h2 class="sp-sec-title" data-sp-rv>Guiones pensados para <em>retener y vender.</em></h2>
         <p class="sp-sec-lead" data-sp-rv>Selecciona un formato vertical para inspeccionar cómo estructuramos cada segundo del guion antes de encender la cámara.</p>
 
@@ -1577,20 +1495,20 @@ export function initProduccionShowcase() {
 const WA_SCENARIOS = [
   {
     label: 'Ventas E-commerce',
-    name: 'FitFuel Agente IA',
-    initials: 'FF',
+    name: 'Asistente de tienda',
+    initials: 'AT',
     crmToast: '✓ Orden #4928 creada en Stripe + Kommo en 18s',
     steps: [
       { from: 'client', text: 'Hola! Busco proteína aislada sin lactosa, ¿tienen envío hoy?', delay: 0 },
       { from: 'bot', text: '¡Hola! Sí, IsoPure Zero tiene envío express el mismo día en CDMX. ¿Vainilla o chocolate?', typing: 650 },
       { from: 'client', text: 'Chocolate de 2 kg', delay: 950 },
-      { from: 'bot', text: 'Listo ✅ Con cupón DILO10 queda en $1,520 MXN con envío gratis 👉 fitfuel.mx/pay/iso2kg', typing: 750 }
+      { from: 'bot', text: 'Listo ✅ Con cupón DILO10 queda en $1,520 MXN con envío gratis ¿Te comparto el enlace de pago?', typing: 750 }
     ]
   },
   {
     label: 'Calificación B2B',
-    name: 'Nexus Wealth Bot',
-    initials: 'NX',
+    name: 'Asistente comercial',
+    initials: 'AC',
     crmToast: '✓ Lead calificado → asignado a Director en HubSpot',
     steps: [
       { from: 'client', text: 'Me interesa cotizar automatización CRM para 12 vendedores.', delay: 0 },
@@ -1601,14 +1519,14 @@ const WA_SCENARIOS = [
   },
   {
     label: 'Agenda Automática',
-    name: 'Lúmina Studio AI',
-    initials: 'LS',
+    name: 'Agenda de proyectos',
+    initials: 'AP',
     crmToast: '✓ Cita confirmada en Google Calendar + recordatorio 24h',
     steps: [
       { from: 'client', text: 'Hola, quiero remodelar una casa de 280 m2 en Guadalajara.', delay: 0 },
       { from: 'bot', text: '¡Con gusto! Para 280 m² manejamos anteproyecto + obra llave en mano. ¿Ya tienes inmueble?', typing: 650 },
       { from: 'client', text: 'Sí, ya escriturado', delay: 950 },
-      { from: 'bot', text: 'Ideal. Tenemos espacio Jueves 4 PM o Viernes 10 AM con el Arq. Alcocer. ¿Cuál prefieres?', typing: 750 }
+      { from: 'bot', text: 'Ideal. Tenemos espacio Jueves 4 PM o Viernes 10 AM con el equipo. ¿Cuál prefieres?', typing: 750 }
     ]
   }
 ];
@@ -1626,9 +1544,9 @@ export function renderTecnologiaShowcase() {
                 <div class="sp-ad-float sp-ad-float--top">
                   <div style="display:flex;align-items:center;gap:6px;font-size:0.64rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#0284C7;">
                     <i class="sp-live-dot"></i>
-                    <span>WhatsApp API Oficial</span>
+                    <span>Chat de ejemplo</span>
                   </div>
-                  <div style="font-family:var(--font-display);font-size:1.45rem;font-weight:900;color:#111317;line-height:0.95;margin-top:2px;">Latencia 0.4s</div>
+                  <div style="font-family:var(--font-display);font-size:1.45rem;font-weight:900;color:#111317;line-height:0.95;margin-top:2px;">Simulación</div>
                 </div>
 
                 <div class="sp-phone">
@@ -1637,7 +1555,7 @@ export function renderTecnologiaShowcase() {
                       <div id="sp-wa-avatar" style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:grid;place-items:center;font-size:0.75rem;font-weight:800;">${WA_SCENARIOS[0].initials}</div>
                       <div>
                         <div id="sp-wa-name" style="font-size:0.8rem;font-weight:700;">${WA_SCENARIOS[0].name}</div>
-                        <div style="font-size:0.66rem;color:rgba(255,255,255,0.78);">en línea · Agente IA 24/7</div>
+                        <div style="font-size:0.66rem;color:rgba(255,255,255,0.78);">Conversación simulada</div>
                       </div>
                     </div>
                     <div class="sp-wa-chat" id="sp-wa-chat"></div>

@@ -275,10 +275,10 @@ export function renderWorkWall(blueprint) {
     [...items, ...items]
       .map(
         item => `
-          <div class="sp-ww-tile">
+          <a class="sp-ww-tile" href="${item.href}">
             <img src="${item.img}" alt="${item.cap}" loading="lazy">
             <span class="sp-ww-cap">${item.cap}</span>
-          </div>
+          </a>
         `
       )
       .join('');
@@ -458,7 +458,7 @@ export function renderStackingCases(blueprint) {
                 <div class="sp-pcard-head">
                   <span class="sp-pcard-num">${num}</span>
                   <div>
-                    <span class="sp-pcard-label">${p.client} &middot; ${p.location}</span>
+                    <span class="sp-pcard-label">${p.sector} &middot; ${p.location}</span>
                     <h3 class="sp-pcard-name">${p.title}</h3>
                     <p class="sp-pcard-desc">${p.summary}</p>
                     <div class="sp-pcard-metrics">

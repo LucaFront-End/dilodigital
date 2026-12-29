@@ -33,7 +33,7 @@ export function renderProjectDetailView(slugOrId) {
             ESTE PROYECTO NO EXISTE O FUE MOVIDO
           </h1>
           <p style="font-family: var(--sm-font-body); font-size: 1.15rem; color: var(--text-secondary); max-width: 560px; margin: 0 auto 2.5rem;">
-            Explora nuestro portafolio de marcas blindadas legalmente, tiendas headless y campañas de performance.
+            Explora nuestros sitios corporativos, catálogos, tiendas y portafolios.
           </p>
           <a href="#/portafolio" class="btn btn-primary btn-lg btn-glow" data-cursor="hover">
             <span>Ver Portafolio Completo</span>
@@ -87,7 +87,7 @@ export function renderProjectDetailView(slugOrId) {
               <span style="display:inline-block; width:6px; height:6px; border-radius:50%; background:#FF5A1F;"></span>
               ${project.categoryName}
             </span>
-            <span class="pjd-year-pill">${project.year || '2025'}</span>
+            <span class="pjd-year-pill">${project.year}</span>
             <span class="pjd-year-pill">${project.location || 'México'}</span>
           </div>
 
@@ -132,22 +132,22 @@ export function renderProjectDetailView(slugOrId) {
             <span class="pjd-meta-val">${project.location}</span>
           </div>
           <div class="pjd-meta-item">
-            <span class="pjd-meta-lbl">Duración</span>
-            <span class="pjd-meta-val">${project.timeline || 'Sprint Ágil'}</span>
+            <span class="pjd-meta-lbl">Sector</span>
+            <span class="pjd-meta-val">${project.sector}</span>
           </div>
           <div class="pjd-meta-item">
-            <span class="pjd-meta-lbl">Servicio Clave</span>
-            <span class="pjd-meta-val">${project.serviceType || 'Solución Integral'}</span>
+            <span class="pjd-meta-lbl">Especialidad</span>
+            <span class="pjd-meta-val">${project.serviceType}</span>
           </div>
         </section>
 
-        <!-- 3 High-Impact Key Metrics -->
-        <section class="pjd-metrics-grid" aria-label="Métricas de Impacto">
+        <!-- Funciones visibles en el proyecto -->
+        <section class="pjd-metrics-grid" aria-label="Características del sitio">
           ${project.metrics.map(m => `
             <div class="pjd-metric-card">
               <div class="pjd-metric-val">${m.value}</div>
               <div class="pjd-metric-lbl">${m.label}</div>
-              <div class="pjd-metric-note">${m.note || 'Impacto comprobado'}</div>
+              <div class="pjd-metric-note">${m.note}</div>
             </div>
           `).join('')}
         </section>
@@ -155,10 +155,12 @@ export function renderProjectDetailView(slugOrId) {
         <!-- Main Showcase Hero Image -->
         <figure class="pjd-hero-media">
           <img src="${project.coverImage}" alt="${project.title}" class="pjd-hero-img" loading="eager">
-          <div class="pjd-media-tag">
-            <span>★</span>
-            <span>Caso de Estudio Insignia · Dilo Digital MX</span>
-          </div>
+          <button type="button" class="pjd-media-tag" data-mobile-preview="${project.mobileImage}" aria-haspopup="dialog">
+            <svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2" y="1" width="10" height="16" rx="2"/><path d="M5 14h4"/>
+            </svg>
+            Ver versión móvil
+          </button>
         </figure>
 
         <!-- Deep Storytelling & Sticky Sidebar -->
@@ -183,11 +185,11 @@ export function renderProjectDetailView(slugOrId) {
             <article class="pjd-story-block">
               <div class="pjd-block-eyebrow">
                 <span class="cat-diamond-dot"></span>
-                <span>INGENIERÍA ESTRATÉGICA & CRAFTSMANSHIP</span>
+                <span>DISEÑO Y DESARROLLO</span>
               </div>
               <h2 class="pjd-block-title">LA SOLUCIÓN DE DILO DIGITAL</h2>
               <p class="pjd-block-text">
-                ${project.solution || 'Diseñamos una arquitectura integrada que fusionó identidad de marca, tecnología headless y conversión comercial para maximizar el retorno de inversión del cliente.'}
+                ${project.solution}
               </p>
             </article>
 
@@ -195,11 +197,11 @@ export function renderProjectDetailView(slugOrId) {
             <article class="pjd-story-block">
               <div class="pjd-block-eyebrow">
                 <span class="cat-diamond-dot"></span>
-                <span>RETORNO DE INVERSIÓN & ESCALABILIDAD</span>
+                <span>RECORRIDO DEL VISITANTE</span>
               </div>
-              <h2 class="pjd-block-title">EL IMPACTO OBTENIDO</h2>
+              <h2 class="pjd-block-title">CÓMO SE USA</h2>
               <p class="pjd-block-text">
-                ${project.resultsSummary || 'Los resultados superaron las proyecciones iniciales, consolidando a la marca como líder en su segmento con infraestructura digital preparada para crecer sin límites.'}
+                ${project.resultsSummary}
               </p>
             </article>
 
@@ -215,7 +217,7 @@ export function renderProjectDetailView(slugOrId) {
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                   <polyline points="22 4 12 14.01 9 11.01"></polyline>
                 </svg>
-                <span>Entregables Desarrollados</span>
+                <span>Qué desarrollamos</span>
               </h3>
               <ul class="pjd-deliverables-list">
                 ${project.deliverables.map(d => `
@@ -242,18 +244,6 @@ export function renderProjectDetailView(slugOrId) {
               </div>
             </div>
 
-            <!-- Client Testimonial (if available) -->
-            ${project.testimonial ? `
-              <div class="pjd-testimonial-card">
-                <div class="pjd-testi-stars">★★★★★</div>
-                <blockquote class="pjd-testi-quote">
-                  "${project.testimonial.quote}"
-                </blockquote>
-                <div class="pjd-testi-author">${project.testimonial.author}</div>
-                <div class="pjd-testi-role">${project.testimonial.role} &middot; ${project.testimonial.company}</div>
-              </div>
-            ` : ''}
-
             <!-- Quick Action Card -->
             <div class="pjd-cta-card">
               <h4>¿TIENES UN PROYECTO EN MENTE?</h4>
@@ -267,22 +257,23 @@ export function renderProjectDetailView(slugOrId) {
 
         </div>
 
-        <!-- Optional Contextual Visual Gallery -->
-        ${project.gallery && project.gallery.length > 0 ? `
-          <section class="pjd-gallery-section" aria-label="Galería visual del caso">
-            <div class="cat-tag-wrap" style="margin-bottom: 1.5rem;">
-              <span class="cat-diamond-dot"></span>
-              <span class="cat-tag-text">GALERÍA VISUAL & DETALLES DE PRODUCCIÓN</span>
-            </div>
-            <div class="pjd-gallery-grid">
-              ${project.gallery.map(img => `
-                <div class="pjd-gallery-item">
-                  <img src="${img}" alt="Detalle del caso ${project.title}" loading="lazy">
-                </div>
-              `).join('')}
-            </div>
-          </section>
-        ` : ''}
+        <section class="pjd-gallery-section" aria-label="Galería visual del caso">
+          <div class="cat-tag-wrap" style="margin-bottom: 1.5rem;">
+            <span class="cat-diamond-dot"></span>
+            <span class="cat-tag-text">DETALLES DEL SITIO</span>
+          </div>
+          <div class="pjd-gallery-grid">
+            ${project.gallery.map((img, index) => `
+              <button type="button" class="pjd-gallery-item" aria-haspopup="dialog" aria-label="Ampliar · ${project.galleryAlt[index]}">
+                <img src="${img}" alt="${project.galleryAlt[index]}" width="1440" height="900" loading="lazy">
+              </button>
+            `).join('')}
+          </div>
+        </section>
+        <dialog class="pjd-zoom" aria-label="Detalle de ${project.title}">
+          <form method="dialog"><button aria-label="Cerrar imagen" autofocus>×</button></form>
+          <img alt="">
+        </dialog>
 
         <!-- Next / Prev Project Navigation Footer -->
         <nav class="pjd-nav-footer" aria-label="Navegación entre proyectos">
@@ -318,6 +309,22 @@ export function initProjectDetailEvents(slugOrId) {
 
   // Scroll to top cleanly
   window.scrollTo({ top: 0, behavior: 'instant' });
+
+  const zoom = document.querySelector('.pjd-zoom');
+  if (zoom) {
+    const preview = zoom.querySelector('img');
+    document.querySelectorAll('.pjd-gallery-item, [data-mobile-preview]').forEach(button => {
+      button.addEventListener('click', () => {
+        const img = button.querySelector('img');
+        preview.src = button.dataset.mobilePreview || img.src;
+        preview.alt = img?.alt || 'Captura del sitio en celular';
+        zoom.showModal();
+      });
+    });
+    zoom.addEventListener('click', event => {
+      if (event.target === zoom) zoom.close();
+    });
+  }
 
   // Audio click on back button
   document.getElementById('pjd-back-btn')?.addEventListener('click', () => {

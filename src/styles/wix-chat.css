@@ -749,16 +749,17 @@
 /* Responsive */
 @media (max-width: 480px) {
   .dilo-floating-system {
-    bottom: 16px;
-    right: 16px;
+    bottom: 12px;
+    right: 10px;
+    gap: 8px;
   }
   .floating-wa-btn {
-    width: 48px;
-    height: 48px;
+    width: 42px;
+    height: 42px;
   }
   .wix-chat-bubble {
-    width: 52px;
-    height: 52px;
+    width: 44px;
+    height: 44px;
   }
   .wix-chat-window {
     position: fixed;

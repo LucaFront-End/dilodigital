@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { FEATURED_PROJECTS } from "../../data/projects.js";
 import { motion } from "motion/react";
 
 export interface TestimonialItem {
@@ -60,62 +61,12 @@ export const TestimonialsColumn = (props: {
   );
 };
 
-export const testimonials: TestimonialItem[] = [
-  {
-    text: "Pasamos de 1.8x a más de 5.4x de ROAS en 90 días con sus funnels automatizados de WhatsApp y Meta Ads.",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=240&q=80",
-    name: "Mauricio Treviño",
-    role: "CEO · FitFuel",
-  },
-  {
-    text: "El rediseño de identidad y el registro ante el IMPI nos dieron presencia internacional inmediata sin trabas.",
-    image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&q=80",
-    name: "Sofía Delgado",
-    role: "Fundadora · Aurora Jewelry",
-  },
-  {
-    text: "Velocidad récord de 0.7s FCP y diseño editorial. Nuestras solicitudes de cotización aumentaron un 240%.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=240&q=80",
-    name: "Roberto Aguilar",
-    role: "Director de Operaciones · Lúmina",
-  },
-  {
-    text: "Top 3 en Google para fletes internacionales y logística aduanal en menos de 6 meses. Leads constantes.",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80",
-    name: "Valeria Morales",
-    role: "Directora Comercial · Altus Logística",
-  },
-  {
-    text: "La producción de video 4K y reels redujo nuestro ciclo de venta inmobiliario de 6 meses a solo 45 días.",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=240&q=80",
-    name: "Carlos Villaseñor",
-    role: "Socio Fundador · Bosque del Valle",
-  },
-  {
-    text: "El onboarding digital de clientes pasó de 5 días a solo 12 minutos con contratos y firma electrónica.",
-    image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=240&q=80",
-    name: "Fernanda Castillo",
-    role: "Head of Growth · Nexus Wealth",
-  },
-  {
-    text: "Sensibilidad estética de clase mundial sin perder la solidez ejecutiva que exigen nuestros clientes B2B.",
-    image: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=240&q=80",
-    name: "Alejandro Gómez",
-    role: "Managing Director · Kroma Studio",
-  },
-  {
-    text: "Los videos UGC triplicaron nuestro CTR en TikTok e Instagram. La recompra en tienda online nunca estuvo tan alta.",
-    image: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=240&q=80",
-    name: "Mariana Orozco",
-    role: "Directora E-commerce · Terra Viva",
-  },
-  {
-    text: "Blindaron 4 de nuestras marcas en clases NIZA con un rigor legal impecable. Atención personalizada de 10.",
-    image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=240&q=80",
-    name: "Santiago Ramos",
-    role: "Chief Investment Officer · Apex Capital",
-  },
-];
+export const testimonials: TestimonialItem[] = FEATURED_PROJECTS.map(p => ({
+  text: p.summary,
+  image: p.coverImage,
+  name: p.client,
+  role: p.sector,
+}));
 
 export const firstColumn = testimonials.slice(0, 3);
 export const secondColumn = testimonials.slice(3, 6);
@@ -134,15 +85,15 @@ export const Testimonials = () => {
         >
           <div className="flex justify-center">
             <div className="border border-border/80 py-1 px-4 rounded-full text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-              Testimonios
+              Portafolio
             </div>
           </div>
 
           <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold tracking-tight mt-5">
-            Lo que dicen quienes confían en Dilo
+            Proyectos de Dilo Digital
           </h2>
           <p className="text-center mt-3 text-sm md:text-base opacity-75">
-            Fundadores y líderes de negocios que transformaron su presencia digital.
+            El diseño y las funciones de cada sitio.
           </p>
         </motion.div>
 

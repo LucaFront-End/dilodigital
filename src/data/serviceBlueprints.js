@@ -4,6 +4,21 @@
 // Kinetic Specialties, 3-Card Case Pyramids, & Tailored FAQs
 // ================================================================
 
+import { PROJECT_BY_SLUG } from './projects.js';
+
+function projectWall(...slugs) {
+  const tiles = slugs.map(slug => {
+    const p = PROJECT_BY_SLUG[slug];
+    return { img: p.coverImage, cap: p.client, href: '#/proyecto/' + p.slug };
+  });
+  return {
+    wallEyebrow: 'Portafolio digital',
+    wallTitleHtml: 'Una selección de <span class="sp-dim">nuestro trabajo.</span>',
+    wallRow1: tiles.slice(0, 4),
+    wallRow2: tiles.slice(4)
+  };
+}
+
 export const SERVICE_BLUEPRINTS = {
   branding: {
     id: 'branding',
@@ -22,20 +37,7 @@ export const SERVICE_BLUEPRINTS = {
     heroTrustHtml:
       '<strong>+140 marcas registradas</strong> ante el IMPI · <strong>98.4% viabilidad positiva</strong> · Sprints desde 7 días.',
 
-    wallEyebrow: 'Nuestro trabajo en real',
-    wallTitleHtml: 'Identidades, empaques y registros <span class="sp-dim">en producción.</span>',
-    wallRow1: [
-      { img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80', cap: 'Aurora · Alta Joyería' },
-      { img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80', cap: 'Nómada · Specialty Coffee' },
-      { img: '/images/heroes/hero-branding.jpg', cap: 'Dirección de Arte' },
-      { img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', cap: 'Vesta Living · Editorial' }
-    ],
-    wallRow2: [
-      { img: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=900&q=80', cap: 'Manuales de Marca' },
-      { img: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=900&q=80', cap: 'Packaging Compostable' },
-      { img: '/images/ads/ad-vesta.jpg', cap: 'Blindaje Legal IMPI' },
-      { img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80', cap: 'Experiencia Retail' }
-    ],
+    ...projectWall('imagen-cova', 'velvet', 'studio-cab', 'buena-toma', 'rutaxasia', 'josepja', 'kamibi', 'sutra'),
 
     porqueEyebrow: 'Por qué Dilo Branding',
     porqueTitleHtml: 'No hacemos logos bonitos.<br><span class="sp-dim">Construimos activos que valen.</span>',
@@ -64,9 +66,9 @@ export const SERVICE_BLUEPRINTS = {
       'registro-impi': { href: '#/registro-marca', label: 'Escanear marca ante IMPI →' }
     },
 
-    casesEyebrow: 'Casos en producción',
-    casesTitleHtml: 'Marcas que ya dominan <span class="sp-dim">su categoría.</span>',
-    projectIds: ['case-aurora', 'case-nomada', 'case-lumina'],
+    casesEyebrow: 'Proyectos relacionados',
+    casesTitleHtml: 'Identidad visual <span class="sp-dim">en pantalla.</span>',
+    projectIds: ['case-imagen-cova', 'case-velvet', 'case-studio-cab'],
 
     faqs: [
       {
@@ -110,20 +112,7 @@ export const SERVICE_BLUEPRINTS = {
     heroTrustHtml:
       '<strong>4.8x ROAS promedio</strong> en Meta &amp; Google Ads · <strong>+380K leads</strong> · <strong>$12M+ MXN</strong> en ventas generadas.',
 
-    wallEyebrow: 'Campañas vivas',
-    wallTitleHtml: 'Creativos y embudos que ya <span class="sp-dim">regresan dinero.</span>',
-    wallRow1: [
-      { img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80', cap: 'FitFuel · ROAS 5.4x' },
-      { img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', cap: 'Vesta · Google Shopping' },
-      { img: '/images/heroes/hero-marketing.jpg', cap: 'Escala Multi-Canal' },
-      { img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80', cap: 'Nómada · TikTok Ads' }
-    ],
-    wallRow2: [
-      { img: 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=900&q=80', cap: 'Hooks UGC Directos' },
-      { img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80', cap: 'Retargeting Dinámico' },
-      { img: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80', cap: 'Prospección B2B' },
-      { img: 'https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=900&q=80', cap: 'Funnels WhatsApp' }
-    ],
+    ...projectWall('rutaxasia', 'jasman', 'sutra', 'buena-toma', 'promosat', 'imagen-cova', 'maqte-colombia', 'velvet'),
 
     porqueEyebrow: 'Por qué Dilo Ads',
     porqueTitleHtml: 'No vendemos likes.<br><span class="sp-dim">Optimizamos margen neto.</span>',
@@ -149,9 +138,9 @@ export const SERVICE_BLUEPRINTS = {
       'social-media-automation': 'automatizacion'
     },
 
-    casesEyebrow: 'Pruebas reales',
-    casesTitleHtml: 'Marcas que escalan con <span class="sp-dim">pauta rentable.</span>',
-    projectIds: ['case-fitfuel', 'case-vesta', 'case-nomada'],
+    casesEyebrow: 'Proyectos relacionados',
+    casesTitleHtml: 'Del primer clic a <span class="sp-dim">la consulta.</span>',
+    projectIds: ['case-rutaxasia', 'case-jasman', 'case-sutra'],
 
     faqs: [
       {
@@ -194,20 +183,7 @@ export const SERVICE_BLUEPRINTS = {
     heroTrustHtml:
       '<strong>0.8s carga FCP</strong> · <strong>99.9% uptime Headless</strong> · <strong>+120 sitios y tiendas</strong> lanzadas en México.',
 
-    wallEyebrow: 'Sitios en producción',
-    wallTitleHtml: 'Velocidad extrema y diseño <span class="sp-dim">que cierra ventas.</span>',
-    wallRow1: [
-      { img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80', cap: 'Lúmina · 0.7s FCP' },
-      { img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', cap: 'Vesta · Visualizador 3D' },
-      { img: '/images/heroes/hero-web.jpg', cap: 'Arquitectura Vite' },
-      { img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80', cap: 'Nómada · Suscripciones' }
-    ],
-    wallRow2: [
-      { img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80', cap: 'UX Mobile Nativa' },
-      { img: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80', cap: 'PageSpeed 100/100' },
-      { img: 'https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=900&q=80', cap: 'Cotizador Paramétrico' },
-      { img: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=900&q=80', cap: 'Checkout Stripe + SPEI' }
-    ],
+    ...projectWall('rutaxasia', 'arxem', 'sutra', 'josepja', 'bruce-medica', 'kamibi', 'project-box', 'studio-cab'),
 
     porqueEyebrow: 'Por qué Headless Dilo',
     porqueTitleHtml: 'No te entregamos un sitio lento.<br><span class="sp-dim">Construimos tu mejor vendedor.</span>',
@@ -233,9 +209,9 @@ export const SERVICE_BLUEPRINTS = {
       'headless-integrations': 'automatizacion'
     },
 
-    casesEyebrow: 'Pruebas en vivo',
-    casesTitleHtml: 'Plataformas que ya <span class="sp-dim">facturan 24/7.</span>',
-    projectIds: ['case-lumina', 'case-vesta', 'case-nomada'],
+    casesEyebrow: 'Proyectos relacionados',
+    casesTitleHtml: 'Tiendas y sitios <span class="sp-dim">a medida.</span>',
+    projectIds: ['case-rutaxasia', 'case-arxem', 'case-sutra'],
 
     faqs: [
       {
@@ -278,20 +254,7 @@ export const SERVICE_BLUEPRINTS = {
     heroTrustHtml:
       '<strong>+210% tráfico orgánico</strong> promedio · <strong>Top 3 rankings</strong> transaccionales · <strong>100% alineado</strong> a Google EEAT.',
 
-    wallEyebrow: 'Visibilidad orgánica',
-    wallTitleHtml: 'Autoridad que captura demanda <span class="sp-dim">todos los días.</span>',
-    wallRow1: [
-      { img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80', cap: 'Altus · +320% Tráfico' },
-      { img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80', cap: 'Lúmina · Top 3 CDMX' },
-      { img: '/images/heroes/hero-seo.jpg', cap: 'Schema.org & Core Vitals' },
-      { img: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80', cap: 'Búsquedas B2B' }
-    ],
-    wallRow2: [
-      { img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80', cap: 'Rich Snippets 5★' },
-      { img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80', cap: 'SEO Local por Ciudad' },
-      { img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', cap: 'Categorías Transaccionales' },
-      { img: '/images/heroes/hero-marketing.jpg', cap: 'Citación en IA (GEO)' }
-    ],
+    ...projectWall('solorzano-cerezo', 'jasman', 'rutaxasia', 'alerta-seguridad', 'hilos-alce', 'blegam', 'ciclonatura', 'studio-cab'),
 
     porqueEyebrow: 'Ventaja compuesta',
     porqueTitleHtml: 'La pauta se detiene si dejas de pagar.<br><span class="sp-dim">El SEO se acumula.</span>',
@@ -316,9 +279,9 @@ export const SERVICE_BLUEPRINTS = {
       'seo-ia-content': 'seo-geo'
     },
 
-    casesEyebrow: 'Posiciones ganadas',
-    casesTitleHtml: 'Empresas que lideran <span class="sp-dim">búsquedas clave.</span>',
-    projectIds: ['case-altus', 'case-lumina', 'case-aurora'],
+    casesEyebrow: 'Proyectos relacionados',
+    casesTitleHtml: 'Páginas organizadas por <span class="sp-dim">servicio y ubicación.</span>',
+    projectIds: ['case-solorzano-cerezo', 'case-jasman', 'case-rutaxasia'],
 
     faqs: [
       {
@@ -361,20 +324,7 @@ export const SERVICE_BLUEPRINTS = {
     heroTrustHtml:
       '<strong>4K 60fps cinematográfico</strong> · <strong>+500 piezas UGC</strong> producidas · <strong>3.2x mayor CTR</strong> en pauta.',
 
-    wallEyebrow: 'Producción real',
-    wallTitleHtml: 'Piezas que hacen ver caro <span class="sp-dim">tu producto.</span>',
-    wallRow1: [
-      { img: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=900&q=80', cap: 'Bosque del Valle · Drone 4K' },
-      { img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=900&q=80', cap: 'Estudio Macro Producto' },
-      { img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80', cap: 'FitFuel · UGC Ads' },
-      { img: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80', cap: 'Editorial Lifestyle' }
-    ],
-    wallRow2: [
-      { img: 'https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=900&q=80', cap: 'Campaña Lujo' },
-      { img: 'https://images.unsplash.com/photo-1579722821273-0f6c7d44362f?auto=format&fit=crop&w=900&q=80', cap: 'Reels Verticales 9:16' },
-      { img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', cap: 'Ambientación Interior' },
-      { img: '/images/heroes/hero-produccion.jpg', cap: 'Color Grading RAW' }
-    ],
+    ...projectWall('rutaxasia', 'imagen-cova', 'studio-cab', 'velvet', 'buena-toma', 'station-metalworks', 'kamibi', 'josepja'),
 
     porqueEyebrow: 'Estándar Dilo',
     porqueTitleHtml: 'No grabamos por grabar.<br><span class="sp-dim">Producimos para pautar.</span>',
@@ -400,9 +350,9 @@ export const SERVICE_BLUEPRINTS = {
       'creadores-ugc': 'ugc-hooks'
     },
 
-    casesEyebrow: 'Producción aplicada',
-    casesTitleHtml: 'Contenido que eleva <span class="sp-dim">tu ticket promedio.</span>',
-    projectIds: ['case-valle', 'case-fitfuel', 'case-aurora'],
+    casesEyebrow: 'Proyectos relacionados',
+    casesTitleHtml: 'La imagen como <span class="sp-dim">parte del recorrido.</span>',
+    projectIds: ['case-rutaxasia', 'case-imagen-cova', 'case-studio-cab'],
 
     faqs: [
       {
@@ -445,20 +395,7 @@ export const SERVICE_BLUEPRINTS = {
     heroTrustHtml:
       '<strong>&lt; 30s tiempo de respuesta</strong> · <strong>85% menos tareas manuales</strong> · <strong>100% sincronía</strong> con tu CRM.',
 
-    wallEyebrow: 'Sistemas en operación',
-    wallTitleHtml: 'Automatizaciones y bots <span class="sp-dim">contestando ahora.</span>',
-    wallRow1: [
-      { img: 'https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=900&q=80', cap: 'Nexus · CRM & Portal' },
-      { img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80', cap: 'Lúmina · Cotizador m²' },
-      { img: '/images/heroes/hero-tecnologia.jpg', cap: 'Webhooks Make & n8n' },
-      { img: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=80', cap: 'FitFuel · Bot Recompra' }
-    ],
-    wallRow2: [
-      { img: '/images/heroes/hero-web.jpg', cap: 'Portal Trámites IMPI' },
-      { img: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=900&q=80', cap: 'Alertas en Vivo' },
-      { img: '/images/ads/ad-fitfuel.jpg', cap: 'WhatsApp Business API' },
-      { img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80', cap: 'Dashboards Looker BI' }
-    ],
+    ...projectWall('maja', 'levecs', 'sistemas-cuauhtli', 'hagash', 'popp-plasticos', 'cakyn', 'project-box', 'blegam'),
 
     porqueEyebrow: 'Diferencial Dilo Tech',
     porqueTitleHtml: 'El 78% compra con quien responde primero.<br><span class="sp-dim">No con el más barato.</span>',
@@ -483,9 +420,9 @@ export const SERVICE_BLUEPRINTS = {
       'soluciones-custom': 'reportes'
     },
 
-    casesEyebrow: 'Sistemas reales',
-    casesTitleHtml: 'Empresas que ya corren <span class="sp-dim">en piloto automático.</span>',
-    projectIds: ['case-nexus', 'case-lumina', 'case-fitfuel'],
+    casesEyebrow: 'Proyectos relacionados',
+    casesTitleHtml: 'Mapas, catálogos y <span class="sp-dim">herramientas interactivas.</span>',
+    projectIds: ['case-maja', 'case-levecs', 'case-sistemas-cuauhtli'],
 
     faqs: [
       {

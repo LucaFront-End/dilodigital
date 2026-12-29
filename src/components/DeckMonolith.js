@@ -5,6 +5,7 @@
 // ================================================================
 
 import gsap from 'gsap';
+import { PROJECT_BY_SLUG as portfolio } from '../data/projects.js';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CATEGORIES } from '../data/categories.js';
 import { renderCategoryHeroAnimation } from './CategoryAnimations.js';
@@ -15,8 +16,8 @@ gsap.registerPlugin(ScrollTrigger);
 const MONOLITH_MEDIA = {
   branding: {
     badge: 'IDENTIDAD & BLINDAJE',
-    image: 'https://www.sadumedia.com/wp-content/uploads/2025/06/0e3479a7dafb42bac87188f122f446f91a671346-1200x668.jpeg',
-    fallback: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80',
+    image: portfolio['velvet'].coverImage,
+    fallback: portfolio['velvet'].gallery[0],
     glowColor: 'rgba(255, 90, 31, 0.28)',
     accent: '#FF5A1F',
     highlightTag: 'Blindaje IMPI · Clases 1 a 45',
@@ -27,8 +28,8 @@ const MONOLITH_MEDIA = {
   },
   marketing: {
     badge: 'PERFORMANCE & CONVERSIÓN',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80',
-    fallback: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80',
+    image: portfolio['sutra'].coverImage,
+    fallback: portfolio['sutra'].gallery[0],
     glowColor: 'rgba(255, 90, 31, 0.28)',
     accent: '#FF5A1F',
     highlightTag: 'Pauta Premier Meta & Google',
@@ -39,8 +40,8 @@ const MONOLITH_MEDIA = {
   },
   'web-ecommerce': {
     badge: 'HEADLESS & VELOCIDAD EXTREMA',
-    image: 'https://www.sadumedia.com/wp-content/uploads/2025/06/Formula-E-05-scaled-2-480x272.jpeg',
-    fallback: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=1200&q=80',
+    image: portfolio['studio-cab'].coverImage,
+    fallback: portfolio['studio-cab'].gallery[0],
     glowColor: 'rgba(255, 90, 31, 0.28)',
     accent: '#FF5A1F',
     highlightTag: '0.8s FCP · Velocidad Extrema',
@@ -51,8 +52,8 @@ const MONOLITH_MEDIA = {
   },
   seo: {
     badge: 'AUTORIDAD ORGÁNICA & IA (GEO)',
-    image: 'https://www.sadumedia.com/wp-content/uploads/2025/06/sbd-fraud-campaign-480x270.jpg',
-    fallback: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1200&q=80',
+    image: portfolio['jasman'].coverImage,
+    fallback: portfolio['jasman'].gallery[0],
     glowColor: 'rgba(5, 150, 105, 0.28)',
     accent: '#10B981',
     highlightTag: 'Top 3 en Google Search & GEO',
@@ -64,8 +65,8 @@ const MONOLITH_MEDIA = {
   produccion: {
     badge: 'CINEMÁTICA & FORMATO UGC',
     video: '/video/hero-reel.mp4',
-    image: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=80',
-    fallback: 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=1200&q=80',
+    image: portfolio['kamibi'].coverImage,
+    fallback: portfolio['kamibi'].gallery[0],
     glowColor: 'rgba(124, 58, 237, 0.28)',
     accent: '#A855F7',
     highlightTag: '4K 60fps · Drone Certificado',
@@ -76,8 +77,8 @@ const MONOLITH_MEDIA = {
   },
   tecnologia: {
     badge: 'AUTOMATIZACIÓN & INTELIGENCIA',
-    image: 'https://www.sadumedia.com/wp-content/uploads/2025/06/formula-e-jedda-e-prix-480x270.jpg',
-    fallback: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80',
+    image: portfolio['levecs'].coverImage,
+    fallback: portfolio['levecs'].gallery[0],
     glowColor: 'rgba(2, 132, 199, 0.28)',
     accent: '#38BDF8',
     highlightTag: 'Respuesta < 30s a Prospectos',

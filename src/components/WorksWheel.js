@@ -4,11 +4,11 @@
 // Buttery Smooth Natural Scroll, Minimalist Interactive Project Data
 // ================================================================
 
-import { PROJECTS } from '../data/projects.js';
+import { FEATURED_PROJECTS } from '../data/projects.js';
 
 /* Geometry matching the original works-wheel tight perspective */
-const CARD_H = 0.36;      // Front card height relative to stage
-const CARD_MAX_W = 0.33;  // Max card width relative to stage
+const CARD_H = 0.34;      // Front card height relative to stage
+const CARD_MAX_W = 0.43;  // Max card width relative to stage
 const CARD_RATIO = 1.45;  // Width / Height aspect ratio
 const STEP = 40;          // 40 degrees between cards on drum (tight elegant gap)
 const DRUM = 2.22;        // Drum radius in card heights
@@ -35,7 +35,7 @@ function place(ringDeg, drumDeg, ringR, drumR, bow, m) {
   );
 }
 
-export const DILO_WORKS = PROJECTS.slice(0, 8).map((p) => ({
+export const DILO_WORKS = FEATURED_PROJECTS.map((p) => ({
   id: p.id,
   title: p.title,
   category: p.category,
@@ -43,8 +43,8 @@ export const DILO_WORKS = PROJECTS.slice(0, 8).map((p) => ({
   client: p.client || 'Cliente Dilo',
   location: p.location || 'México',
   image: p.coverImage,
-  metricVal: p.metrics?.[0]?.value || '+100%',
-  metricLbl: p.metrics?.[0]?.label || 'Impacto Comprobado',
+  metricVal: p.metrics[0].value,
+  metricLbl: p.metrics[0].label,
   href: `#/proyecto/${p.slug || p.id}`
 }));
 
@@ -98,7 +98,7 @@ export function renderWorksWheel(label = "Casos '26", action = "Ver Caso") {
                   <!-- Minimalist Meta Pill: Client & Metric -->
                   <div class="ww-card-meta">
                     <span class="ww-card-client">${item.client}</span>
-                    <span class="ww-card-metric-badge">${item.metricVal}</span>
+                    <span class="ww-card-metric-badge">${item.metricVal} ${item.metricLbl}</span>
                   </div>
 
                   <!-- Action Hover Affordance -->
@@ -209,7 +209,7 @@ export function initWorksWheelEvents() {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function calculateMetrics() {
-    const cardW = Math.min(stageH * CARD_H * CARD_RATIO, stageW * CARD_MAX_W);
+    const cardW = Math.min(stageH * CARD_H * CARD_RATIO, stageW * (stageW <= 768 ? CARD_MAX_W : 0.33));
     const cardH = cardW / CARD_RATIO;
     const drumR = cardH * DRUM;
     const ringR = cardH * RING_R;
@@ -368,7 +368,7 @@ export function initWorksWheelEvents() {
       if (!track) return;
       const maxScroll = track.offsetHeight - window.innerHeight;
       const itemProgress = (i + 1) / (count + 0.1);
-      const targetScrollY = track.offsetTop + itemProgress * maxScroll;
+      const targetScrollY = track.getBoundingClientRect().top + window.scrollY + itemProgress * maxScroll;
       window.scrollTo({
         top: targetScrollY,
         behavior: 'smooth'
@@ -380,7 +380,7 @@ export function initWorksWheelEvents() {
   labelEl?.addEventListener('click', () => {
     if (!track) return;
     const maxScroll = track.offsetHeight - window.innerHeight;
-    const targetScrollY = track.offsetTop + (1 / (count + 0.1)) * maxScroll;
+    const targetScrollY = track.getBoundingClientRect().top + window.scrollY + (1 / (count + 0.1)) * maxScroll;
     window.scrollTo({
       top: targetScrollY,
       behavior: 'smooth'

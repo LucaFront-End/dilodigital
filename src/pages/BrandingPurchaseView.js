@@ -286,7 +286,7 @@ export function renderBrandingPurchaseView() {
 
               <div class="impi-form-group">
                 <label class="impi-form-label">Nombre del Proyecto / Marca</label>
-                <input type="text" class="impi-input" id="bp-form-name" placeholder="Ej. Lumina Studio MX" required>
+                <input type="text" class="impi-input" id="bp-form-name" placeholder="Nombre de tu marca" required>
               </div>
 
               <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
