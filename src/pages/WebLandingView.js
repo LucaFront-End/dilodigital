@@ -15,7 +15,7 @@ const DEVICE_META = [
   { num: '01 / 04', label: 'Studio CAB · Portafolio' },
   { num: '02 / 04', label: 'Sutra México · Tienda' },
   { num: '03 / 04', label: 'Maja World Wide · Catálogo' },
-  { num: '04 / 04', label: 'Levecs y Velvet · Vista móvil' }
+  { num: '04 / 04', label: 'Jasman y Velvet · Vista móvil' }
 ];
 
 const SITE_TYPES = [
@@ -24,14 +24,20 @@ const SITE_TYPES = [
     code: '01 · SERVICIOS & CORPORATIVO',
     desc: 'Presenta tu empresa con autoridad, posiciona tus servicios en Google y convierte visitas en cotizaciones.',
     ideal: 'Despachos, clínicas, constructoras, agencias y empresas de servicios B2B o B2C.',
-    schematic: 'corp'
+    examples: [
+      { project: portfolio.jasman, src: portfolio.jasman.coverImage, alt: 'Jasman · Citas y búsqueda de sucursales' },
+      { project: portfolio['studio-cab'], src: portfolio['studio-cab'].coverImage, alt: 'Studio CAB · Portafolio de arquitectura' }
+    ]
   },
   {
     id: 'Tienda online',
     code: '02 · E-COMMERCE D2C',
     desc: 'Catálogo autogestionable con carrito ágil, pagos con tarjeta a MSI, SPEI u OXXO y envíos automatizados.',
     ideal: 'Marcas propias, moda, cosmética, hogar y comercios que venden directo al público.',
-    schematic: 'shop'
+    examples: [
+      { project: portfolio.jasman, src: '/images/proyectos/jasman/tienda.webp', alt: 'Jasman Store · Tienda de llantas' },
+      { project: portfolio.sutra, src: portfolio.sutra.gallery[0], alt: portfolio.sutra.galleryAlt[0] }
+    ]
   },
   {
     id: 'Tienda mayorista',
@@ -49,7 +55,7 @@ const SITE_TYPES = [
   }
 ];
 
-const webCases = [portfolio.rutaxasia, portfolio['studio-cab'], portfolio.sutra, portfolio.maja, portfolio.levecs];
+const webCases = [portfolio.rutaxasia, portfolio['studio-cab'], portfolio.sutra, portfolio.maja, portfolio.jasman];
 
 const ANATOMY_POINTS = [
   {
@@ -68,9 +74,9 @@ const ANATOMY_POINTS = [
     project: portfolio.sutra, badge: 'Catálogo', detail: 0
   },
   {
-    shortLabel: '04 Servicios', title: 'Una página por servicio', arrow: 'Ir al detalle',
-    desc: 'Levecs dedica una página a la ciberseguridad gestionada. Quien llega con esa necesidad puede revisar la cobertura o pedir un diagnóstico.',
-    project: portfolio.levecs, badge: 'Ciberseguridad', detail: 0
+    shortLabel: '04 Servicios', title: 'Encontrar el servicio indicado', arrow: 'Explorar servicios',
+    desc: 'Jasman reúne los servicios por categoría. Los filtros y el buscador ayudan a encontrar desde un cambio de aceite hasta un paquete de mantenimiento.',
+    project: portfolio.jasman, badge: 'Servicios', detail: 0
   },
   {
     shortLabel: '05 Mapa', title: 'Cobertura interactiva', arrow: 'Ubicar una región',
@@ -158,7 +164,7 @@ function renderHeroAct() {
             ${renderScreen(portfolio.maja)}
           </div>
           <div class="wx-dev-item wx-dev-phones" data-hero-dev="3" style="--dop:0;">
-            <div class="wx-phone wx-phone--left">${renderScreen(portfolio.levecs, true)}</div>
+            <div class="wx-phone wx-phone--left">${renderScreen(portfolio.jasman, true)}</div>
             <div class="wx-phone wx-phone--right">${renderScreen(portfolio.velvet, true)}</div>
           </div>
         </div>
@@ -304,17 +310,18 @@ function renderSeoAct() {
 }
 
 function renderTypePreviewUI(type) {
-  if (type.schematic === 'shop') {
+  if (type.examples) {
     return `
-      <div class="wx-tp-nav"><b>${portfolio.sutra.client}</b><span>Tienda · Velas</span></div>
-      <div class="wx-tp-body wx-tp-grid">
-        <img src="${portfolio.sutra.gallery[0]}" alt="Tienda online D2C" loading="eager">
-        <div>
-          <small class="wx-tp-kicker">E-COMMERCE D2C</small>
-          <b>Velas de arena y rituales</b>
-          <span class="wx-tp-cta">Explorar colección →</span>
-        </div>
+      <div class="wx-tp-brands" role="group" aria-label="Ejemplos de ${type.id}">
+        ${type.examples.map(({ project }, idx) => `
+          <button type="button" data-example="${idx}" aria-pressed="${idx === 0}">${project.client}</button>
+        `).join('')}
       </div>
+      ${type.examples.map(({ project, src, alt }, idx) => `
+        <a class="wx-tp-example" href="#/proyecto/${project.slug}" aria-label="Ver caso de ${project.client}" ${idx ? 'hidden' : ''}>
+          <img src="${src}" alt="${alt}" width="1440" height="900">
+        </a>
+      `).join('')}
     `;
   }
   if (type.schematic === 'b2b') {
@@ -339,17 +346,7 @@ function renderTypePreviewUI(type) {
       </div>
     `;
   }
-  return `
-    <div class="wx-tp-nav"><b>${portfolio['studio-cab'].client}</b><span>Estudio · Obras</span></div>
-    <div class="wx-tp-body wx-tp-grid">
-      <div>
-        <small class="wx-tp-kicker">SITIO CORPORATIVO</small>
-        <b>Arquitectura e interiorismo</b>
-        <span class="wx-tp-cta">Solicitar cotización →</span>
-      </div>
-      <img src="${portfolio['studio-cab'].coverImage}" alt="Sitio de Studio CAB" loading="eager">
-    </div>
-  `;
+  return '';
 }
 
 function renderSiteTypesAct() {
@@ -368,7 +365,9 @@ function renderSiteTypesAct() {
                   <div class="wx-type-row-head">
                     <div class="wx-type-id">
                       <span class="wx-type-num">0${idx + 1}</span>
-                      <h3 class="wx-type-title">${type.id}</h3>
+                      <h3 class="wx-type-title">
+                        <button type="button" aria-controls="wx-types-window" aria-pressed="${idx === 0}">${type.id}</button>
+                      </h3>
                     </div>
                     <button type="button" class="wx-type-btn" data-select-site-type="${type.id}">
                       <span>Cotizar este</span>
@@ -383,7 +382,7 @@ function renderSiteTypesAct() {
           </div>
 
           <div class="wx-types-stage">
-            <div class="wx-types-window" aria-live="polite">
+            <div class="wx-types-window" id="wx-types-window" aria-live="polite">
               <div class="wx-types-chrome">
                 <div class="wx-dots" aria-hidden="true"><i></i><i></i><i></i></div>
                 <span class="wx-types-url" id="wx-types-url">${SITE_TYPES[0].id} · Vista previa</span>
@@ -391,7 +390,7 @@ function renderSiteTypesAct() {
               <div class="wx-types-slides">
                 ${SITE_TYPES.map(
                   (type, idx) => `
-                  <div class="wx-type-preview ${idx === 0 ? 'is-active' : ''}" data-type-preview="${type.id}">
+                  <div class="wx-type-preview ${idx === 0 ? 'is-active' : ''}" data-type-preview="${type.id}" ${idx ? 'inert' : ''}>
                     ${renderTypePreviewUI(type)}
                   </div>
                 `
@@ -1525,6 +1524,7 @@ function initSiteTypeSelector() {
   const cards = Array.from(document.querySelectorAll('[data-type-card]'));
   const typeBtns = Array.from(document.querySelectorAll('[data-select-site-type]'));
   const previews = Array.from(document.querySelectorAll('[data-type-preview]'));
+  const previewWindow = document.getElementById('wx-types-window');
   const urlLabel = document.getElementById('wx-types-url');
   const formPills = Array.from(document.querySelectorAll('[data-form-type-pill]'));
   const hiddenInput = document.getElementById('wx-form-type');
@@ -1534,8 +1534,16 @@ function initSiteTypeSelector() {
   if (!formPills.length && !cards.length) return;
 
   const setSiteType = (typeName, { scrollToForm = false } = {}) => {
-    cards.forEach(c => c.classList.toggle('is-selected', c.getAttribute('data-type-card') === typeName));
-    previews.forEach(p => p.classList.toggle('is-active', p.getAttribute('data-type-preview') === typeName));
+    cards.forEach(card => {
+      const selected = card.dataset.typeCard === typeName;
+      card.classList.toggle('is-selected', selected);
+      card.querySelector('.wx-type-title button')?.setAttribute('aria-pressed', String(selected));
+    });
+    previews.forEach(preview => {
+      const active = preview.dataset.typePreview === typeName;
+      preview.classList.toggle('is-active', active);
+      preview.inert = !active;
+    });
     if (urlLabel) urlLabel.textContent = `${typeName} · Vista previa`;
 
     formPills.forEach(p => {
@@ -1570,6 +1578,19 @@ function initSiteTypeSelector() {
     }
   };
 
+  previews.forEach(preview => {
+    const buttons = preview.querySelectorAll('[data-example]');
+    const links = preview.querySelectorAll('.wx-tp-example');
+    buttons.forEach(button => {
+      const show = () => {
+        buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        links.forEach((link, idx) => { link.hidden = idx !== Number(button.dataset.example); });
+      };
+      button.addEventListener('click', show);
+      registerServiceCleanup(() => button.removeEventListener('click', show));
+    });
+  });
+
   typeBtns.forEach(btn => {
     const fn = e => {
       e.stopPropagation();
@@ -1583,11 +1604,32 @@ function initSiteTypeSelector() {
   cards.forEach(card => {
     const chosen = card.getAttribute('data-type-card');
     const onActivate = () => chosen && setSiteType(chosen, { scrollToForm: false });
-    card.addEventListener('click', onActivate);
-    card.addEventListener('mouseenter', onActivate);
+    const showPreview = event => {
+      onActivate();
+      if (!previewWindow) return;
+      if (event.detail === 0) {
+        previewWindow.querySelector('.is-active [aria-pressed="true"]')?.focus({ preventScroll: true });
+      }
+      // En móvil la vista previa queda por encima del selector.
+      if (window.matchMedia('(max-width: 960px)').matches && previewWindow.getBoundingClientRect().top < 80) {
+        previewWindow.scrollIntoView({
+          block: 'start',
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        });
+      }
+    };
+    // El scroll al formulario o a la vista previa puede pasar otras filas bajo el puntero.
+    const onHover = event => {
+      if (event.pointerType === 'mouse' && (event.movementX || event.movementY)
+          && !card.classList.contains('is-selected')) onActivate();
+    };
+    card.addEventListener('click', showPreview);
+    card.addEventListener('pointermove', onHover);
+    card.addEventListener('focusin', onActivate);
     registerServiceCleanup(() => {
-      card.removeEventListener('click', onActivate);
-      card.removeEventListener('mouseenter', onActivate);
+      card.removeEventListener('click', showPreview);
+      card.removeEventListener('pointermove', onHover);
+      card.removeEventListener('focusin', onActivate);
     });
   });
 
